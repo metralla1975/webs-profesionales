@@ -3,6 +3,7 @@ import { Fraunces, Instrument_Sans } from "next/font/google";
 import { site } from "@/config/site";
 import { businessJsonLd, jsonLdScript } from "@/lib/seo";
 import { SmoothScroll } from "@/components/providers/smooth-scroll";
+import { MotionProvider } from "@/components/providers/motion-provider";
 import { SiteHeader } from "@/components/layout/site-header";
 import { SiteFooter } from "@/components/layout/site-footer";
 import "./globals.css";
@@ -56,9 +57,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           Saltar al contenido
         </a>
         <SmoothScroll />
-        <SiteHeader />
-        <main id="contenido">{children}</main>
-        <SiteFooter />
+        <MotionProvider>
+          <SiteHeader />
+          <main id="contenido">{children}</main>
+          <SiteFooter />
+        </MotionProvider>
         <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdScript(businessJsonLd())} />
       </body>
     </html>

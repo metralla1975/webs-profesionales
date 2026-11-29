@@ -17,7 +17,7 @@ preguntas con lo imprescindible (objetivo y CTA, diferenciales, tono, identidad/
 Lo no respondido queda como `TODO(cliente)` con un valor provisional razonable.
 
 ## Fase 2 — Propuesta y aprobación (obligatoria)
-Delega en el subagente **disenador-ui-ux** → `docs/direccion-arte.md`, siguiendo los pasos de `CLAUDE.md` §1:
+Carga la skill **`frontend-design`** y delega en el subagente **disenador-ui-ux** → `docs/direccion-arte.md`, siguiendo los pasos de `CLAUDE.md` §1:
 análisis del negocio, dirección estética, colores y tipografías, estructura y animaciones. Debe ser distinta
 de la demo de la plantilla (Lumbre) y de proyectos anteriores en `proyectos/`.
 

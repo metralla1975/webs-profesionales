@@ -10,7 +10,7 @@ con Claude Code actuando como un equipo senior de diseño y desarrollo.
 | `plantilla/` | Base Next.js 16 + React 19 + Tailwind v4 + GSAP/ScrollTrigger/SplitText + Motion + Lenis + Zod. Incluye una demo completa (restaurante ficticio "Lumbre") |
 | `proyectos/` | Un proyecto por cliente, copiado de la plantilla |
 | `.claude/agents/` | El equipo: `disenador-ui-ux`, `desarrollador-frontend`, `especialista-animacion`, `especialista-responsive`, `especialista-rendimiento-accesibilidad`, `auditor-visual` |
-| `.claude/skills/` | Flujos: `/nueva-web` y `/auditar-web` |
+| `.claude/skills/` | Flujos propios (`/nueva-web`, `/auditar-web`) + skills oficiales: `frontend-design`, `webapp-testing` (Anthropic), 7 skills GSAP (GreenSock), `web-design-guidelines` y `vercel-react-best-practices` (Vercel). Versiones fijadas en `skills-lock.json` |
 | `docs/` | Guía de diseño anti-plantilla, guías por sector, checklist de calidad, receta 3D |
 | `CLAUDE.md` | Reglas del estudio que Claude sigue en cada sesión |
 

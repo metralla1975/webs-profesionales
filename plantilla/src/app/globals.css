@@ -51,6 +51,10 @@
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
   }
+  /* Las anclas no quedan bajo la cabecera fija (también sin Lenis / con reduced-motion) */
+  [id] {
+    scroll-margin-top: 5rem;
+  }
   ::selection {
     background: var(--color-accent);
     color: var(--color-ink);

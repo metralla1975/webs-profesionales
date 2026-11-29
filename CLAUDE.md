@@ -20,7 +20,9 @@ propia**, pensada para ese negocio concreto.
 - Diseños sin personalidad.
 - Iconos emoji como elementos decorativos.
 
-Guía detallada, alternativas y parejas tipográficas: `docs/guia-diseno.md`. Por sector: `docs/sectores.md`.
+**Autoridad estética: skill `frontend-design`** (cárgala siempre que diseñes o rediseñes). Complemento del
+estudio: `docs/guia-diseno.md`; por sector: `docs/sectores.md`. La demo "Lumbre" de la plantilla es una
+demo técnica: reutiliza sus componentes, **nunca su estética**.
 
 ### Antes de programar cualquier proyecto (obligatorio, en este orden)
 
@@ -105,7 +107,42 @@ Al entregar, informa con honestidad de lo probado, lo que no se pudo probar y po
 
 ---
 
-## 5. Referencia técnica del estudio
+## 5. Skills instaladas y cuándo usarlas
+
+Instaladas en `.claude/skills/` desde los repositorios oficiales, fijadas por commit en `skills-lock.json`.
+
+| Skill | Origen | Úsala para |
+|---|---|---|
+| `frontend-design` | anthropics/skills | Dirección estética, tipografía, color, composición, textos. **Antes de cualquier propuesta de diseño** |
+| `gsap-react`, `gsap-core`, `gsap-timeline`, `gsap-scrolltrigger`, `gsap-plugins`, `gsap-utils`, `gsap-performance` | greensock/gsap-skills | Escribir o revisar cualquier animación GSAP |
+| `vercel-react-best-practices` | vercel-labs/agent-skills | Escribir o revisar componentes React/Next (rendimiento) |
+| `web-design-guidelines` | vercel-labs/agent-skills | Revisión de código de interfaz (accesibilidad, formularios, foco, animación) antes de entregar |
+| `webapp-testing` | anthropics/skills | Probar en navegador interacciones concretas (formularios, menús, flujos) con Playwright en Python |
+| `nueva-web`, `auditar-web` | propias | Flujo completo de proyecto y auditoría visual del estudio |
+
+**Prioridades cuando choquen:**
+1. Lo que pida el usuario o el brief del cliente.
+2. Este `CLAUDE.md` (aprobación previa, reduced-motion, calidad).
+3. `frontend-design` para todo lo estético; `docs/guia-diseno.md` sólo lo complementa.
+4. Skills técnicas (GSAP, Vercel) para el cómo.
+
+**Ajustes al español y al stack:**
+- Ignora el *Title Case* de `web-design-guidelines`: en español, mayúscula sólo inicial en titulares y
+  botones; comillas latinas «».
+- Scroll suave: Lenis (ya integrado). No añadas ScrollSmoother de `gsap-plugins`.
+- Las librerías que sugiera `vercel-react-best-practices` (SWR, lru-cache, better-all…) siguen la regla de
+  no instalar dependencias sin justificarlo y avisar.
+- Motion con `prefers-reduced-motion`: `MotionProvider` anula transformaciones, pero opacity, color y
+  clip-path siguen animándose; para esas usa `useReducedMotion()` y `transition={{ duration: 0 }}`.
+- `webapp-testing` necesita Playwright para Python: `pip install playwright` (misma versión que el de
+  Node del proyecto) y `python -m playwright install chromium` si no hay navegador.
+
+Actualizar skills: `npx skills update -p` (revisa los cambios antes de confirmarlos). Restaurar en otra
+máquina: `npx skills experimental_install`.
+
+---
+
+## 6. Referencia técnica del estudio
 
 ### Estructura
 

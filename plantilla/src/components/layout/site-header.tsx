@@ -6,10 +6,12 @@ import { AnimatePresence, motion } from "motion/react";
 import { site } from "@/config/site";
 import { cn } from "@/lib/cn";
 import { ButtonLink } from "@/components/ui/button";
+import { useReducedMotion } from "@/hooks/use-reduced-motion";
 
 export function SiteHeader() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const reduce = useReducedMotion();
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 40);
@@ -76,12 +78,12 @@ export function SiteHeader() {
             initial={{ clipPath: "inset(0 0 100% 0)" }}
             animate={{ clipPath: "inset(0 0 0% 0)" }}
             exit={{ clipPath: "inset(0 0 100% 0)" }}
-            transition={{ duration: 0.7, ease: [0.76, 0, 0.24, 1] }}
-            className="fixed inset-x-0 top-18 bottom-0 bg-ink md:hidden"
+            transition={reduce ? { duration: 0 } : { duration: 0.7, ease: [0.76, 0, 0.24, 1] }}
+            className="fixed inset-x-0 top-18 bottom-0 overscroll-contain bg-ink md:hidden"
           >
             <ul className="flex flex-col gap-2 px-5 pt-10">
               {site.nav.map((item, i) => (
-                <motion.li key={item.href} initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.15 + i * 0.06, duration: 0.6, ease: [0.16, 1, 0.3, 1] }}>
+                <motion.li key={item.href} initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={reduce ? { duration: 0 } : { delay: 0.15 + i * 0.06, duration: 0.6, ease: [0.16, 1, 0.3, 1] }}>
                   <a href={item.href} onClick={() => setOpen(false)} className="block py-2 font-display text-5xl">
                     {item.label}
                   </a>

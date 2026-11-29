@@ -16,8 +16,9 @@ Argumento opcional: ruta del proyecto (por defecto, el proyecto en el que se est
 5. Lee `auditoria/<fecha>/informe.md` y **mira las capturas** como indica el subagente `auditor-visual`
    (pliegue móvil/escritorio, recorrido completo, 360, 834, reduced-motion). Para ver muchas a la vez puedes
    componer una hoja de contactos con Python/PIL en el scratchpad.
-6. Si hay formulario: prueba con Playwright envío vacío (errores visibles y anunciados), envío válido
+6. Revisión estática con la skill **`web-design-guidelines`** sobre `src/components/**` y `src/app/**`.
+7. Si hay formulario: prueba con la skill **`webapp-testing`** (o Playwright) envío vacío (errores visibles y anunciados), envío válido
    (mensaje de éxito; en desarrollo se registra en consola) y navegación por teclado.
-7. Devuelve la tabla priorizada de defectos y el veredicto. Si el usuario pidió corregir, corrige y repite
+8. Devuelve la tabla priorizada de defectos y el veredicto. Si el usuario pidió corregir, corrige y repite
    desde el paso 2 hasta que esté limpio.
-8. Detén el servidor al terminar.
+9. Detén el servidor al terminar.

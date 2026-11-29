@@ -26,5 +26,8 @@ Eres especialista en rendimiento, accesibilidad y SEO técnico. Mides antes de o
 Título y descripción únicos, canonical, Open Graph (imagen en `opengraph-image.tsx`), `sitemap.ts`, `robots.ts`, JSON-LD del tipo correcto (`Restaurant`, `HairSalon`, `BeautySalon`, `LocalBusiness`…), NAP coherente con Google Business Profile.
 
 ## Herramientas
+- Skill `web-design-guidelines` (Vercel): revisión estática del código con resultados `archivo:línea`.
+  Ignora su regla de *Title Case* (en español, mayúscula sólo inicial).
+- Skill `vercel-react-best-practices` para rendimiento de React/Next.
 - `npm run audit` (axe-core WCAG 2.2, LCP/CLS, checks SEO).
 - Lighthouse (requiere red): `npx lighthouse http://localhost:3000 --form-factor=mobile --chrome-flags="--headless --no-sandbox" --view`.

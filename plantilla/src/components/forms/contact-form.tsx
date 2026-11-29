@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState, useId, type ComponentProps } from "react";
+import { useActionState, useEffect, useId, useRef, type ComponentProps } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { sendContact, type ContactState } from "@/app/actions/contact";
 import { Button } from "@/components/ui/button";
@@ -12,6 +12,12 @@ export function ContactForm() {
   const [state, action, pending] = useActionState(sendContact, initial);
   const f = state.fields ?? {};
   const err = state.errors ?? {};
+  const formRef = useRef<HTMLFormElement>(null);
+
+  // Tras un envío con errores, lleva el foco al primer campo inválido
+  useEffect(() => {
+    if (state.status === "error") formRef.current?.querySelector<HTMLElement>("[aria-invalid=true]")?.focus();
+  }, [state]);
 
   if (state.status === "success") {
     return (
@@ -28,9 +34,9 @@ export function ContactForm() {
   }
 
   return (
-    <form action={action} noValidate className="grid gap-x-6 gap-y-7 sm:grid-cols-2" aria-describedby="form-status">
+    <form ref={formRef} action={action} noValidate className="grid gap-x-6 gap-y-7 sm:grid-cols-2" aria-describedby="form-status">
       <Field label="Nombre" name="name" autoComplete="name" required defaultValue={f.name} error={err.name?.[0]} />
-      <Field label="Email" name="email" type="email" autoComplete="email" required defaultValue={f.email} error={err.email?.[0]} />
+      <Field label="Email" name="email" type="email" autoComplete="email" spellCheck={false} required defaultValue={f.email} error={err.email?.[0]} />
       <Field label="Teléfono" name="phone" type="tel" autoComplete="tel" inputMode="tel" defaultValue={f.phone} error={err.phone?.[0]} />
       <div className="grid grid-cols-2 gap-6">
         <Field label="Fecha" name="date" type="date" defaultValue={f.date} />
