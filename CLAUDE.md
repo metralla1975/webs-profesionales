@@ -142,7 +142,25 @@ máquina: `npx skills experimental_install`.
 
 ---
 
-## 6. Referencia técnica del estudio
+## 6. Servidores MCP (configurados en `.mcp.json`)
+
+| Servidor | Para qué | Cuándo usarlo |
+|---|---|---|
+| `context7` | Documentación actual y por versión de librerías | **Siempre** que necesites API, configuración o ejemplos de React, Next.js 16, GSAP, Tailwind v4, Motion, Three.js/R3F, Zod… en lugar de fiarte de la memoria. Indica la versión ("Next.js 16") o el ID (`/vercel/next.js`) |
+| `playwright` | Navegar, hacer clic, rellenar formularios, capturas, consola y red | Probar interacciones y flujos de la web en desarrollo; complementa `npm run audit` |
+| `chrome-devtools` | Consola, red, trazas de rendimiento, **Lighthouse**, estilos CSS computados, emulación de dispositivo/red/CPU | Depurar errores, medir rendimiento (LCP, CLS, INP) y pasar Lighthouse antes de entregar |
+
+Reglas:
+- Usa sólo URLs locales (`localhost`) o de los propios proyectos. No inicies sesión en servicios ni introduzcas
+  datos personales en estos navegadores.
+- Las capturas y salidas de Playwright MCP van a `.playwright-mcp/` (ignorado por git).
+- En entornos sin pantalla (sesiones en la nube), `chrome-devtools` necesita `--headless`: se añade con un
+  override local (`claude mcp add --scope local chrome-devtools -- npx chrome-devtools-mcp@latest
+  --no-usage-statistics --headless --isolated`), sin tocar `.mcp.json`.
+
+---
+
+## 7. Referencia técnica del estudio
 
 ### Estructura
 

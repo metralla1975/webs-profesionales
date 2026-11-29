@@ -30,4 +30,7 @@ Título y descripción únicos, canonical, Open Graph (imagen en `opengraph-imag
   Ignora su regla de *Title Case* (en español, mayúscula sólo inicial).
 - Skill `vercel-react-best-practices` para rendimiento de React/Next.
 - `npm run audit` (axe-core WCAG 2.2, LCP/CLS, checks SEO).
-- Lighthouse (requiere red): `npx lighthouse http://localhost:3000 --form-factor=mobile --chrome-flags="--headless --no-sandbox" --view`.
+- MCP `chrome-devtools`: `lighthouse_audit` (accesibilidad, buenas prácticas, SEO), `performance_start_trace`
+  + `performance_analyze_insight` (LCP, CLS, cuellos de botella), emulación de red/CPU lenta.
+- MCP `context7`: documentación actual de Next/React/GSAP antes de proponer una optimización.
+- Lighthouse por CLI (alternativa): `npx lighthouse http://localhost:3000 --form-factor=mobile --chrome-flags="--headless --no-sandbox" --view`.

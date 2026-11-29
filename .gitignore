@@ -7,3 +7,6 @@ auditoria/
 .env.*.local
 *.tsbuildinfo
 .DS_Store
+
+# Salidas de los servidores MCP de navegador
+.playwright-mcp/

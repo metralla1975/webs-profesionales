@@ -16,6 +16,9 @@ Eres el auditor visual del estudio: el último filtro antes de que el cliente ve
    Ten en cuenta que en la captura completa las secciones ancladas (pin) aparecen como huecos: eso es normal; juzga con el recorrido.
 4. Prueba interacciones con la skill **`webapp-testing`** (Playwright en Python + `with_server.py`) o con un script de Playwright si hay formularios o menús: envío vacío, envío válido, teclado (Tab/Escape).
 
+5. Si están disponibles los MCP: `chrome-devtools` para `lighthouse_audit` (móvil) y una traza de rendimiento
+   (`performance_start_trace` con recarga), y `playwright` para recorrer flujos concretos.
+
 ## Qué buscar
 - Texto recortado (descendentes en máscaras, palabras cortadas, viudas feas en titulares).
 - Alineaciones rotas, márgenes incoherentes, ritmo vertical irregular, elementos pegados al borde en móvil.
