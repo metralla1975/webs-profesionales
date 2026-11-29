@@ -19,6 +19,10 @@ Lee `docs/guia-diseno.md` y el playbook del sector en `docs/sectores.md`. Lee `s
 6. **Arquitectura de contenidos**: secciones en orden, objetivo de cada una, CTA principal y secundaria.
 7. **Firma visual**: 1–2 recursos memorables propios del proyecto (no repetir los de la demo).
 8. **Movimiento**: personalidad del motion (pausado/editorial, enérgico, mecánico) para el especialista en animación.
+9. **Plan de animaciones por sección**: qué se anima, cómo y por qué (y qué queda quieto). No animar todo.
+
+Termina con un **resumen para aprobación** (concepto, paleta, tipografías, estructura, animaciones) que se
+presenta al usuario. Nadie empieza a programar hasta que el usuario lo apruebe explícitamente.
 
 ## Criterios
 - Jerarquía clara en 3 segundos: qué es, para quién, qué hago ahora.

@@ -16,10 +16,14 @@ Rellena `proyectos/<slug>/docs/brief.md` con lo que te haya dado el usuario. Haz
 preguntas con lo imprescindible (objetivo y CTA, diferenciales, tono, identidad/fotos, páginas, funcionalidades).
 Lo no respondido queda como `TODO(cliente)` con un valor provisional razonable.
 
-## Fase 2 — Dirección de arte
-Delega en el subagente **disenador-ui-ux** → `docs/direccion-arte.md`. Debe ser distinta de la demo de la
-plantilla (Lumbre) y de proyectos anteriores en `proyectos/`. Muestra al usuario un resumen (concepto, paleta,
-tipografías, secciones) y espera conformidad si el usuario está presente; si pidió autonomía, continúa.
+## Fase 2 — Propuesta y aprobación (obligatoria)
+Delega en el subagente **disenador-ui-ux** → `docs/direccion-arte.md`, siguiendo los pasos de `CLAUDE.md` §1:
+análisis del negocio, dirección estética, colores y tipografías, estructura y animaciones. Debe ser distinta
+de la demo de la plantilla (Lumbre) y de proyectos anteriores en `proyectos/`.
+
+Presenta al usuario la propuesta (concepto, paleta, tipografías, estructura de secciones, plan de
+animaciones) y **detente hasta recibir su aprobación explícita**. No escribas código de maquetación antes.
+Incorpora los cambios que pida y vuelve a presentar si son importantes.
 
 ## Fase 3 — Construcción
 Con el subagente **desarrollador-frontend** (y **especialista-animacion** para el motion):
