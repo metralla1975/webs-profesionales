@@ -234,7 +234,6 @@
     });
   }
   wireScroller($('#quotesTrack'), $('#qPrev'), $('#qNext'), '.quote');
-  wireScroller($('#solViewport'), $('#solPrev'), $('#solNext'), '.sol-card');
 
   /* ------------------------------------------------------------------
      Filtros de proyectos
@@ -302,29 +301,30 @@
       title: 'Decánter Flottweg',
       text: 'Separa el aceite del agua y del orujo por centrifugación, a partir de la masa de aceituna batida. Es el corazón de la almazara: de él depende el rendimiento de cada campaña.',
       facts: [['Tecnología', 'Flottweg, Alemania'], ['Sistemas', 'Dos y tres fases'], ['Con Manzano', 'Venta, montaje y servicio técnico oficial']],
-      tipo: 'tipo-flottweg'
+      tipo: 'tipo-flottweg', cx: 0.156, cy: 0.656
     },
     {
       stage: '2. Decantación',
       title: 'Decantadores',
       text: 'Depósitos de fondo cónico donde el aceite recién extraído reposa. El agua y las impurezas bajan al cono y se purgan por la válvula inferior, y el aceite sale limpio hacia la bodega.',
       facts: [['Material', 'Acero inoxidable AISI 304 o 316'], ['Diseño', 'Fondo cónico con purga inferior'], ['Fabricación', 'Planta de Villafranca de Córdoba']],
-      tipo: 'tipo-depositos'
+      tipo: 'tipo-depositos', cx: 0.5, cy: 0.57
     },
     {
       stage: '3. Almacenamiento',
       title: 'Depósitos de almacenamiento',
       text: 'Guardan el aceite hasta su venta o envasado, protegido de la luz, el oxígeno y los cambios de temperatura. Se fabrican a la medida de cada bodega, con pasarelas y escaleras.',
       facts: [['Material', 'Acero inoxidable AISI 304 o 316'], ['Capacidad', 'A medida de la bodega'], ['Incluye', 'Pasarelas, escaleras y tubería']],
-      tipo: 'tipo-depositos'
+      tipo: 'tipo-depositos', cx: 0.742, cy: 0.472
     }
   ];
   const tourStage = $('#tourStage');
   const tourCanvas = $('#tourCanvas');
   const tourScroller = $('#tourScroller');
   const tourPanel = $('#tourPanel');
-  const hotspots = $$('.hotspot', tourStage);
-  const routeBtns = $$('.tour-route button');
+  const spotHole = $('#tourSpotHole');
+  const shapes = $$('.equip-shape', tourStage);
+  const labels = $$('.equip-label', tourStage);
   let tourIndex = -1;
   let tourOpener = null;
   const isNarrow = () => window.matchMedia('(max-width: 860px)').matches;
@@ -332,22 +332,28 @@
   function zoomTo(i) {
     if (isNarrow()) {
       tourCanvas.style.transform = '';
+      tourCanvas.style.setProperty('--inv', '1');
       if (i < 0) return;
-      const hs = hotspots[i];
-      const left = hs.offsetLeft - tourScroller.clientWidth / 2;
+      const left = TOUR[i].cx * tourCanvas.offsetWidth - tourScroller.clientWidth / 2;
       tourScroller.scrollTo({ left: Math.max(0, left), behavior: reduce ? 'auto' : 'smooth' });
       return;
     }
-    if (i < 0 || reduce) { tourCanvas.style.transform = ''; return; }
-    const hs = hotspots[i];
-    const x = parseFloat(hs.style.getPropertyValue('--x')) / 100;
-    const y = parseFloat(hs.style.getPropertyValue('--y')) / 100;
-    const s = 1.65;
-    const panelW = tourPanel.offsetWidth / tourStage.clientWidth;
-    const cx = (1 - panelW) / 2;       // centro del espacio libre a la izquierda del panel
-    const clamp = v => Math.min(0, Math.max(1 - s, v));
-    const tx = clamp(cx - x * s), ty = clamp(0.5 - y * s);
+    if (i < 0 || reduce) { tourCanvas.style.transform = ''; tourCanvas.style.setProperty('--inv', '1'); return; }
+    const { cx: x, cy: y } = TOUR[i];
+    const s = 1.6;
+    const panelW = (tourPanel.offsetWidth + 16) / tourStage.clientWidth;
+    const cx = (1 - panelW) / 2;       // centro del espacio libre a la izquierda de la ficha
+    const clamp = (v, extra = 0) => Math.min(0, Math.max(1 - s - extra, v));
+    // en horizontal se permite desplazar más, porque el hueco queda tapado por la ficha
+    const tx = clamp(cx - x * s, panelW), ty = clamp(0.5 - y * s);
     tourCanvas.style.transform = `translate(${(tx * 100).toFixed(2)}%, ${(ty * 100).toFixed(2)}%) scale(${s})`;
+    tourCanvas.style.setProperty('--inv', (1 / s).toFixed(4));
+  }
+
+  function markEquip(i) {
+    shapes.forEach((el, k) => el.classList.toggle('is-active', k === i));
+    labels.forEach((el, k) => { el.classList.toggle('is-active', k === i); el.setAttribute('aria-expanded', String(k === i)); });
+    spotHole.setAttribute('points', i >= 0 ? shapes[i].getAttribute('points') : '');
   }
 
   function openTour(i, fromEl) {
@@ -363,30 +369,39 @@
     tourPanel.scrollTop = 0;
     tourPanel.style.animation = 'none'; void tourPanel.offsetWidth; tourPanel.style.animation = '';
     tourStage.classList.add('is-open');
-    hotspots.forEach((h, k) => { h.classList.toggle('is-active', k === tourIndex); h.setAttribute('aria-expanded', String(k === tourIndex)); });
-    routeBtns.forEach((b, k) => b.classList.toggle('is-on', k === tourIndex));
+    markEquip(tourIndex);
     zoomTo(tourIndex);
   }
   function closeTour() {
     tourIndex = -1;
     tourPanel.hidden = true;
     tourStage.classList.remove('is-open');
-    hotspots.forEach(h => { h.classList.remove('is-active'); h.setAttribute('aria-expanded', 'false'); });
-    routeBtns.forEach(b => b.classList.remove('is-on'));
+    markEquip(-1);
     zoomTo(-1);
-    if (tourOpener) { tourOpener.focus({ preventScroll: true }); tourOpener = null; }
+    if (tourOpener && tourOpener.focus) tourOpener.focus({ preventScroll: true });
+    tourOpener = null;
   }
+  const toggleEquip = (i, el) => (i === tourIndex ? closeTour() : openTour(i, el));
 
-  hotspots.forEach(h => h.addEventListener('click', () => {
-    const i = +h.dataset.i;
-    i === tourIndex ? closeTour() : openTour(i, h);
-  }));
-  routeBtns.forEach(b => b.addEventListener('click', () => {
-    const i = +b.dataset.open;
-    if (lenis) lenis.scrollTo(tourStage, { offset: -90, duration: 1 });
-    else tourStage.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
-    openTour(i, b);
-  }));
+  // Tocar la máquina (zona dibujada sobre la foto) o su nombre abre la ficha
+  shapes.forEach(el => {
+    const i = +el.dataset.i;
+    el.addEventListener('click', () => toggleEquip(i, labels[i]));
+    el.addEventListener('pointerenter', () => labels[i].classList.add('is-hover'));
+    el.addEventListener('pointerleave', () => labels[i].classList.remove('is-hover'));
+  });
+  labels.forEach(el => {
+    const i = +el.dataset.i;
+    el.addEventListener('click', () => toggleEquip(i, el));
+    el.addEventListener('pointerenter', () => shapes[i].classList.add('is-hover'));
+    el.addEventListener('pointerleave', () => shapes[i].classList.remove('is-hover'));
+    el.addEventListener('focus', () => shapes[i].classList.add('is-hover'));
+    el.addEventListener('blur', () => shapes[i].classList.remove('is-hover'));
+  });
+  // Tocar fuera de las máquinas cierra la ficha
+  tourCanvas.addEventListener('click', e => {
+    if (tourIndex >= 0 && !e.target.closest('.equip-shape, .equip-label')) closeTour();
+  });
   $('#tourClose').addEventListener('click', closeTour);
   $('#tpPrev').addEventListener('click', () => openTour(tourIndex - 1));
   $('#tpNext').addEventListener('click', () => openTour(tourIndex + 1));
@@ -500,34 +515,29 @@
     });
   });
 
-  // --- Soluciones: brillo de acero en las tarjetas + scroll horizontal fijado en escritorio
-  $$('.sol-card .ph').forEach(ph => {
-    const w = document.createElement('div');
-    w.className = 'sheen';
-    ph.parentNode.insertBefore(w, ph); w.appendChild(ph);
-  });
   const mm = gsap.matchMedia();
   mm.add('(min-width: 901px)', () => {
-    const track = $('#solTrack');
-    const viewport = $('#solViewport');
-    const dist = () => Math.max(0, track.scrollWidth - viewport.clientWidth);
-    gsap.to(track, {
-      x: () => -dist(), ease: 'none',
-      scrollTrigger: { trigger: '.solutions', start: 'top top', end: () => '+=' + dist(), pin: true, scrub: 0.6, invalidateOnRefresh: true, anticipatePin: 1 }
-    });
     // Alianza: las dos mitades se unen
     gsap.fromTo('.half-m', { xPercent: -70 }, { xPercent: 0, ease: 'power2.out', scrollTrigger: { trigger: '.alliance-stage', start: 'top 90%', end: 'center 55%', scrub: 0.6 } });
     gsap.fromTo('.half-f', { xPercent: 70 }, { xPercent: 0, ease: 'power2.out', scrollTrigger: { trigger: '.alliance-stage', start: 'top 90%', end: 'center 55%', scrub: 0.6 } });
   });
   mm.add('(max-width: 900px)', () => {
-    gsap.from('.sol-card', { opacity: 0, x: 60, stagger: 0.08, duration: 0.9, ease: 'power3.out', scrollTrigger: { trigger: '.solutions-track', start: 'top 85%', once: true } });
     gsap.from('.half-m', { yPercent: -30, opacity: 0, duration: 1, ease: 'power3.out', scrollTrigger: { trigger: '.alliance-stage', start: 'top 85%', once: true } });
     gsap.from('.half-f', { yPercent: 30, opacity: 0, duration: 1, ease: 'power3.out', scrollTrigger: { trigger: '.alliance-stage', start: 'top 85%', once: true } });
   });
 
-  // --- Recorrido: la imagen se asienta y los puntos aparecen en orden
+  // --- Nave interactiva: la imagen se asienta, se dibuja el contorno de cada equipo y aparecen los nombres
   gsap.from('.tour-canvas img', { scale: 1.12, ease: 'none', scrollTrigger: { trigger: '.tour-stage', start: 'top bottom', end: 'center center', scrub: true } });
-  gsap.from('.hotspot', { opacity: 0, scale: 0.3, duration: 0.7, stagger: 0.18, ease: 'back.out(2.2)', scrollTrigger: { trigger: '.tour-stage', start: 'top 70%', once: true } });
+  ScrollTrigger.create({
+    trigger: '.tour-stage', start: 'top 65%', once: true,
+    onEnter: () => {
+      shapes.forEach((el, k) => {
+        setTimeout(() => el.classList.add('is-intro'), k * 250);
+        setTimeout(() => el.classList.remove('is-intro'), 2600 + k * 250);
+      });
+      gsap.fromTo('.equip-label', { opacity: 0 }, { opacity: 1, duration: 0.7, stagger: 0.25, ease: 'power2.out', clearProps: 'opacity' });
+    }
+  });
 
   // --- Proceso: el cordón de soldadura recorre los pasos
   const steps = $('.steps');

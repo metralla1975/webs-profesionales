@@ -34,7 +34,6 @@
     </a>
     <nav class="nav-links" id="navLinks" aria-label="Principal">
       <a href="#soluciones">Soluciones</a>
-      <a href="#recorrido">Recorrido</a>
       <a href="#proceso">Proceso</a>
       <a href="#flottweg">Flottweg</a>
       <a href="#historia">Historia</a>
@@ -110,66 +109,11 @@
   </div>
 </section>
 
-<!-- 3. Soluciones (scroll horizontal en escritorio) -->
-<section class="solutions" id="soluciones">
-  <div class="solutions-pin">
-    <div class="wrap solutions-head">
-      <h2 class="h-section reveal-lines">Lo que fabricamos<br>e instalamos</h2>
-      <p class="lead">Del depósito suelto a la almazara completa. Todo sale de nuestras plantas de Bujalance y Villafranca de Córdoba.</p>
-    </div>
-    <div class="solutions-viewport" id="solViewport">
-      <ul class="solutions-track" id="solTrack">
-        <li class="sol-card">
-          <div class="ph ph-tall" data-ph="Foto: batería de depósitos de inoxidable en una bodega de almazara, luz lateral"></div>
-          <h3>Depósitos de acero inoxidable</h3>
-          <p>Para decantación, selección y almacenamiento de aceite. Fondos cónicos o planos, con o sin aislamiento, a la medida de su bodega.</p>
-          <ul class="specs"><li>AISI 304 y 316</li><li>Interior pulido sanitario</li><li>Fabricación a medida</li></ul>
-        </li>
-        <li class="sol-card">
-          <div class="ph ph-tall" data-ph="Foto: sala de molturación completa con decánteres y batidoras"></div>
-          <h3>Almazaras llave en mano</h3>
-          <p>Proyecto, fabricación, montaje y puesta en marcha de la línea completa: recepción, limpieza, molienda, batido, extracción y bodega.</p>
-          <ul class="specs"><li>Ingeniería propia</li><li>Montaje con equipo propio</li><li>Puesta en marcha en campaña</li></ul>
-        </li>
-        <li class="sol-card sol-card-blue">
-          <div class="ph ph-tall" data-ph="Foto: decánter Flottweg instalado, primer plano del bastidor"></div>
-          <h3>Maquinaria Flottweg</h3>
-          <p>Decánteres y separadoras verticales de Flottweg, con la venta, la instalación y el servicio técnico en manos de Manzano.</p>
-          <ul class="specs"><li>Representante exclusivo</li><li>España, Portugal y Marruecos</li><li>Repuestos originales</li></ul>
-        </li>
-        <li class="sol-card">
-          <div class="ph ph-tall" data-ph="Foto: depósitos de vino en bodega, pasarela superior"></div>
-          <h3>Bodegas e industria alimentaria</h3>
-          <p>La misma calderería sanitaria aplicada al vino y a otros líquidos alimentarios: depósitos, pasarelas, tuberías e intercambiadores.</p>
-          <ul class="specs"><li>Vinificación y crianza</li><li>Pasarelas y escaleras</li><li>Tubería de proceso</li></ul>
-        </li>
-        <li class="sol-card">
-          <div class="ph ph-tall" data-ph="Foto: técnico revisando una instalación durante la campaña"></div>
-          <h3>Servicio técnico y mantenimiento</h3>
-          <p>Revisión antes de campaña, reparaciones y ampliaciones. Conocemos cada soldadura porque la hicimos nosotros.</p>
-          <ul class="specs"><li>Mantenimiento preventivo</li><li>Ampliaciones de bodega</li><li>Asistencia en campaña</li></ul>
-        </li>
-      </ul>
-    </div>
-    <div class="wrap sol-nav" aria-label="Navegar soluciones">
-      <button class="round-btn" id="solPrev" aria-label="Solución anterior">‹</button>
-      <button class="round-btn" id="solNext" aria-label="Solución siguiente">›</button>
-    </div>
-  </div>
-</section>
-
-<!-- 3b. Recorrido interactivo por una almazara -->
-<section class="tour" id="recorrido" aria-labelledby="tourTitle">
+<!-- 3. Lo que fabricamos: nave interactiva -->
+<section class="tour" id="soluciones" aria-labelledby="tourTitle">
   <div class="wrap tour-head">
-    <h2 class="h-section reveal-lines" id="tourTitle">Recorra una<br>almazara Manzano</h2>
-    <div>
-      <p class="lead">Toque cada punto para ver qué es cada equipo y para qué sirve. Están numerados en el orden en que los recorre el aceite.</p>
-      <ol class="tour-route" aria-label="Recorrido del aceite">
-        <li><button type="button" data-open="0"><span>1</span>Extracción</button></li>
-        <li><button type="button" data-open="1"><span>2</span>Decantación</button></li>
-        <li><button type="button" data-open="2"><span>3</span>Almacenamiento</button></li>
-      </ol>
-    </div>
+    <h2 class="h-section reveal-lines" id="tourTitle">Lo que fabricamos<br>e instalamos</h2>
+    <p class="lead">Toque cualquier equipo de la nave para ver qué es y para qué sirve. Todo sale de nuestras plantas de Bujalance y Villafranca de Córdoba.</p>
   </div>
 
   <div class="wrap">
@@ -177,15 +121,21 @@
       <div class="tour-scroller" id="tourScroller">
         <div class="tour-canvas" id="tourCanvas">
           <img src="assets/almazara-interior.jpg" alt="Interior de una almazara con un decánter a la izquierda, cuatro decantadores de fondo cónico en el centro y depósitos altos de almacenamiento a la derecha" width="1024" height="572">
-          <button type="button" class="hotspot" data-i="0" style="--x:20%;--y:58%" aria-label="1. Decánter Flottweg">
-            <span class="hs-dot">1</span><span class="hs-label">Decánter Flottweg</span>
-          </button>
-          <button type="button" class="hotspot" data-i="1" style="--x:50.5%;--y:53%" aria-label="2. Decantadores">
-            <span class="hs-dot">2</span><span class="hs-label">Decantadores</span>
-          </button>
-          <button type="button" class="hotspot" data-i="2" style="--x:76%;--y:42%" aria-label="3. Depósitos de almacenamiento">
-            <span class="hs-dot">3</span><span class="hs-label">Depósitos de almacenamiento</span>
-          </button>
+          <svg class="tour-map" viewBox="0 0 1024 572" preserveAspectRatio="none" aria-hidden="true">
+            <defs>
+              <mask id="tourSpot" maskUnits="userSpaceOnUse" x="0" y="0" width="1024" height="572">
+                <rect width="1024" height="572" fill="#fff" />
+                <polygon id="tourSpotHole" points="" fill="#000" />
+              </mask>
+            </defs>
+            <rect class="tour-dim" width="1024" height="572" mask="url(#tourSpot)" />
+            <polygon class="equip-shape" data-i="0" points="14,372 40,352 105,295 160,270 240,262 250,248 300,248 308,262 306,420 300,430 195,492 48,492 14,462" />
+            <polygon class="equip-shape" data-i="1" points="358,252 664,252 664,400 358,400" />
+            <polygon class="equip-shape" data-i="2" points="668,215 700,188 745,150 830,138 860,160 860,402 800,402 668,392" />
+          </svg>
+          <button type="button" class="equip-label" data-i="0" style="--x:15.6%;--y:41.6%" aria-expanded="false">Decánter Flottweg</button>
+          <button type="button" class="equip-label" data-i="1" style="--x:49.9%;--y:42%" aria-expanded="false">Decantadores</button>
+          <button type="button" class="equip-label" data-i="2" style="--x:74.7%;--y:22.5%" aria-expanded="false">Depósitos de almacenamiento</button>
         </div>
       </div>
 
@@ -206,6 +156,24 @@
       </aside>
     </div>
     <p class="note tour-note">Imagen de demostración generada con IA y datos técnicos de ejemplo, pendientes de revisión por Calderería Manzano. En móvil, deslice la imagen para ver toda la nave.</p>
+
+    <div class="also">
+      <h3 class="also-title">Y además</h3>
+      <ul class="also-list">
+        <li>
+          <h4>Almazaras llave en mano</h4>
+          <p>Proyecto, fabricación, montaje y puesta en marcha de la línea completa, de la tolva de recepción a la bodega.</p>
+        </li>
+        <li>
+          <h4>Bodegas e industria alimentaria</h4>
+          <p>La misma calderería sanitaria aplicada al vino y a otros líquidos: depósitos, pasarelas, tuberías e intercambiadores.</p>
+        </li>
+        <li>
+          <h4>Servicio técnico y mantenimiento</h4>
+          <p>Revisión antes de campaña, reparaciones y ampliaciones. Conocemos cada soldadura porque la hicimos nosotros.</p>
+        </li>
+      </ul>
+    </div>
   </div>
 </section>
 
