@@ -1,0 +1,481 @@
+/* Calderería Manzano — interacción y animación */
+(() => {
+  'use strict';
+
+  const $ = (s, c = document) => c.querySelector(s);
+  const $$ = (s, c = document) => Array.from(c.querySelectorAll(s));
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const hasGsap = !!(window.gsap && window.ScrollTrigger);
+  const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  document.documentElement.classList.add('js');
+
+  /* ------------------------------------------------------------------
+     Secuencia de fotogramas del hero
+  ------------------------------------------------------------------ */
+  const FRAME_COUNT = 190;
+  const IMG_W = 1280, IMG_H = 720;
+  const DOOR = { x: 0.523, y: 0.575 }; // puerta central iluminada en el último fotograma
+  const frameSrc = i => `frames/f${String(i + 1).padStart(3, '0')}.webp`;
+  const frames = new Array(FRAME_COUNT);
+  const ready = new Uint8Array(FRAME_COUNT);
+
+  const canvas = $('#heroCanvas');
+  const ctx = canvas.getContext('2d');
+  const state = { frame: 0 };
+  let lastDrawn = -1;
+
+  // Orden de carga: primero un fotograma de cada 4 (para poder hacer scroll ya), luego el resto
+  const order = [];
+  const seen = new Set();
+  const push = i => { if (!seen.has(i)) { seen.add(i); order.push(i); } };
+  push(0); push(FRAME_COUNT - 1);
+  [8, 4, 2, 1].forEach(step => { for (let i = 0; i < FRAME_COUNT; i += step) push(i); });
+  const firstPass = order.filter(i => i % 4 === 0 || i === FRAME_COUNT - 1).length;
+  let loadedCount = 0;
+  let firstPassDone = false;
+
+  function loadFrames(onProgress) {
+    let cursor = 0, active = 0;
+    const MAX = 6;
+    const next = () => {
+      while (active < MAX && cursor < order.length) {
+        const i = order[cursor++];
+        active++;
+        const img = new Image();
+        img.decoding = 'async';
+        img.onload = img.onerror = () => {
+          active--;
+          if (img.naturalWidth) { frames[i] = img; ready[i] = 1; }
+          loadedCount++;
+          onProgress(i);
+          next();
+        };
+        img.src = frameSrc(i);
+      }
+    };
+    next();
+  }
+
+  function nearestReady(i) {
+    if (ready[i]) return i;
+    for (let d = 1; d < FRAME_COUNT; d++) {
+      if (i - d >= 0 && ready[i - d]) return i - d;
+      if (i + d < FRAME_COUNT && ready[i + d]) return i + d;
+    }
+    return -1;
+  }
+
+  let cw = 0, ch = 0, dpr = 1;
+  function sizeCanvas() {
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    cw = canvas.clientWidth; ch = canvas.clientHeight;
+    canvas.width = Math.round(cw * dpr);
+    canvas.height = Math.round(ch * dpr);
+    // Origen del zoom final: la puerta central
+    const s = Math.max(cw / IMG_W, ch / IMG_H);
+    const ox = (cw - IMG_W * s) / 2 + DOOR.x * IMG_W * s;
+    const oy = (ch - IMG_H * s) / 2 + DOOR.y * IMG_H * s;
+    canvas.style.transformOrigin = `${ox}px ${oy}px`;
+    lastDrawn = -1;
+    render();
+  }
+
+  function render() {
+    const want = Math.round(state.frame);
+    const i = nearestReady(want);
+    if (i < 0 || i === lastDrawn) return;
+    const img = frames[i];
+    const W = canvas.width, H = canvas.height;
+    const s = Math.max(W / IMG_W, H / IMG_H);
+    const w = IMG_W * s, h = IMG_H * s;
+    ctx.drawImage(img, (W - w) / 2, (H - h) / 2, w, h);
+    lastDrawn = i;
+  }
+
+  /* ------------------------------------------------------------------
+     Loader
+  ------------------------------------------------------------------ */
+  const loader = $('#loader');
+  const loaderYear = $('#loaderYear');
+  const loaderBar = $('#loaderBar');
+  const startTime = performance.now();
+  let loaderClosed = false;
+
+  function closeLoader() {
+    if (loaderClosed) return;
+    loaderClosed = true;
+    const wait = Math.max(0, 1300 - (performance.now() - startTime));
+    setTimeout(() => {
+      loaderYear.textContent = '2026';
+      loaderBar.style.width = '100%';
+      loader.classList.add('is-done');
+      introHero();
+      setTimeout(() => loader.remove(), 1200);
+    }, wait);
+  }
+  setTimeout(closeLoader, reduce ? 400 : 5000); // nunca bloquear más de 5 s
+
+  loadFrames(i => {
+    if (i === Math.round(state.frame) || !ready[lastDrawn]) { lastDrawn = -1; render(); }
+    if (!firstPassDone) {
+      const p = Math.min(1, loadedCount / firstPass);
+      loaderYear.textContent = String(1918 + Math.round(108 * p));
+      loaderBar.style.width = (p * 100).toFixed(1) + '%';
+      if (loadedCount >= firstPass) { firstPassDone = true; closeLoader(); }
+    } else {
+      lastDrawn = -1; render();
+    }
+  });
+
+  window.addEventListener('resize', () => { sizeCanvas(); });
+  sizeCanvas();
+
+  /* ------------------------------------------------------------------
+     Navegación
+  ------------------------------------------------------------------ */
+  const nav = $('#nav');
+  const navToggle = $('#navToggle');
+  navToggle.addEventListener('click', () => {
+    const open = !nav.classList.contains('is-open');
+    nav.classList.toggle('is-open', open);
+    navToggle.setAttribute('aria-expanded', String(open));
+    if (lenis) open ? lenis.stop() : lenis.start();
+  });
+
+  let lastY = 0;
+  function onScrollNav(y) {
+    nav.classList.toggle('is-solid', y > 60);
+    const goingDown = y > lastY + 2;
+    const goingUp = y < lastY - 2;
+    if (goingDown && y > window.innerHeight * 0.9 && !nav.classList.contains('is-open')) nav.classList.add('is-hidden');
+    if (goingUp) nav.classList.remove('is-hidden');
+    lastY = y;
+  }
+
+  /* ------------------------------------------------------------------
+     Scroll suave (Lenis) + GSAP
+  ------------------------------------------------------------------ */
+  let lenis = null;
+  if (!reduce && window.Lenis) {
+    lenis = new window.Lenis({ lerp: 0.1, smoothWheel: true });
+    lenis.on('scroll', e => onScrollNav(e.scroll));
+    if (hasGsap) {
+      lenis.on('scroll', window.ScrollTrigger.update);
+      gsap.ticker.add(t => lenis.raf(t * 1000));
+      gsap.ticker.lagSmoothing(0);
+    } else {
+      const raf = t => { lenis.raf(t); requestAnimationFrame(raf); };
+      requestAnimationFrame(raf);
+    }
+  } else {
+    window.addEventListener('scroll', () => onScrollNav(window.scrollY), { passive: true });
+  }
+
+  $$('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const id = a.getAttribute('href');
+      if (id.length < 2) { e.preventDefault(); return; }
+      const target = $(id);
+      if (!target) return;
+      e.preventDefault();
+      nav.classList.remove('is-open');
+      navToggle.setAttribute('aria-expanded', 'false');
+      if (lenis) { lenis.start(); lenis.scrollTo(id === '#inicio' ? 0 : target, { offset: -70, duration: 1.6 }); }
+      else target.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
+    });
+  });
+
+  /* ------------------------------------------------------------------
+     La palabra MANZANO del pie ocupa exactamente el ancho disponible
+  ------------------------------------------------------------------ */
+  const footerWord = $('#footerWord');
+  function fitFooter() {
+    const box = footerWord.parentElement;
+    const avail = box.clientWidth - parseFloat(getComputedStyle(box).paddingLeft) - parseFloat(getComputedStyle(box).paddingRight);
+    footerWord.style.fontSize = '100px';
+    footerWord.style.display = 'inline-block';
+    const w = footerWord.getBoundingClientRect().width;
+    footerWord.style.display = '';
+    if (w > 0) footerWord.style.fontSize = (100 * avail / w * 0.995).toFixed(2) + 'px';
+  }
+  fitFooter();
+  window.addEventListener('resize', fitFooter);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitFooter);
+
+  /* ------------------------------------------------------------------
+     Botones magnéticos
+  ------------------------------------------------------------------ */
+  if (finePointer && !reduce) {
+    $$('.magnetic').forEach(el => {
+      el.addEventListener('pointermove', e => {
+        const r = el.getBoundingClientRect();
+        el.style.setProperty('--bx', ((e.clientX - r.left - r.width / 2) * 0.25).toFixed(1) + 'px');
+        el.style.setProperty('--by', ((e.clientY - r.top - r.height / 2) * 0.35).toFixed(1) + 'px');
+      });
+      el.addEventListener('pointerleave', () => { el.style.setProperty('--bx', '0px'); el.style.setProperty('--by', '0px'); });
+    });
+  }
+
+  /* ------------------------------------------------------------------
+     Carruseles nativos (soluciones en móvil, testimonios)
+  ------------------------------------------------------------------ */
+  function wireScroller(track, prev, next, itemSel) {
+    const step = dir => {
+      const item = track.querySelector(itemSel);
+      const gap = parseFloat(getComputedStyle(track.firstElementChild || track).columnGap || getComputedStyle(track).columnGap) || 24;
+      const w = item ? item.getBoundingClientRect().width + gap : track.clientWidth;
+      track.scrollBy({ left: dir * w, behavior: reduce ? 'auto' : 'smooth' });
+    };
+    prev && prev.addEventListener('click', () => step(-1));
+    next && next.addEventListener('click', () => step(1));
+    track.addEventListener('keydown', e => {
+      if (e.key === 'ArrowRight') { e.preventDefault(); step(1); }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); step(-1); }
+    });
+  }
+  wireScroller($('#quotesTrack'), $('#qPrev'), $('#qNext'), '.quote');
+  wireScroller($('#solViewport'), $('#solPrev'), $('#solNext'), '.sol-card');
+
+  /* ------------------------------------------------------------------
+     Filtros de proyectos
+  ------------------------------------------------------------------ */
+  $$('.chip').forEach(chip => {
+    chip.addEventListener('click', () => {
+      const f = chip.dataset.filter;
+      $$('.chip').forEach(c => { const on = c === chip; c.classList.toggle('is-on', on); c.setAttribute('aria-pressed', String(on)); });
+      const shown = [];
+      $$('.tile').forEach(t => {
+        const match = f === 'todos' || t.dataset.cat.split(' ').includes(f);
+        t.classList.toggle('is-out', !match);
+        if (match) shown.push(t);
+      });
+      if (hasGsap && !reduce) gsap.fromTo(shown, { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.6, stagger: 0.06, ease: 'power3.out' });
+      if (hasGsap) ScrollTrigger.refresh();
+    });
+  });
+
+  /* ------------------------------------------------------------------
+     Formulario por pasos (demo, sin envío real)
+  ------------------------------------------------------------------ */
+  const form = $('#quoteForm');
+  const fsteps = $$('.fstep', form);
+  const btnNext = $('#formNext'), btnBack = $('#formBack'), btnSend = $('#formSend');
+  const formError = $('#formError'), formBar = $('#formBar'), stepLabel = $('#formStepLabel');
+  let fIndex = 0;
+
+  function showStep(i) {
+    fIndex = i;
+    fsteps.forEach((s, k) => s.classList.toggle('is-active', k === i));
+    btnBack.hidden = i === 0;
+    btnNext.hidden = i === fsteps.length - 1;
+    btnSend.hidden = i !== fsteps.length - 1;
+    formBar.style.width = ((i + 1) / fsteps.length * 100) + '%';
+    stepLabel.textContent = `Paso ${i + 1} de ${fsteps.length}`;
+    formError.textContent = '';
+  }
+  btnNext.addEventListener('click', () => showStep(Math.min(fIndex + 1, fsteps.length - 1)));
+  btnBack.addEventListener('click', () => showStep(Math.max(fIndex - 1, 0)));
+
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    const nombre = $('#nombre'), email = $('#email'), priv = $('#privacidad');
+    [nombre, email].forEach(f => f.removeAttribute('aria-invalid'));
+    let msg = '';
+    if (!nombre.value.trim()) { msg = 'Escriba su nombre para que sepamos por quién preguntar.'; nombre.setAttribute('aria-invalid', 'true'); nombre.focus(); }
+    else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim())) { msg = 'Revise el email: debe tener el formato nombre@empresa.es.'; email.setAttribute('aria-invalid', 'true'); email.focus(); }
+    else if (!priv.checked) { msg = 'Marque la casilla de privacidad para poder tratar sus datos.'; priv.focus(); }
+    if (msg) { formError.textContent = msg; return; }
+    fsteps.forEach(s => s.classList.remove('is-active'));
+    $('.form-actions', form).hidden = true;
+    formError.textContent = '';
+    stepLabel.textContent = 'Listo';
+    formBar.style.width = '100%';
+    $('#formDone').hidden = false;
+  });
+
+  /* ------------------------------------------------------------------
+     Utilidades de texto
+  ------------------------------------------------------------------ */
+  function splitLines(el) {
+    const parts = el.innerHTML.split(/<br\s*\/?>/i);
+    el.innerHTML = parts.map(p => `<span class="line-mask"><span>${p.trim()}</span></span>`).join('');
+    return $$('.line-mask > span', el);
+  }
+  function splitWords(el) {
+    const words = el.textContent.trim().split(/\s+/);
+    el.innerHTML = words.map(w => `<span class="w">${w}</span>`).join(' ');
+    return $$('.w', el);
+  }
+
+  /* ------------------------------------------------------------------
+     Intro del hero tras el loader
+  ------------------------------------------------------------------ */
+  let heroIntroLines = null;
+  function introHero() {
+    if (!hasGsap || reduce || !heroIntroLines) return;
+    gsap.fromTo(heroIntroLines, { yPercent: 110 }, { yPercent: 0, duration: 1.2, stagger: 0.1, ease: 'expo.out', delay: 0.35 });
+    gsap.fromTo('.hero-kicker', { opacity: 0, y: 16 }, { opacity: 0.85, y: 0, duration: 1, ease: 'power3.out', delay: 0.6 });
+    gsap.fromTo('#heroHint', { opacity: 0 }, { opacity: 0.85, duration: 1, delay: 1.1 });
+  }
+
+  /* ------------------------------------------------------------------
+     Sin GSAP o con movimiento reducido: estado final estático
+  ------------------------------------------------------------------ */
+  if (!hasGsap || reduce) {
+    state.frame = FRAME_COUNT - 1;
+    lastDrawn = -1; render();
+    if (!hasGsap && !reduce) {
+      document.querySelector('.hero').style.height = 'auto';
+      $('.hero-sticky').style.position = 'relative';
+      $('.step-1').style.display = 'none';
+      $('.step-2').style.display = 'none';
+      const s3 = $('.step-3'); s3.style.opacity = 1; s3.style.visibility = 'visible';
+    }
+    return;
+  }
+
+  /* ------------------------------------------------------------------
+     Animaciones con GSAP + ScrollTrigger
+  ------------------------------------------------------------------ */
+  gsap.registerPlugin(ScrollTrigger);
+
+  heroIntroLines = splitLines($('.step-1 .hero-title'));
+  splitLines($('.step-3 .hero-title'));
+
+  // --- Hero: vídeo controlado por scroll, textos en tres fases y entrada por la puerta
+  const heroTl = gsap.timeline({
+    defaults: { ease: 'none' },
+    scrollTrigger: {
+      trigger: '.hero', start: 'top top', end: 'bottom bottom', scrub: 0.6,
+      onUpdate: self => { document.body.classList.toggle('hero-done', self.progress > 0.97); }
+    }
+  });
+  heroTl
+    .to(state, { frame: FRAME_COUNT - 1, duration: 0.76, onUpdate: render }, 0)
+    .to('#heroHint', { autoAlpha: 0, duration: 0.03 }, 0.02)
+    .to('.step-1', { autoAlpha: 0, y: -60, duration: 0.07, ease: 'power1.in' }, 0.07)
+    .fromTo('.step-2', { autoAlpha: 0, y: 60 }, { autoAlpha: 1, y: 0, duration: 0.08, ease: 'power2.out' }, 0.2)
+    .to('.step-2', { autoAlpha: 0, y: -60, duration: 0.07, ease: 'power1.in' }, 0.42)
+    .fromTo('.step-3', { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.01 }, 0.58)
+    .fromTo('.step-3 .line-mask > span', { yPercent: 110 }, { yPercent: 0, duration: 0.09, stagger: 0.025, ease: 'power3.out' }, 0.58)
+    .fromTo(['.step-3 .hero-sub', '.step-3 .hero-ctas'], { autoAlpha: 0, y: 30 }, { autoAlpha: 1, y: 0, duration: 0.07, stagger: 0.02, ease: 'power2.out' }, 0.63)
+    .to('.step-3', { autoAlpha: 0, y: -40, duration: 0.05, ease: 'power1.in' }, 0.8)
+    .to('.hero-shade', { opacity: 0, duration: 0.06 }, 0.8)
+    .to('#heroCanvas', { scale: 9, duration: 0.2, ease: 'power3.in' }, 0.8)
+    .to('#heroFlood', { opacity: 1, duration: 0.07, ease: 'power1.in' }, 0.93);
+
+  // --- Títulos de sección: revelado por líneas
+  $$('.reveal-lines').forEach(el => {
+    const lines = splitLines(el);
+    gsap.from(lines, {
+      yPercent: 110, duration: 1.1, stagger: 0.09, ease: 'expo.out',
+      scrollTrigger: { trigger: el, start: 'top 88%', once: true }
+    });
+  });
+
+  // --- Manifiesto: palabras que se encienden con el scroll
+  const words = splitWords($('#manifestText'));
+  gsap.fromTo(words, { opacity: 0.16 }, {
+    opacity: 1, stagger: 0.05, ease: 'none',
+    scrollTrigger: { trigger: '#manifestText', start: 'top 80%', end: 'bottom 45%', scrub: true }
+  });
+
+  // --- Contadores
+  $$('.count').forEach(el => {
+    const to = +el.dataset.to, from = +(el.dataset.from || 0), prefix = el.dataset.prefix || '';
+    const o = { v: from };
+    ScrollTrigger.create({
+      trigger: el, start: 'top 90%', once: true,
+      onEnter: () => gsap.fromTo(o, { v: from }, { v: to, duration: 2, ease: 'power3.out', onUpdate: () => { el.textContent = prefix + Math.round(o.v); }, onComplete: () => { el.textContent = prefix + to; } })
+    });
+  });
+
+  // --- Soluciones: brillo de acero en las tarjetas + scroll horizontal fijado en escritorio
+  $$('.sol-card .ph').forEach(ph => {
+    const w = document.createElement('div');
+    w.className = 'sheen';
+    ph.parentNode.insertBefore(w, ph); w.appendChild(ph);
+  });
+  const mm = gsap.matchMedia();
+  mm.add('(min-width: 901px)', () => {
+    const track = $('#solTrack');
+    const viewport = $('#solViewport');
+    const dist = () => Math.max(0, track.scrollWidth - viewport.clientWidth);
+    gsap.to(track, {
+      x: () => -dist(), ease: 'none',
+      scrollTrigger: { trigger: '.solutions', start: 'top top', end: () => '+=' + dist(), pin: true, scrub: 0.6, invalidateOnRefresh: true, anticipatePin: 1 }
+    });
+    // Alianza: las dos mitades se unen
+    gsap.fromTo('.half-m', { xPercent: -70 }, { xPercent: 0, ease: 'power2.out', scrollTrigger: { trigger: '.alliance-stage', start: 'top 90%', end: 'center 55%', scrub: 0.6 } });
+    gsap.fromTo('.half-f', { xPercent: 70 }, { xPercent: 0, ease: 'power2.out', scrollTrigger: { trigger: '.alliance-stage', start: 'top 90%', end: 'center 55%', scrub: 0.6 } });
+  });
+  mm.add('(max-width: 900px)', () => {
+    gsap.from('.sol-card', { opacity: 0, x: 60, stagger: 0.08, duration: 0.9, ease: 'power3.out', scrollTrigger: { trigger: '.solutions-track', start: 'top 85%', once: true } });
+    gsap.from('.half-m', { yPercent: -30, opacity: 0, duration: 1, ease: 'power3.out', scrollTrigger: { trigger: '.alliance-stage', start: 'top 85%', once: true } });
+    gsap.from('.half-f', { yPercent: 30, opacity: 0, duration: 1, ease: 'power3.out', scrollTrigger: { trigger: '.alliance-stage', start: 'top 85%', once: true } });
+  });
+
+  // --- Proceso: el cordón de soldadura recorre los pasos
+  const steps = $('.steps');
+  const weld = $('.weld');
+  const weldPath = $('#weldPath');
+  const arc = $('#weldArc');
+  const placeWeld = () => {
+    weld.style.top = steps.offsetTop + 'px';
+    weld.style.height = steps.offsetHeight + 'px';
+    weld.style.bottom = 'auto';
+  };
+  placeWeld();
+  weldPath.style.strokeDasharray = '1000';
+  weldPath.style.strokeDashoffset = '1000';
+  ScrollTrigger.create({
+    trigger: steps, start: 'top 70%', end: 'bottom 55%', scrub: 0.4,
+    onRefreshInit: placeWeld,
+    onUpdate: self => {
+      const p = self.progress;
+      weldPath.style.strokeDashoffset = String(1000 * (1 - p));
+      arc.style.top = (p * 100) + '%';
+      arc.style.opacity = p > 0.002 && p < 0.998 ? (0.75 + Math.random() * 0.25).toFixed(2) : '0';
+    }
+  });
+  $$('.step').forEach(step => {
+    gsap.fromTo(step, { opacity: 0.32 }, { opacity: 1, duration: 0.4, scrollTrigger: { trigger: step, start: 'top 62%', toggleActions: 'play none none reverse' } });
+  });
+  gsap.from('.process-sticky .ph', { clipPath: 'inset(12% 12% 12% 12% round 6px)', ease: 'none', scrollTrigger: { trigger: '.process', start: 'top 80%', end: 'top 20%', scrub: true } });
+
+  // --- Historia: el año fijo cambia con cada etapa
+  const yearEl = $('#historyYear');
+  let currentYear = yearEl.textContent;
+  $$('.era').forEach(era => {
+    ScrollTrigger.create({
+      trigger: era, start: 'top 55%', end: 'bottom 55%',
+      onToggle: self => {
+        if (!self.isActive) return;
+        const y = era.dataset.year;
+        if (y === currentYear) return;
+        currentYear = y;
+        gsap.timeline()
+          .to(yearEl, { yPercent: -30, opacity: 0, duration: 0.22, ease: 'power2.in' })
+          .add(() => { yearEl.textContent = y; })
+          .fromTo(yearEl, { yPercent: 30, opacity: 0 }, { yPercent: 0, opacity: 1, duration: 0.45, ease: 'expo.out' });
+      }
+    });
+    gsap.from($('.ph', era), { clipPath: 'inset(0 100% 0 0)', duration: 1.2, ease: 'expo.inOut', scrollTrigger: { trigger: era, start: 'top 80%', once: true } });
+  });
+
+  // --- Proyectos
+  gsap.from('.tile', { opacity: 0, y: 50, duration: 1, stagger: 0.08, ease: 'power3.out', scrollTrigger: { trigger: '.mosaic', start: 'top 85%', once: true } });
+
+  // --- Mapa
+  const river = $('#mapRiver');
+  const rl = river.getTotalLength();
+  gsap.fromTo(river, { strokeDasharray: rl, strokeDashoffset: rl }, { strokeDashoffset: 0, duration: 2.2, ease: 'power2.inOut', scrollTrigger: { trigger: '.map', start: 'top 80%', once: true } });
+  gsap.from('.map-plant, .map-city', { opacity: 0, scale: 0.4, transformOrigin: 'center', duration: 0.8, stagger: 0.25, delay: 0.8, ease: 'back.out(2)', scrollTrigger: { trigger: '.map', start: 'top 80%', once: true } });
+
+  // --- Footer: la palabra MANZANO emerge
+  gsap.from('#footerWord', { yPercent: 70, ease: 'none', scrollTrigger: { trigger: '.footer', start: 'top bottom', end: 'bottom bottom', scrub: true } });
+
+  // Recalcular cuando estén las fuentes
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => ScrollTrigger.refresh());
+  window.addEventListener('load', () => ScrollTrigger.refresh());
+})();

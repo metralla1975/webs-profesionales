@@ -1,0 +1,517 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Calderería Manzano</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Calderería Manzano: depósitos de acero inoxidable y almazaras llave en mano desde 1918. Bujalance, Córdoba. Representante exclusivo de Flottweg para aceite de oliva.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&family=Instrument+Serif:ital@0;1&display=swap">
+<link rel="preload" as="image" href="frames/f001.webp">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- Pantalla de carga -->
+<div class="loader" id="loader" aria-hidden="true">
+  <div class="loader-inner">
+    <img class="loader-mark" src="assets/manzano-m.png" alt="" width="152" height="102">
+    <div class="loader-year" id="loaderYear">1918</div>
+    <div class="loader-bar"><span id="loaderBar"></span></div>
+  </div>
+</div>
+
+<div class="grain" aria-hidden="true"></div>
+
+<!-- Navegación -->
+<header class="nav" id="nav">
+  <div class="nav-inner">
+    <a class="brand" href="#inicio" aria-label="Calderería Manzano, ir al inicio">
+      <img src="assets/manzano-m.png" alt="" width="46" height="31">
+      <span class="brand-name">Calderería <strong>Manzano</strong></span>
+    </a>
+    <nav class="nav-links" id="navLinks" aria-label="Principal">
+      <a href="#soluciones">Soluciones</a>
+      <a href="#proceso">Proceso</a>
+      <a href="#flottweg">Flottweg</a>
+      <a href="#historia">Historia</a>
+      <a href="#proyectos">Proyectos</a>
+      <a href="#instalaciones">Instalaciones</a>
+    </nav>
+    <a class="btn btn-yellow nav-cta magnetic" href="#contacto">Pedir presupuesto</a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navLinks">
+      <span></span><span></span><span class="sr-only">Menú</span>
+    </button>
+  </div>
+</header>
+
+<main>
+
+<!-- 1. HERO con secuencia de vídeo controlada por scroll -->
+<section class="hero" id="inicio" aria-label="Del olivar a la fábrica">
+  <div class="hero-sticky">
+    <canvas class="hero-canvas" id="heroCanvas" aria-hidden="true"></canvas>
+    <div class="hero-shade" aria-hidden="true"></div>
+    <div class="hero-flood" id="heroFlood" aria-hidden="true"></div>
+
+    <div class="hero-copy wrap">
+      <div class="hero-step step-1" data-step="1">
+        <p class="hero-kicker">Calderería Manzano. Bujalance, Córdoba, desde 1918</p>
+        <h1 class="hero-title">Todo empieza<br>en el olivar.</h1>
+      </div>
+
+      <div class="hero-step step-2" data-step="2">
+        <p class="hero-mid">Más de un siglo construyendo los depósitos donde se decanta, se selecciona y se guarda el aceite de oliva.</p>
+      </div>
+
+      <div class="hero-step step-3" data-step="3">
+        <h2 class="hero-title hero-title-xl">Acero para<br>el oro líquido.</h2>
+        <p class="hero-sub">Depósitos de acero inoxidable, almazaras llave en mano y maquinaria Flottweg. Diseñamos, fabricamos e instalamos.</p>
+        <div class="hero-ctas">
+          <a class="btn btn-yellow magnetic" href="#contacto">Solicitar proyecto</a>
+          <a class="btn btn-ghost magnetic" href="#soluciones">Ver soluciones</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-hint" id="heroHint" aria-hidden="true">
+      <span>Desliza para llegar a la fábrica</span>
+      <i></i>
+    </div>
+  </div>
+</section>
+
+<!-- 2. Manifiesto + cifras -->
+<section class="manifest" id="empresa">
+  <div class="wrap">
+    <p class="manifest-text" id="manifestText">Desde 1918 transformamos acero inoxidable en las instalaciones donde se decanta, se selecciona y se guarda el aceite de oliva. Cuatro paredes de chapa, soldadas con oficio, que protegen el trabajo de toda una campaña.</p>
+
+    <dl class="figures">
+      <div class="figure">
+        <dt>Fundada en Bujalance</dt>
+        <dd><span class="count" data-to="1918" data-from="1850">1918</span></dd>
+      </div>
+      <div class="figure">
+        <dt>Países con instalaciones Manzano</dt>
+        <dd><span class="count" data-to="15">15</span></dd>
+      </div>
+      <div class="figure">
+        <dt>Plantas de fabricación en Córdoba</dt>
+        <dd><span class="count" data-to="2">2</span></dd>
+      </div>
+      <div class="figure">
+        <dt>Profesionales en plantilla</dt>
+        <dd><span class="count" data-to="80" data-prefix="~">~80</span></dd>
+      </div>
+    </dl>
+  </div>
+</section>
+
+<!-- 3. Soluciones (scroll horizontal en escritorio) -->
+<section class="solutions" id="soluciones">
+  <div class="solutions-pin">
+    <div class="wrap solutions-head">
+      <h2 class="h-section reveal-lines">Lo que fabricamos<br>e instalamos</h2>
+      <p class="lead">Del depósito suelto a la almazara completa. Todo sale de nuestras plantas de Bujalance y Villafranca de Córdoba.</p>
+    </div>
+    <div class="solutions-viewport" id="solViewport">
+      <ul class="solutions-track" id="solTrack">
+        <li class="sol-card">
+          <div class="ph ph-tall" data-ph="Foto: batería de depósitos de inoxidable en una bodega de almazara, luz lateral"></div>
+          <h3>Depósitos de acero inoxidable</h3>
+          <p>Para decantación, selección y almacenamiento de aceite. Fondos cónicos o planos, con o sin aislamiento, a la medida de su bodega.</p>
+          <ul class="specs"><li>AISI 304 y 316</li><li>Interior pulido sanitario</li><li>Fabricación a medida</li></ul>
+        </li>
+        <li class="sol-card">
+          <div class="ph ph-tall" data-ph="Foto: sala de molturación completa con decánteres y batidoras"></div>
+          <h3>Almazaras llave en mano</h3>
+          <p>Proyecto, fabricación, montaje y puesta en marcha de la línea completa: recepción, limpieza, molienda, batido, extracción y bodega.</p>
+          <ul class="specs"><li>Ingeniería propia</li><li>Montaje con equipo propio</li><li>Puesta en marcha en campaña</li></ul>
+        </li>
+        <li class="sol-card sol-card-blue">
+          <div class="ph ph-tall" data-ph="Foto: decánter Flottweg instalado, primer plano del bastidor"></div>
+          <h3>Maquinaria Flottweg</h3>
+          <p>Decánteres y separadoras verticales de Flottweg, con la venta, la instalación y el servicio técnico en manos de Manzano.</p>
+          <ul class="specs"><li>Representante exclusivo</li><li>España, Portugal y Marruecos</li><li>Repuestos originales</li></ul>
+        </li>
+        <li class="sol-card">
+          <div class="ph ph-tall" data-ph="Foto: depósitos de vino en bodega, pasarela superior"></div>
+          <h3>Bodegas e industria alimentaria</h3>
+          <p>La misma calderería sanitaria aplicada al vino y a otros líquidos alimentarios: depósitos, pasarelas, tuberías e intercambiadores.</p>
+          <ul class="specs"><li>Vinificación y crianza</li><li>Pasarelas y escaleras</li><li>Tubería de proceso</li></ul>
+        </li>
+        <li class="sol-card">
+          <div class="ph ph-tall" data-ph="Foto: técnico revisando una instalación durante la campaña"></div>
+          <h3>Servicio técnico y mantenimiento</h3>
+          <p>Revisión antes de campaña, reparaciones y ampliaciones. Conocemos cada soldadura porque la hicimos nosotros.</p>
+          <ul class="specs"><li>Mantenimiento preventivo</li><li>Ampliaciones de bodega</li><li>Asistencia en campaña</li></ul>
+        </li>
+      </ul>
+    </div>
+    <div class="wrap sol-nav" aria-label="Navegar soluciones">
+      <button class="round-btn" id="solPrev" aria-label="Solución anterior">‹</button>
+      <button class="round-btn" id="solNext" aria-label="Solución siguiente">›</button>
+    </div>
+  </div>
+</section>
+
+<!-- 4. Proceso -->
+<section class="process" id="proceso">
+  <div class="wrap process-grid">
+    <div class="process-visual">
+      <div class="process-sticky">
+        <div class="ph ph-video" data-ph="Vídeo con scroll: soldadura TIG sobre chapa inoxidable, el arco azulado y el cordón con tonos de revenido. La cámara se aleja hasta mostrar el depósito entero."></div>
+      </div>
+    </div>
+    <div class="process-steps">
+      <h2 class="h-section reveal-lines">Del plano<br>a la primera campaña</h2>
+      <p class="lead">Un solo interlocutor desde el primer boceto hasta el primer aceite que entra en el depósito.</p>
+      <div class="weld" aria-hidden="true">
+        <svg viewBox="0 0 8 1000" preserveAspectRatio="none"><path id="weldPath" d="M4 0 V1000" /></svg>
+        <span class="weld-arc" id="weldArc"></span>
+      </div>
+      <ol class="steps">
+        <li class="step">
+          <span class="step-n">01</span>
+          <h3>Estudio y diseño</h3>
+          <p>Visitamos la almazara, medimos y calculamos capacidades, flujos y espacio. Usted recibe planos y presupuesto cerrado.</p>
+        </li>
+        <li class="step">
+          <span class="step-n">02</span>
+          <h3>Fabricación</h3>
+          <p>Corte, conformado y soldadura TIG en nuestras plantas de Bujalance y Villafranca. Cada depósito se prueba antes de salir.</p>
+        </li>
+        <li class="step">
+          <span class="step-n">03</span>
+          <h3>Instalación</h3>
+          <p>Transporte, montaje y conexionado con nuestro propio equipo, coordinado para llegar a tiempo a la campaña.</p>
+        </li>
+        <li class="step">
+          <span class="step-n">04</span>
+          <h3>Servicio</h3>
+          <p>Puesta en marcha, formación de su personal y servicio técnico durante toda la vida de la instalación.</p>
+        </li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- 5. Alianza Flottweg -->
+<section class="alliance" id="flottweg">
+  <div class="alliance-stage">
+    <div class="alliance-half half-m">
+      <img src="assets/manzano-m.png" alt="" width="152" height="102">
+      <p>Calderería andaluza desde 1918</p>
+    </div>
+    <div class="alliance-half half-f">
+      <span class="flottweg-word">Flottweg</span>
+      <p>Tecnología de separación alemana</p>
+    </div>
+  </div>
+  <div class="wrap alliance-copy">
+    <h2 class="h-section reveal-lines">Ingeniería alemana,<br>oficio andaluz</h2>
+    <div class="alliance-cols">
+      <p class="lead">Desde 2017 somos representantes exclusivos de Flottweg para aceite de oliva en España, Portugal y Marruecos. Sus decánteres y nuestra calderería, en un solo proyecto y con un solo responsable.</p>
+      <ul class="ticks">
+        <li>Decánteres de dos y tres fases</li>
+        <li>Separadoras verticales</li>
+        <li>Servicio técnico oficial y repuestos</li>
+        <li>Integración con depósitos y bodega Manzano</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 6. Historia -->
+<section class="history" id="historia">
+  <div class="wrap history-grid">
+    <div class="history-year-col">
+      <div class="history-year" id="historyYear" aria-hidden="true">1918</div>
+    </div>
+    <div class="history-list">
+      <h2 class="h-section reveal-lines">Un siglo de<br>chapa y soldadura</h2>
+      <article class="era" data-year="1918">
+        <div class="ph ph-old" data-ph="Foto de archivo: el primer taller de Bujalance"></div>
+        <h3>1918</h3>
+        <p>Nace en Bujalance un taller de calderería que fabrica depósitos de acero para el aceite de la campiña cordobesa.</p>
+      </article>
+      <article class="era" data-year="1927">
+        <div class="ph ph-old" data-ph="Foto de archivo: la sede de Bujalance en sus primeros años"></div>
+        <h3>1927</h3>
+        <p>La empresa se instala en su sede de Bujalance. Allí siguen hoy la dirección y buena parte de la fabricación.</p>
+      </article>
+      <article class="era" data-year="2017">
+        <div class="ph ph-old" data-ph="Foto: firma de la alianza con Flottweg"></div>
+        <h3>2017</h3>
+        <p>Alianza con Flottweg. Manzano pasa a ofrecer almazaras completas con la tecnología de extracción alemana.</p>
+      </article>
+      <article class="era" data-year="2024">
+        <div class="ph ph-old" data-ph="Foto: inauguración de la planta de Villafranca de Córdoba"></div>
+        <h3>2024</h3>
+        <p>Inauguramos la planta de Villafranca de Córdoba, en el polígono Dehesa de Cebrián, dedicada a depósitos y decantadores.</p>
+      </article>
+      <article class="era" data-year="Hoy">
+        <div class="ph ph-old" data-ph="Foto actual: el equipo de Calderería Manzano frente a la nave"></div>
+        <h3>Hoy</h3>
+        <p>Instalaciones en 15 países y una plantilla de unos 80 profesionales. La misma familia, el mismo oficio.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- 7. Proyectos -->
+<section class="projects" id="proyectos">
+  <div class="wrap">
+    <div class="projects-head">
+      <h2 class="h-section reveal-lines">Proyectos</h2>
+      <div class="filters" role="group" aria-label="Filtrar proyectos">
+        <button class="chip is-on" data-filter="todos" aria-pressed="true">Todos</button>
+        <button class="chip" data-filter="depositos" aria-pressed="false">Depósitos</button>
+        <button class="chip" data-filter="almazaras" aria-pressed="false">Almazaras</button>
+        <button class="chip" data-filter="bodegas" aria-pressed="false">Bodegas</button>
+        <button class="chip" data-filter="internacional" aria-pressed="false">Internacional</button>
+      </div>
+    </div>
+    <p class="note">Proyectos de ejemplo para la demo. Se sustituirán por obras reales con sus fotos.</p>
+    <ul class="mosaic" id="mosaic">
+      <li class="tile t-wide" data-cat="almazaras">
+        <div class="ph" data-ph="Almazara completa, vista general de la sala"></div>
+        <div class="tile-info"><h3>Almazara cooperativa</h3><p>Jaén. Línea completa Flottweg y bodega de 2.000.000 l</p></div>
+      </li>
+      <li class="tile t-tall" data-cat="depositos">
+        <div class="ph" data-ph="Depósito cónico en exterior"></div>
+        <div class="tile-info"><h3>Bodega de exterior</h3><p>Córdoba. 12 depósitos de 50.000 l</p></div>
+      </li>
+      <li class="tile" data-cat="internacional depositos">
+        <div class="ph" data-ph="Instalación en Portugal"></div>
+        <div class="tile-info"><h3>Lagar en el Alentejo</h3><p>Portugal. Depósitos de decantación</p></div>
+      </li>
+      <li class="tile" data-cat="bodegas">
+        <div class="ph" data-ph="Bodega de vino con pasarela"></div>
+        <div class="tile-info"><h3>Bodega de vino</h3><p>Montilla-Moriles. Depósitos y pasarela</p></div>
+      </li>
+      <li class="tile t-wide" data-cat="internacional almazaras">
+        <div class="ph" data-ph="Almazara en Marruecos, decánteres en línea"></div>
+        <div class="tile-info"><h3>Almazara en Marruecos</h3><p>Meknès. Dos líneas de extracción</p></div>
+      </li>
+      <li class="tile" data-cat="depositos">
+        <div class="ph" data-ph="Depósitos de selección en interior"></div>
+        <div class="tile-info"><h3>Bodega de selección</h3><p>Sevilla. Depósitos con fondo cónico</p></div>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- 8. Instalaciones -->
+<section class="places" id="instalaciones">
+  <div class="wrap places-grid">
+    <div class="places-copy">
+      <h2 class="h-section reveal-lines">Dos plantas en la<br>campiña de Córdoba</h2>
+      <p class="lead">Fabricamos donde se produce el aceite. Entre nuestras dos plantas hay menos de media hora de carretera.</p>
+      <div class="place">
+        <h3>Bujalance</h3>
+        <p>Sede, dirección y fabricación desde 1927.<br>Extramuros, 123. 14650 Bujalance (Córdoba)</p>
+      </div>
+      <div class="place">
+        <h3>Villafranca de Córdoba</h3>
+        <p>Planta de depósitos y decantadores, inaugurada en 2024.<br>Polígono Industrial Dehesa de Cebrián</p>
+      </div>
+      <figure class="nave">
+        <img src="assets/nave-manzano.jpg" alt="Nave de Calderería Manzano con el rótulo Manzano Flottweg al atardecer" width="399" height="250" loading="lazy">
+        <figcaption>Nave Manzano Flottweg. Foto provisional, pendiente de versión en alta resolución.</figcaption>
+      </figure>
+    </div>
+    <div class="map" aria-label="Mapa de situación: Córdoba, Villafranca de Córdoba y Bujalance">
+      <svg viewBox="0 0 600 380" role="img" aria-labelledby="mapTitle">
+        <title id="mapTitle">Situación de las plantas de Villafranca de Córdoba y Bujalance respecto a Córdoba capital, junto al río Guadalquivir</title>
+        <defs>
+          <pattern id="mapGrid" width="30" height="30" patternUnits="userSpaceOnUse">
+            <path d="M30 0H0V30" fill="none" class="map-grid" />
+          </pattern>
+        </defs>
+        <rect width="600" height="380" fill="url(#mapGrid)" />
+        <path class="map-river" id="mapRiver" d="M-10 304 C 40 298, 80 290, 107 286 S 230 232, 300 200 S 340 182, 361 180 S 470 124, 541 88 S 600 62, 610 58" />
+        <text class="map-river-label" x="150" y="300" transform="rotate(-17 150 300)">Guadalquivir</text>
+        <path class="map-road" d="M107 269 L 361 161 L 541 255" />
+        <g class="map-city">
+          <circle cx="107" cy="269" r="6" />
+          <text x="107" y="250" text-anchor="middle">Córdoba</text>
+        </g>
+        <g class="map-plant">
+          <circle class="pulse" cx="361" cy="161" r="10" />
+          <circle cx="361" cy="161" r="8" />
+          <text x="361" y="136" text-anchor="middle">Villafranca de Córdoba</text>
+        </g>
+        <g class="map-plant">
+          <circle class="pulse" cx="541" cy="255" r="10" />
+          <circle cx="541" cy="255" r="8" />
+          <text x="541" y="290" text-anchor="middle">Bujalance</text>
+        </g>
+        <g class="map-compass">
+          <path d="M40 360 L48 338 L56 360 L48 355 Z" />
+          <text x="48" y="330" text-anchor="middle">N</text>
+        </g>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- 9. Testimonios -->
+<section class="quotes" id="testimonios" aria-label="Testimonios">
+  <div class="wrap">
+    <div class="quotes-head">
+      <h2 class="h-section reveal-lines">Lo que dicen<br>en las almazaras</h2>
+      <div class="quotes-nav">
+        <button class="round-btn" id="qPrev" aria-label="Testimonio anterior">‹</button>
+        <button class="round-btn" id="qNext" aria-label="Testimonio siguiente">›</button>
+      </div>
+    </div>
+    <p class="note">Testimonios de ejemplo. Se sustituirán por testimonios reales de clientes.</p>
+    <div class="quotes-track" id="quotesTrack" tabindex="0" aria-label="Testimonios, usa las flechas para desplazarte">
+      <figure class="quote">
+        <blockquote>“Montaron la bodega entera en seis semanas, justo antes de que entrara la primera aceituna. Ni un retraso, ni una fuga.”</blockquote>
+        <figcaption><strong>Gerente</strong> de una cooperativa oleícola de Jaén</figcaption>
+      </figure>
+      <figure class="quote">
+        <blockquote>“Lo que más valoro es tener un solo responsable. Los decánteres Flottweg y los depósitos los trajo, montó y ajustó el mismo equipo.”</blockquote>
+        <figcaption><strong>Maestro de almazara</strong> en la campiña de Córdoba</figcaption>
+      </figure>
+      <figure class="quote">
+        <blockquote>“Llevamos más de veinte campañas con depósitos de Manzano. Siguen como el primer día.”</blockquote>
+        <figcaption><strong>Propietario</strong> de una almazara familiar en Sevilla</figcaption>
+      </figure>
+      <figure class="quote">
+        <blockquote>“Vinieron a ver la nave un sábado y el lunes teníamos planos y precio. Así da gusto trabajar.”</blockquote>
+        <figcaption><strong>Director técnico</strong> de un lagar en el Alentejo</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- 10. Contacto -->
+<section class="contact" id="contacto">
+  <div class="wrap contact-grid">
+    <div class="contact-info">
+      <h2 class="h-section reveal-lines">Cuéntenos<br>su proyecto</h2>
+      <p class="lead">Un técnico estudiará su caso y le llamará para concretar la visita.</p>
+      <dl class="contact-list">
+        <div><dt>Teléfono</dt><dd><a href="tel:+34957170225">957 170 225</a></dd></div>
+        <div><dt>Email</dt><dd><a href="mailto:comercial@caldereriamanzano.net">comercial@caldereriamanzano.net</a></dd></div>
+        <div><dt>Sede</dt><dd>Extramuros, 123. 14650 Bujalance (Córdoba)</dd></div>
+      </dl>
+      <a class="btn btn-ghost magnetic btn-wa" href="#contacto" aria-disabled="true" title="Número de WhatsApp pendiente">WhatsApp (número pendiente)</a>
+    </div>
+
+    <form class="quote-form" id="quoteForm" novalidate>
+      <div class="form-progress" aria-hidden="true"><span id="formBar"></span></div>
+      <p class="form-step-label" id="formStepLabel">Paso 1 de 3</p>
+
+      <fieldset class="fstep is-active" data-fstep="1">
+        <legend>¿Qué necesita?</legend>
+        <div class="options">
+          <label class="opt"><input type="radio" name="tipo" id="tipo-depositos" value="Depósitos" checked><span>Depósitos de inoxidable</span></label>
+          <label class="opt"><input type="radio" name="tipo" id="tipo-almazara" value="Almazara completa"><span>Almazara llave en mano</span></label>
+          <label class="opt"><input type="radio" name="tipo" id="tipo-flottweg" value="Maquinaria Flottweg"><span>Maquinaria Flottweg</span></label>
+          <label class="opt"><input type="radio" name="tipo" id="tipo-bodega" value="Bodega"><span>Bodega de vino</span></label>
+          <label class="opt"><input type="radio" name="tipo" id="tipo-servicio" value="Servicio técnico"><span>Servicio técnico</span></label>
+          <label class="opt"><input type="radio" name="tipo" id="tipo-otro" value="Otro"><span>Otro proyecto</span></label>
+        </div>
+      </fieldset>
+
+      <fieldset class="fstep" data-fstep="2">
+        <legend>Algunos datos del proyecto</legend>
+        <div class="field">
+          <label for="capacidad">Capacidad aproximada de almacenamiento</label>
+          <select id="capacidad" name="capacidad">
+            <option>Aún no lo sé</option>
+            <option>Menos de 100.000 litros</option>
+            <option>De 100.000 a 500.000 litros</option>
+            <option>De 500.000 a 2.000.000 litros</option>
+            <option>Más de 2.000.000 litros</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="ubicacion">Ubicación de la instalación</label>
+          <input id="ubicacion" name="ubicacion" type="text" placeholder="Municipio, provincia o país" autocomplete="address-level2">
+        </div>
+        <div class="field">
+          <label for="plazo">¿Para cuándo lo necesita?</label>
+          <select id="plazo" name="plazo">
+            <option>Para la próxima campaña</option>
+            <option>En los próximos 12 meses</option>
+            <option>Estoy valorando opciones</option>
+          </select>
+        </div>
+      </fieldset>
+
+      <fieldset class="fstep" data-fstep="3">
+        <legend>¿Cómo le contactamos?</legend>
+        <div class="field-row">
+          <div class="field">
+            <label for="nombre">Nombre</label>
+            <input id="nombre" name="nombre" type="text" autocomplete="name" required>
+          </div>
+          <div class="field">
+            <label for="empresa">Empresa o cooperativa</label>
+            <input id="empresa" name="empresa" type="text" autocomplete="organization">
+          </div>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" autocomplete="email" required>
+          </div>
+          <div class="field">
+            <label for="telefono">Teléfono</label>
+            <input id="telefono" name="telefono" type="tel" autocomplete="tel">
+          </div>
+        </div>
+        <div class="field">
+          <label for="mensaje">Cuéntenos algo más (opcional)</label>
+          <textarea id="mensaje" name="mensaje" rows="3"></textarea>
+        </div>
+        <label class="check"><input type="checkbox" id="privacidad" name="privacidad" required><span>He leído y acepto la <a href="#">política de privacidad</a>.</span></label>
+      </fieldset>
+
+      <p class="form-error" id="formError" role="alert"></p>
+
+      <div class="form-actions">
+        <button type="button" class="btn btn-ghost" id="formBack" hidden>Atrás</button>
+        <button type="button" class="btn btn-yellow" id="formNext">Continuar</button>
+        <button type="submit" class="btn btn-yellow" id="formSend" hidden>Enviar solicitud</button>
+      </div>
+
+      <div class="form-done" id="formDone" hidden>
+        <h3>Solicitud preparada</h3>
+        <p>Esto es una demo: el formulario todavía no está conectado y no se ha enviado nada. En la versión final, la solicitud llegará a comercial@caldereriamanzano.net.</p>
+      </div>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-top">
+    <p>Calderería Manzano, S.A. Representante exclusivo de Flottweg para aceite de oliva en España, Portugal y Marruecos.</p>
+    <nav aria-label="Legal" class="footer-links">
+      <a href="#">Aviso legal</a>
+      <a href="#">Privacidad</a>
+      <a href="#">Cookies</a>
+    </nav>
+  </div>
+  <div class="footer-word" aria-hidden="true"><span id="footerWord">MANZANO</span></div>
+  <div class="wrap footer-bottom">
+    <span>© 2026 Calderería Manzano</span>
+    <span>Demo de diseño. Imágenes y testimonios provisionales.</span>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="main.js"></script>
+</body>
+</html>
