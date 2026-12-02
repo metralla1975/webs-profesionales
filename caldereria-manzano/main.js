@@ -234,6 +234,7 @@
     });
   }
   wireScroller($('#quotesTrack'), $('#qPrev'), $('#qNext'), '.quote');
+  wireScroller($('#historyTrack'), $('#hPrev'), $('#hNext'), '.era');
 
   /* ------------------------------------------------------------------
      Filtros de proyectos
@@ -565,27 +566,10 @@
   $$('.step').forEach(step => {
     gsap.fromTo(step, { opacity: 0.32 }, { opacity: 1, duration: 0.4, scrollTrigger: { trigger: step, start: 'top 62%', toggleActions: 'play none none reverse' } });
   });
-  gsap.from('.process-sticky .ph', { clipPath: 'inset(12% 12% 12% 12% round 6px)', ease: 'none', scrollTrigger: { trigger: '.process', start: 'top 80%', end: 'top 20%', scrub: true } });
+  gsap.from('.process-sticky .process-img', { clipPath: 'inset(12% 12% 12% 12% round 6px)', ease: 'none', scrollTrigger: { trigger: '.process', start: 'top 80%', end: 'top 20%', scrub: true } });
 
-  // --- Historia: el año fijo cambia con cada etapa
-  const yearEl = $('#historyYear');
-  let currentYear = yearEl.textContent;
-  $$('.era').forEach(era => {
-    ScrollTrigger.create({
-      trigger: era, start: 'top 55%', end: 'bottom 55%',
-      onToggle: self => {
-        if (!self.isActive) return;
-        const y = era.dataset.year;
-        if (y === currentYear) return;
-        currentYear = y;
-        gsap.timeline()
-          .to(yearEl, { yPercent: -30, opacity: 0, duration: 0.22, ease: 'power2.in' })
-          .add(() => { yearEl.textContent = y; })
-          .fromTo(yearEl, { yPercent: 30, opacity: 0 }, { yPercent: 0, opacity: 1, duration: 0.45, ease: 'expo.out' });
-      }
-    });
-    gsap.from($('.ph', era), { clipPath: 'inset(0 100% 0 0)', duration: 1.2, ease: 'expo.inOut', scrollTrigger: { trigger: era, start: 'top 80%', once: true } });
-  });
+  // --- Historia: las etapas entran en orden
+  gsap.from('.era', { opacity: 0, x: 60, duration: 1, stagger: 0.12, ease: 'power3.out', scrollTrigger: { trigger: '.history-track', start: 'top 85%', once: true } });
 
   // --- Proyectos
   gsap.from('.tile', { opacity: 0, y: 50, duration: 1, stagger: 0.08, ease: 'power3.out', scrollTrigger: { trigger: '.mosaic', start: 'top 85%', once: true } });

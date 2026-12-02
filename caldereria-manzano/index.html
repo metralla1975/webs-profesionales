@@ -38,7 +38,6 @@
       <a href="#flottweg">Flottweg</a>
       <a href="#historia">Historia</a>
       <a href="#proyectos">Proyectos</a>
-      <a href="#instalaciones">Instalaciones</a>
     </nav>
     <a class="btn btn-yellow nav-cta magnetic" href="#contacto">Pedir presupuesto</a>
     <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navLinks">
@@ -182,7 +181,7 @@
   <div class="wrap process-grid">
     <div class="process-visual">
       <div class="process-sticky">
-        <div class="ph ph-video" data-ph="Vídeo con scroll: soldadura TIG sobre chapa inoxidable, el arco azulado y el cordón con tonos de revenido. La cámara se aleja hasta mostrar el depósito entero."></div>
+        <img class="process-img" src="assets/historia-hoy.webp" alt="Soldador trabajando con soldadura TIG en un depósito de acero inoxidable" width="1376" height="768" loading="lazy">
       </div>
     </div>
     <div class="process-steps">
@@ -246,38 +245,54 @@
 
 <!-- 6. Historia -->
 <section class="history" id="historia">
-  <div class="wrap history-grid">
-    <div class="history-year-col">
-      <div class="history-year" id="historyYear" aria-hidden="true">1918</div>
+  <div class="wrap history-head">
+    <h2 class="h-section reveal-lines">Un siglo de<br>chapa y soldadura</h2>
+    <div class="history-nav">
+      <button class="round-btn" id="hPrev" aria-label="Etapa anterior">‹</button>
+      <button class="round-btn" id="hNext" aria-label="Etapa siguiente">›</button>
     </div>
-    <div class="history-list">
-      <h2 class="h-section reveal-lines">Un siglo de<br>chapa y soldadura</h2>
-      <article class="era" data-year="1918">
-        <div class="ph ph-old" data-ph="Foto de archivo: el primer taller de Bujalance"></div>
-        <h3>1918</h3>
-        <p>Nace en Bujalance un taller de calderería que fabrica depósitos de acero para el aceite de la campiña cordobesa.</p>
-      </article>
-      <article class="era" data-year="1927">
-        <div class="ph ph-old" data-ph="Foto de archivo: la sede de Bujalance en sus primeros años"></div>
-        <h3>1927</h3>
-        <p>La empresa se instala en su sede de Bujalance. Allí siguen hoy la dirección y buena parte de la fabricación.</p>
-      </article>
-      <article class="era" data-year="2017">
-        <div class="ph ph-old" data-ph="Foto: firma de la alianza con Flottweg"></div>
-        <h3>2017</h3>
-        <p>Alianza con Flottweg. Manzano pasa a ofrecer almazaras completas con la tecnología de extracción alemana.</p>
-      </article>
-      <article class="era" data-year="2024">
-        <div class="ph ph-old" data-ph="Foto: inauguración de la planta de Villafranca de Córdoba"></div>
-        <h3>2024</h3>
-        <p>Inauguramos la planta de Villafranca de Córdoba, en el polígono Dehesa de Cebrián, dedicada a depósitos y decantadores.</p>
-      </article>
-      <article class="era" data-year="Hoy">
-        <div class="ph ph-old" data-ph="Foto actual: el equipo de Calderería Manzano frente a la nave"></div>
-        <h3>Hoy</h3>
-        <p>Instalaciones en 15 países y una plantilla de unos 80 profesionales. La misma familia, el mismo oficio.</p>
-      </article>
-    </div>
+  </div>
+  <div class="history-track" id="historyTrack" tabindex="0" aria-label="Línea de tiempo de Calderería Manzano, usa las flechas para desplazarte">
+    <article class="era">
+      <figure class="era-img">
+        <img src="assets/historia-1918.webp" alt="Recreación de un taller de calderería de principios del siglo XX con un depósito remachado en construcción" width="1376" height="768" loading="lazy">
+        <figcaption>Recreación</figcaption>
+      </figure>
+      <h3 class="era-year">1918</h3>
+      <p>Nace en Bujalance un taller de calderería que fabrica depósitos de acero para el aceite de la campiña cordobesa.</p>
+    </article>
+    <article class="era">
+      <figure class="era-img">
+        <img src="assets/historia-1927.webp" alt="Recreación de la fachada de un taller en una calle encalada de Bujalance, con un depósito sobre un carro" width="1376" height="768" loading="lazy">
+        <figcaption>Recreación</figcaption>
+      </figure>
+      <h3 class="era-year">1927</h3>
+      <p>La empresa se instala en su sede de Bujalance. Allí siguen hoy la dirección y buena parte de la fabricación.</p>
+    </article>
+    <article class="era">
+      <figure class="era-img">
+        <img src="assets/historia-2017.webp" alt="Decánter centrífugo de acero inoxidable en una almazara" width="1376" height="768" loading="lazy">
+        <figcaption>Imagen ilustrativa</figcaption>
+      </figure>
+      <h3 class="era-year">2017</h3>
+      <p>Alianza con Flottweg. Manzano pasa a ofrecer almazaras completas con la tecnología de extracción alemana.</p>
+    </article>
+    <article class="era">
+      <figure class="era-img">
+        <img src="assets/historia-2024.webp" alt="Nave de Manzano Flottweg al atardecer, con furgonetas de la empresa delante" width="549" height="364" loading="lazy">
+        <figcaption>Planta de Villafranca de Córdoba</figcaption>
+      </figure>
+      <h3 class="era-year">2024</h3>
+      <p>Inauguramos la planta de Villafranca de Córdoba, en el polígono Dehesa de Cebrián, dedicada a depósitos y decantadores.</p>
+    </article>
+    <article class="era">
+      <figure class="era-img">
+        <img src="assets/historia-hoy.webp" alt="Soldador trabajando con soldadura TIG en un depósito de acero inoxidable" width="1376" height="768" loading="lazy">
+        <figcaption>Imagen ilustrativa</figcaption>
+      </figure>
+      <h3 class="era-year">Hoy</h3>
+      <p>Instalaciones en 15 países y una plantilla de unos 80 profesionales. La misma familia, el mismo oficio.</p>
+    </article>
   </div>
 </section>
 
@@ -289,92 +304,29 @@
       <div class="filters" role="group" aria-label="Filtrar proyectos">
         <button class="chip is-on" data-filter="todos" aria-pressed="true">Todos</button>
         <button class="chip" data-filter="depositos" aria-pressed="false">Depósitos</button>
-        <button class="chip" data-filter="almazaras" aria-pressed="false">Almazaras</button>
         <button class="chip" data-filter="bodegas" aria-pressed="false">Bodegas</button>
         <button class="chip" data-filter="internacional" aria-pressed="false">Internacional</button>
       </div>
     </div>
-    <p class="note">Proyectos de ejemplo para la demo. Se sustituirán por obras reales con sus fotos.</p>
+    <p class="note">Proyectos de ejemplo para la demo, con imágenes generadas con IA. Se sustituirán por obras reales con sus fotos.</p>
     <ul class="mosaic" id="mosaic">
-      <li class="tile t-wide" data-cat="almazaras">
-        <div class="ph" data-ph="Almazara completa, vista general de la sala"></div>
-        <div class="tile-info"><h3>Almazara cooperativa</h3><p>Jaén. Línea completa Flottweg y bodega de 2.000.000 l</p></div>
-      </li>
       <li class="tile t-tall" data-cat="depositos">
-        <div class="ph" data-ph="Depósito cónico en exterior"></div>
-        <div class="tile-info"><h3>Bodega de exterior</h3><p>Córdoba. 12 depósitos de 50.000 l</p></div>
+        <img src="assets/proyecto-bodega-exterior.webp" alt="Depósitos altos de acero inoxidable en el exterior de una almazara, con pasarela y olivar al fondo" width="768" height="1376" loading="lazy">
+        <div class="tile-info"><h3>Bodega de exterior</h3><p>Córdoba. Depósitos de almacenamiento con pasarela</p></div>
+      </li>
+      <li class="tile t-wide" data-cat="bodegas">
+        <img src="assets/proyecto-montilla.webp" alt="Bodega de vino con depósitos de inoxidable, pasarela elevada y barricas de roble" width="1200" height="896" loading="lazy">
+        <div class="tile-info"><h3>Bodega de vino</h3><p>Montilla-Moriles. Depósitos, pasarela y escalera</p></div>
       </li>
       <li class="tile" data-cat="internacional depositos">
-        <div class="ph" data-ph="Instalación en Portugal"></div>
-        <div class="tile-info"><h3>Lagar en el Alentejo</h3><p>Portugal. Depósitos de decantación</p></div>
-      </li>
-      <li class="tile" data-cat="bodegas">
-        <div class="ph" data-ph="Bodega de vino con pasarela"></div>
-        <div class="tile-info"><h3>Bodega de vino</h3><p>Montilla-Moriles. Depósitos y pasarela</p></div>
-      </li>
-      <li class="tile t-wide" data-cat="internacional almazaras">
-        <div class="ph" data-ph="Almazara en Marruecos, decánteres en línea"></div>
-        <div class="tile-info"><h3>Almazara en Marruecos</h3><p>Meknès. Dos líneas de extracción</p></div>
+        <img src="assets/proyecto-alentejo.webp" alt="Decantadores de fondo cónico en un lagar tradicional de paredes encaladas" width="1200" height="896" loading="lazy">
+        <div class="tile-info"><h3>Lagar en el Alentejo</h3><p>Portugal. Decantadores en un lagar tradicional</p></div>
       </li>
       <li class="tile" data-cat="depositos">
-        <div class="ph" data-ph="Depósitos de selección en interior"></div>
+        <img src="assets/proyecto-sevilla.webp" alt="Bodega de selección con dos filas simétricas de depósitos de fondo cónico" width="1200" height="896" loading="lazy">
         <div class="tile-info"><h3>Bodega de selección</h3><p>Sevilla. Depósitos con fondo cónico</p></div>
       </li>
     </ul>
-  </div>
-</section>
-
-<!-- 8. Instalaciones -->
-<section class="places" id="instalaciones">
-  <div class="wrap places-grid">
-    <div class="places-copy">
-      <h2 class="h-section reveal-lines">Dos plantas en la<br>campiña de Córdoba</h2>
-      <p class="lead">Fabricamos donde se produce el aceite. Entre nuestras dos plantas hay menos de media hora de carretera.</p>
-      <div class="place">
-        <h3>Bujalance</h3>
-        <p>Sede, dirección y fabricación desde 1927.<br>Extramuros, 123. 14650 Bujalance (Córdoba)</p>
-      </div>
-      <div class="place">
-        <h3>Villafranca de Córdoba</h3>
-        <p>Planta de depósitos y decantadores, inaugurada en 2024.<br>Polígono Industrial Dehesa de Cebrián</p>
-      </div>
-      <figure class="nave">
-        <img src="assets/nave-manzano.jpg" alt="Nave de Calderería Manzano con el rótulo Manzano Flottweg al atardecer" width="399" height="250" loading="lazy">
-        <figcaption>Nave Manzano Flottweg. Foto provisional, pendiente de versión en alta resolución.</figcaption>
-      </figure>
-    </div>
-    <div class="map" aria-label="Mapa de situación: Córdoba, Villafranca de Córdoba y Bujalance">
-      <svg viewBox="0 0 600 380" role="img" aria-labelledby="mapTitle">
-        <title id="mapTitle">Situación de las plantas de Villafranca de Córdoba y Bujalance respecto a Córdoba capital, junto al río Guadalquivir</title>
-        <defs>
-          <pattern id="mapGrid" width="30" height="30" patternUnits="userSpaceOnUse">
-            <path d="M30 0H0V30" fill="none" class="map-grid" />
-          </pattern>
-        </defs>
-        <rect width="600" height="380" fill="url(#mapGrid)" />
-        <path class="map-river" id="mapRiver" d="M-10 304 C 40 298, 80 290, 107 286 S 230 232, 300 200 S 340 182, 361 180 S 470 124, 541 88 S 600 62, 610 58" />
-        <text class="map-river-label" x="150" y="300" transform="rotate(-17 150 300)">Guadalquivir</text>
-        <path class="map-road" d="M107 269 L 361 161 L 541 255" />
-        <g class="map-city">
-          <circle cx="107" cy="269" r="6" />
-          <text x="107" y="250" text-anchor="middle">Córdoba</text>
-        </g>
-        <g class="map-plant">
-          <circle class="pulse" cx="361" cy="161" r="10" />
-          <circle cx="361" cy="161" r="8" />
-          <text x="361" y="136" text-anchor="middle">Villafranca de Córdoba</text>
-        </g>
-        <g class="map-plant">
-          <circle class="pulse" cx="541" cy="255" r="10" />
-          <circle cx="541" cy="255" r="8" />
-          <text x="541" y="290" text-anchor="middle">Bujalance</text>
-        </g>
-        <g class="map-compass">
-          <path d="M40 360 L48 338 L56 360 L48 355 Z" />
-          <text x="48" y="330" text-anchor="middle">N</text>
-        </g>
-      </svg>
-    </div>
   </div>
 </section>
 
@@ -419,9 +371,42 @@
       <dl class="contact-list">
         <div><dt>Teléfono</dt><dd><a href="tel:+34957170225">957 170 225</a></dd></div>
         <div><dt>Email</dt><dd><a href="mailto:comercial@caldereriamanzano.net">comercial@caldereriamanzano.net</a></dd></div>
-        <div><dt>Sede</dt><dd>Extramuros, 123. 14650 Bujalance (Córdoba)</dd></div>
+        <div><dt>Bujalance</dt><dd>Sede y fabricación desde 1927. Extramuros, 123. 14650 Bujalance (Córdoba)</dd></div>
+        <div><dt>Villafranca</dt><dd>Planta de depósitos y decantadores. Polígono Industrial Dehesa de Cebrián, Villafranca de Córdoba</dd></div>
       </dl>
       <a class="btn btn-ghost magnetic btn-wa" href="#contacto" aria-disabled="true" title="Número de WhatsApp pendiente">WhatsApp (número pendiente)</a>
+      <div class="map contact-map" aria-label="Mapa de situación: Córdoba, Villafranca de Córdoba y Bujalance">
+      <svg viewBox="0 0 600 380" role="img" aria-labelledby="mapTitle">
+        <title id="mapTitle">Situación de las plantas de Villafranca de Córdoba y Bujalance respecto a Córdoba capital, junto al río Guadalquivir</title>
+        <defs>
+          <pattern id="mapGrid" width="30" height="30" patternUnits="userSpaceOnUse">
+            <path d="M30 0H0V30" fill="none" class="map-grid" />
+          </pattern>
+        </defs>
+        <rect width="600" height="380" fill="url(#mapGrid)" />
+        <path class="map-river" id="mapRiver" d="M-10 304 C 40 298, 80 290, 107 286 S 230 232, 300 200 S 340 182, 361 180 S 470 124, 541 88 S 600 62, 610 58" />
+        <text class="map-river-label" x="150" y="300" transform="rotate(-17 150 300)">Guadalquivir</text>
+        <path class="map-road" d="M107 269 L 361 161 L 541 255" />
+        <g class="map-city">
+          <circle cx="107" cy="269" r="6" />
+          <text x="107" y="250" text-anchor="middle">Córdoba</text>
+        </g>
+        <g class="map-plant">
+          <circle class="pulse" cx="361" cy="161" r="10" />
+          <circle cx="361" cy="161" r="8" />
+          <text x="361" y="136" text-anchor="middle">Villafranca de Córdoba</text>
+        </g>
+        <g class="map-plant">
+          <circle class="pulse" cx="541" cy="255" r="10" />
+          <circle cx="541" cy="255" r="8" />
+          <text x="541" y="290" text-anchor="middle">Bujalance</text>
+        </g>
+        <g class="map-compass">
+          <path d="M40 360 L48 338 L56 360 L48 355 Z" />
+          <text x="48" y="330" text-anchor="middle">N</text>
+        </g>
+      </svg>
+    </div>
     </div>
 
     <form class="quote-form" id="quoteForm" novalidate>
