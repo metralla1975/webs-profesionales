@@ -4,7 +4,7 @@ Demo de diseño para Calderería Manzano (Bujalance, Córdoba).
 
 - `index.html`, `styles.css`, `main.js`: la web (HTML + CSS + JS, sin compilación).
 - `frames/`: los 190 fotogramas del vídeo del hero (dron sobre el olivar hasta la nave), que se reproducen con el scroll sobre un `<canvas>`.
-- `assets/`: logo y foto provisional de la nave.
+- `assets/`: logo, foto provisional de la nave e imagen del recorrido interactivo (`almazara-interior.jpg`, generada con IA para la demo).
 
 Librerías por CDN: GSAP 3.12.5 + ScrollTrigger y Lenis 1.1.13.
 

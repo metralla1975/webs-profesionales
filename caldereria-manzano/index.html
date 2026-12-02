@@ -34,6 +34,7 @@
     </a>
     <nav class="nav-links" id="navLinks" aria-label="Principal">
       <a href="#soluciones">Soluciones</a>
+      <a href="#recorrido">Recorrido</a>
       <a href="#proceso">Proceso</a>
       <a href="#flottweg">Flottweg</a>
       <a href="#historia">Historia</a>
@@ -154,6 +155,57 @@
       <button class="round-btn" id="solPrev" aria-label="Solución anterior">‹</button>
       <button class="round-btn" id="solNext" aria-label="Solución siguiente">›</button>
     </div>
+  </div>
+</section>
+
+<!-- 3b. Recorrido interactivo por una almazara -->
+<section class="tour" id="recorrido" aria-labelledby="tourTitle">
+  <div class="wrap tour-head">
+    <h2 class="h-section reveal-lines" id="tourTitle">Recorra una<br>almazara Manzano</h2>
+    <div>
+      <p class="lead">Toque cada punto para ver qué es cada equipo y para qué sirve. Están numerados en el orden en que los recorre el aceite.</p>
+      <ol class="tour-route" aria-label="Recorrido del aceite">
+        <li><button type="button" data-open="0"><span>1</span>Extracción</button></li>
+        <li><button type="button" data-open="1"><span>2</span>Decantación</button></li>
+        <li><button type="button" data-open="2"><span>3</span>Almacenamiento</button></li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="tour-stage" id="tourStage">
+      <div class="tour-scroller" id="tourScroller">
+        <div class="tour-canvas" id="tourCanvas">
+          <img src="assets/almazara-interior.jpg" alt="Interior de una almazara con un decánter a la izquierda, cuatro decantadores de fondo cónico en el centro y depósitos altos de almacenamiento a la derecha" width="1024" height="572">
+          <button type="button" class="hotspot" data-i="0" style="--x:20%;--y:58%" aria-label="1. Decánter Flottweg">
+            <span class="hs-dot">1</span><span class="hs-label">Decánter Flottweg</span>
+          </button>
+          <button type="button" class="hotspot" data-i="1" style="--x:50.5%;--y:53%" aria-label="2. Decantadores">
+            <span class="hs-dot">2</span><span class="hs-label">Decantadores</span>
+          </button>
+          <button type="button" class="hotspot" data-i="2" style="--x:76%;--y:42%" aria-label="3. Depósitos de almacenamiento">
+            <span class="hs-dot">3</span><span class="hs-label">Depósitos de almacenamiento</span>
+          </button>
+        </div>
+      </div>
+
+      <aside class="tour-panel" id="tourPanel" aria-live="polite" hidden>
+        <button type="button" class="tour-close" id="tourClose" aria-label="Cerrar ficha">×</button>
+        <p class="tp-stage" id="tpStage"></p>
+        <h3 class="tp-title" id="tpTitle"></h3>
+        <p class="tp-text" id="tpText"></p>
+        <ul class="tp-facts" id="tpFacts"></ul>
+        <div class="tp-actions">
+          <a class="btn btn-yellow" id="tpCta" href="#contacto">Pedir presupuesto de este equipo</a>
+        </div>
+        <div class="tp-nav">
+          <button type="button" class="round-btn" id="tpPrev" aria-label="Equipo anterior">‹</button>
+          <span id="tpCount">1 de 3</span>
+          <button type="button" class="round-btn" id="tpNext" aria-label="Equipo siguiente">›</button>
+        </div>
+      </aside>
+    </div>
+    <p class="note tour-note">Imagen de demostración generada con IA y datos técnicos de ejemplo, pendientes de revisión por Calderería Manzano. En móvil, deslice la imagen para ver toda la nave.</p>
   </div>
 </section>
 

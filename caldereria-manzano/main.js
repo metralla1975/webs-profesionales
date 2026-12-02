@@ -294,6 +294,116 @@
   });
 
   /* ------------------------------------------------------------------
+     Recorrido interactivo por la almazara
+  ------------------------------------------------------------------ */
+  const TOUR = [
+    {
+      stage: '1. Extracción',
+      title: 'Decánter Flottweg',
+      text: 'Separa el aceite del agua y del orujo por centrifugación, a partir de la masa de aceituna batida. Es el corazón de la almazara: de él depende el rendimiento de cada campaña.',
+      facts: [['Tecnología', 'Flottweg, Alemania'], ['Sistemas', 'Dos y tres fases'], ['Con Manzano', 'Venta, montaje y servicio técnico oficial']],
+      tipo: 'tipo-flottweg'
+    },
+    {
+      stage: '2. Decantación',
+      title: 'Decantadores',
+      text: 'Depósitos de fondo cónico donde el aceite recién extraído reposa. El agua y las impurezas bajan al cono y se purgan por la válvula inferior, y el aceite sale limpio hacia la bodega.',
+      facts: [['Material', 'Acero inoxidable AISI 304 o 316'], ['Diseño', 'Fondo cónico con purga inferior'], ['Fabricación', 'Planta de Villafranca de Córdoba']],
+      tipo: 'tipo-depositos'
+    },
+    {
+      stage: '3. Almacenamiento',
+      title: 'Depósitos de almacenamiento',
+      text: 'Guardan el aceite hasta su venta o envasado, protegido de la luz, el oxígeno y los cambios de temperatura. Se fabrican a la medida de cada bodega, con pasarelas y escaleras.',
+      facts: [['Material', 'Acero inoxidable AISI 304 o 316'], ['Capacidad', 'A medida de la bodega'], ['Incluye', 'Pasarelas, escaleras y tubería']],
+      tipo: 'tipo-depositos'
+    }
+  ];
+  const tourStage = $('#tourStage');
+  const tourCanvas = $('#tourCanvas');
+  const tourScroller = $('#tourScroller');
+  const tourPanel = $('#tourPanel');
+  const hotspots = $$('.hotspot', tourStage);
+  const routeBtns = $$('.tour-route button');
+  let tourIndex = -1;
+  let tourOpener = null;
+  const isNarrow = () => window.matchMedia('(max-width: 860px)').matches;
+
+  function zoomTo(i) {
+    if (isNarrow()) {
+      tourCanvas.style.transform = '';
+      if (i < 0) return;
+      const hs = hotspots[i];
+      const left = hs.offsetLeft - tourScroller.clientWidth / 2;
+      tourScroller.scrollTo({ left: Math.max(0, left), behavior: reduce ? 'auto' : 'smooth' });
+      return;
+    }
+    if (i < 0 || reduce) { tourCanvas.style.transform = ''; return; }
+    const hs = hotspots[i];
+    const x = parseFloat(hs.style.getPropertyValue('--x')) / 100;
+    const y = parseFloat(hs.style.getPropertyValue('--y')) / 100;
+    const s = 1.65;
+    const panelW = tourPanel.offsetWidth / tourStage.clientWidth;
+    const cx = (1 - panelW) / 2;       // centro del espacio libre a la izquierda del panel
+    const clamp = v => Math.min(0, Math.max(1 - s, v));
+    const tx = clamp(cx - x * s), ty = clamp(0.5 - y * s);
+    tourCanvas.style.transform = `translate(${(tx * 100).toFixed(2)}%, ${(ty * 100).toFixed(2)}%) scale(${s})`;
+  }
+
+  function openTour(i, fromEl) {
+    tourIndex = (i + TOUR.length) % TOUR.length;
+    const d = TOUR[tourIndex];
+    if (fromEl) tourOpener = fromEl;
+    $('#tpStage').textContent = d.stage;
+    $('#tpTitle').textContent = d.title;
+    $('#tpText').textContent = d.text;
+    $('#tpFacts').innerHTML = d.facts.map(([k, v]) => `<li><span>${k}</span>${v}</li>`).join('');
+    $('#tpCount').textContent = `${tourIndex + 1} de ${TOUR.length}`;
+    tourPanel.hidden = false;
+    tourPanel.scrollTop = 0;
+    tourPanel.style.animation = 'none'; void tourPanel.offsetWidth; tourPanel.style.animation = '';
+    tourStage.classList.add('is-open');
+    hotspots.forEach((h, k) => { h.classList.toggle('is-active', k === tourIndex); h.setAttribute('aria-expanded', String(k === tourIndex)); });
+    routeBtns.forEach((b, k) => b.classList.toggle('is-on', k === tourIndex));
+    zoomTo(tourIndex);
+  }
+  function closeTour() {
+    tourIndex = -1;
+    tourPanel.hidden = true;
+    tourStage.classList.remove('is-open');
+    hotspots.forEach(h => { h.classList.remove('is-active'); h.setAttribute('aria-expanded', 'false'); });
+    routeBtns.forEach(b => b.classList.remove('is-on'));
+    zoomTo(-1);
+    if (tourOpener) { tourOpener.focus({ preventScroll: true }); tourOpener = null; }
+  }
+
+  hotspots.forEach(h => h.addEventListener('click', () => {
+    const i = +h.dataset.i;
+    i === tourIndex ? closeTour() : openTour(i, h);
+  }));
+  routeBtns.forEach(b => b.addEventListener('click', () => {
+    const i = +b.dataset.open;
+    if (lenis) lenis.scrollTo(tourStage, { offset: -90, duration: 1 });
+    else tourStage.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
+    openTour(i, b);
+  }));
+  $('#tourClose').addEventListener('click', closeTour);
+  $('#tpPrev').addEventListener('click', () => openTour(tourIndex - 1));
+  $('#tpNext').addEventListener('click', () => openTour(tourIndex + 1));
+  tourStage.addEventListener('keydown', e => {
+    if (tourIndex < 0) return;
+    if (e.key === 'Escape') closeTour();
+    if (e.key === 'ArrowRight') openTour(tourIndex + 1);
+    if (e.key === 'ArrowLeft') openTour(tourIndex - 1);
+  });
+  $('#tpCta').addEventListener('click', () => {
+    const d = TOUR[tourIndex];
+    if (d) { const r = document.getElementById(d.tipo); if (r) r.checked = true; }
+    showStep(0);
+  });
+  window.addEventListener('resize', () => { if (tourIndex >= 0) zoomTo(tourIndex); });
+
+  /* ------------------------------------------------------------------
      Utilidades de texto
   ------------------------------------------------------------------ */
   function splitLines(el) {
@@ -414,6 +524,10 @@
     gsap.from('.half-m', { yPercent: -30, opacity: 0, duration: 1, ease: 'power3.out', scrollTrigger: { trigger: '.alliance-stage', start: 'top 85%', once: true } });
     gsap.from('.half-f', { yPercent: 30, opacity: 0, duration: 1, ease: 'power3.out', scrollTrigger: { trigger: '.alliance-stage', start: 'top 85%', once: true } });
   });
+
+  // --- Recorrido: la imagen se asienta y los puntos aparecen en orden
+  gsap.from('.tour-canvas img', { scale: 1.12, ease: 'none', scrollTrigger: { trigger: '.tour-stage', start: 'top bottom', end: 'center center', scrub: true } });
+  gsap.from('.hotspot', { opacity: 0, scale: 0.3, duration: 0.7, stagger: 0.18, ease: 'back.out(2.2)', scrollTrigger: { trigger: '.tour-stage', start: 'top 70%', once: true } });
 
   // --- Proceso: el cordón de soldadura recorre los pasos
   const steps = $('.steps');
