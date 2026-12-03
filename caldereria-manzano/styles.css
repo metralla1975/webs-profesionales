@@ -70,6 +70,8 @@ button { font: inherit; color: inherit; }
 .note { font-size: .85rem; color: var(--muted); margin: 0 0 1.5rem; }
 .line-mask { display: block; overflow: hidden; padding-bottom: .06em; margin-bottom: -.06em; }
 .line-mask > span { display: block; }
+.h-section .wd { display: inline-block; white-space: nowrap; }
+.h-section .ch { display: inline-block; font-variation-settings: "wdth" var(--w, 125); will-change: transform; }
 
 /* ---------- Botones ---------- */
 .btn {
@@ -87,9 +89,20 @@ button { font: inherit; color: inherit; }
   transform: translate(var(--bx), var(--by));
   transition: background-color .3s var(--ease), color .3s var(--ease), border-color .3s var(--ease), transform .25s var(--ease);
   white-space: nowrap;
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
 }
+/* Reflejo de luz que cruza el botón, como sobre chapa pulida */
+.btn::after {
+  content: ""; position: absolute; inset: -2px; z-index: -1; pointer-events: none;
+  background: linear-gradient(105deg, transparent 30%, rgba(255, 255, 255, .7) 47%, rgba(255, 255, 255, .15) 53%, transparent 70%);
+  transform: translateX(-130%) skewX(-12deg);
+}
+.btn:hover::after, .btn:focus-visible::after { transform: translateX(130%) skewX(-12deg); transition: transform .9s var(--ease); }
+.btn-ghost::after { background: linear-gradient(105deg, transparent 30%, rgba(255, 255, 255, .28) 50%, transparent 70%); }
 .btn-yellow { background: var(--amarillo); color: var(--tinta); }
-.btn-yellow:hover { background: var(--hueso); }
+.btn-yellow:hover { background: #ffd84a; box-shadow: 0 10px 30px -10px rgba(254, 206, 34, .55); }
 .btn-ghost { border-color: rgba(241, 240, 236, .5); color: var(--hueso); background: rgba(29, 29, 38, .25); backdrop-filter: blur(6px); }
 .btn-ghost:hover { border-color: var(--hueso); background: var(--hueso); color: var(--tinta); }
 .round-btn {
@@ -454,8 +467,8 @@ body::before {
   background: var(--amarillo); box-shadow: 0 0 0 5px var(--chapa);
 }
 .era-img { position: relative; margin: 0 0 1.2rem; border-radius: 6px; overflow: hidden; aspect-ratio: 16 / 10; max-width: 100%; background: var(--antracita); }
-.era-img img { width: 100%; height: 100%; object-fit: cover; transition: transform .9s var(--ease); }
-.era:hover .era-img img { transform: scale(1.05); }
+.era-img img { width: 100%; height: 100%; object-fit: cover; transition: scale .9s var(--ease); }
+.era:hover .era-img img { scale: 1.05; }
 .era-img figcaption {
   position: absolute; left: .6rem; bottom: .6rem; padding: .25em .7em; border-radius: 999px;
   background: rgba(29, 29, 38, .8); font-size: .75rem; color: var(--inox);
@@ -480,14 +493,14 @@ body::before {
 .tile { position: relative; overflow: hidden; border-radius: 6px; min-width: 0; }
 .tile.t-wide { grid-column: span 2; }
 .tile.t-tall { grid-row: span 2; }
-.tile img { width: 100%; height: 100%; object-fit: cover; transition: transform .9s var(--ease); }
+.tile img { width: 100%; height: 100%; object-fit: cover; transition: scale .9s var(--ease); }
 .tile-info {
   position: absolute; left: 0; right: 0; bottom: 0; padding: 1.2rem 1.3rem;
   background: linear-gradient(0deg, rgba(20, 20, 27, .95), rgba(20, 20, 27, 0));
 }
 .tile-info h3 { margin: 0 0 .2rem; font-family: var(--f-display); font-variation-settings: "wdth" 115; font-weight: 750; font-size: 1.2rem; }
 .tile-info p { margin: 0; color: var(--inox); font-size: .9rem; max-height: 0; opacity: 0; transition: max-height .5s var(--ease), opacity .4s; }
-.tile:hover img, .tile:focus-within img { transform: scale(1.05); }
+.tile:hover img, .tile:focus-within img { scale: 1.05; }
 .tile:hover .tile-info p, .tile:focus-within .tile-info p { max-height: 4em; opacity: 1; }
 .tile.is-out { display: none; }
 @media (hover: none) { .tile-info p { max-height: none; opacity: 1; } }
@@ -600,4 +613,48 @@ body::before {
   .step-3 { opacity: 1; visibility: visible; }
   .hero-hint { display: none; }
   .grain { display: none; }
+}
+
+/* ---------- Banda de texto ---------- */
+.ticker { background: var(--noche); overflow: hidden; padding-block: clamp(1.6rem, 3.5vw, 2.8rem); border-bottom: 1px solid var(--linea); position: relative; z-index: 2; }
+.ticker-track { display: flex; width: max-content; will-change: transform; }
+.ticker-row { display: flex; align-items: center; flex-shrink: 0; }
+.tk-word {
+  font-family: var(--f-display); font-variation-settings: "wdth" 125; font-weight: 900;
+  font-size: clamp(2.6rem, 8vw, 7.5rem); line-height: 1; text-transform: uppercase; letter-spacing: -.02em;
+  color: var(--hueso); white-space: nowrap; padding-inline: .35em;
+}
+.tk-word.is-outline { color: transparent; -webkit-text-stroke: 1.5px var(--amarillo); }
+.tk-dot { width: .28em; height: .28em; font-size: clamp(2.6rem, 8vw, 7.5rem); border-radius: 50%; background: var(--amarillo); flex-shrink: 0; }
+
+/* ---------- Cursor propio (solo ratón) ---------- */
+.cursor { display: none; }
+.has-cursor .cursor {
+  display: grid; place-items: center;
+  position: fixed; left: 0; top: 0; z-index: 9999; pointer-events: none;
+  width: 84px; height: 84px; margin: -42px 0 0 -42px; border-radius: 50%;
+  background: #fff; mix-blend-mode: difference;
+  scale: .12; opacity: 0;
+  transition: scale .35s var(--ease), background-color .3s, opacity .3s;
+}
+.has-cursor .cursor.is-on { opacity: 1; }
+.has-cursor .cursor.is-hover { scale: .5; background: #fff; }
+.has-cursor .cursor.is-label { scale: 1; background: var(--amarillo); mix-blend-mode: normal; }
+.has-cursor .cursor.is-down { scale: .09; }
+.has-cursor .cursor.is-label.is-down { scale: .88; }
+.cursor-label {
+  font-family: var(--f-display); font-variation-settings: "wdth" 118; font-weight: 800; font-size: .8rem;
+  letter-spacing: .06em; text-transform: uppercase; color: var(--tinta);
+  opacity: 0; transition: opacity .2s;
+}
+.cursor.is-label .cursor-label { opacity: 1; transition-delay: .08s; }
+.has-cursor, .has-cursor * { cursor: none !important; }
+.has-cursor input:not([type="radio"]):not([type="checkbox"]), .has-cursor textarea, .has-cursor select { cursor: text !important; }
+
+/* ---------- Arrastrar carruseles con el ratón ---------- */
+.drag-scroll.is-dragging { scroll-snap-type: none !important; scroll-behavior: auto !important; user-select: none; }
+.drag-scroll img { -webkit-user-drag: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .btn::after { display: none; }
 }

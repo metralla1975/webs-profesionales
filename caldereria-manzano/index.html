@@ -6,10 +6,45 @@
 <title>Calderería Manzano</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="description" content="Calderería Manzano: depósitos de acero inoxidable y almazaras llave en mano desde 1918. Bujalance, Córdoba. Representante exclusivo de Flottweg para aceite de oliva.">
+<meta name="theme-color" content="#1d1d26">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<meta property="og:site_name" content="Calderería Manzano">
+<meta property="og:title" content="Calderería Manzano | Acero para el oro líquido">
+<meta property="og:description" content="Depósitos de acero inoxidable y almazaras llave en mano desde 1918. Bujalance, Córdoba. Representante exclusivo de Flottweg para aceite de oliva.">
+<meta property="og:image" content="assets/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Nave de Calderería Manzano con depósitos de acero inoxidable">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  "name": "Calderería Manzano S.A.",
+  "description": "Fabricación e instalación de depósitos de acero inoxidable y almazaras llave en mano. Representante exclusivo de Flottweg para aceite de oliva en España, Portugal y Marruecos.",
+  "foundingDate": "1918",
+  "telephone": "+34 957 170 225",
+  "email": "comercial@caldereriamanzano.net",
+  "image": "assets/og-image.jpg",
+  "logo": "assets/manzano-m.png",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Extramuros, 123",
+    "postalCode": "14650",
+    "addressLocality": "Bujalance",
+    "addressRegion": "Córdoba",
+    "addressCountry": "ES"
+  },
+  "areaServed": ["ES", "PT", "MA"]
+}
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&family=Instrument+Serif:ital@0;1&display=swap">
-<link rel="preload" as="image" href="frames/f001.webp">
+<link rel="preload" as="image" href="frames/f001.webp" fetchpriority="high">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -24,6 +59,7 @@
 </div>
 
 <div class="grain" aria-hidden="true"></div>
+<div class="cursor" id="cursor" aria-hidden="true"><span class="cursor-label" id="cursorLabel"></span></div>
 
 <!-- Navegación -->
 <header class="nav" id="nav">
@@ -49,7 +85,7 @@
 <main>
 
 <!-- 1. HERO con secuencia de vídeo controlada por scroll -->
-<section class="hero" id="inicio" aria-label="Del olivar a la fábrica">
+<section class="hero" id="inicio" aria-label="Del olivar a la fábrica" data-cursor="Scroll">
   <div class="hero-sticky">
     <canvas class="hero-canvas" id="heroCanvas" aria-hidden="true"></canvas>
     <div class="hero-shade" aria-hidden="true"></div>
@@ -108,6 +144,11 @@
   </div>
 </section>
 
+<!-- Banda de texto: reacciona a la velocidad del scroll -->
+<div class="ticker" aria-hidden="true">
+  <div class="ticker-track" id="tickerTrack"><div class="ticker-row"><span class="tk-word">Depósitos inox</span><span class="tk-dot"></span><span class="tk-word is-outline">Almazaras llave en mano</span><span class="tk-dot"></span><span class="tk-word">Flottweg</span><span class="tk-dot"></span><span class="tk-word is-outline">Desde 1918</span><span class="tk-dot"></span><span class="tk-word">Bujalance</span><span class="tk-dot"></span><span class="tk-word is-outline">Decantadores</span><span class="tk-dot"></span><span class="tk-word">Bodegas</span><span class="tk-dot"></span></div><div class="ticker-row"><span class="tk-word">Depósitos inox</span><span class="tk-dot"></span><span class="tk-word is-outline">Almazaras llave en mano</span><span class="tk-dot"></span><span class="tk-word">Flottweg</span><span class="tk-dot"></span><span class="tk-word is-outline">Desde 1918</span><span class="tk-dot"></span><span class="tk-word">Bujalance</span><span class="tk-dot"></span><span class="tk-word is-outline">Decantadores</span><span class="tk-dot"></span><span class="tk-word">Bodegas</span><span class="tk-dot"></span></div></div>
+</div>
+
 <!-- 3. Lo que fabricamos: nave interactiva -->
 <section class="tour" id="soluciones" aria-labelledby="tourTitle">
   <div class="wrap tour-head">
@@ -119,7 +160,7 @@
     <div class="tour-stage" id="tourStage">
       <div class="tour-scroller" id="tourScroller">
         <div class="tour-canvas" id="tourCanvas">
-          <img src="assets/almazara-interior.jpg" alt="Interior de una almazara con un decánter a la izquierda, cuatro decantadores de fondo cónico en el centro y depósitos altos de almacenamiento a la derecha" width="1024" height="572">
+          <img src="assets/almazara-interior.webp" alt="Interior de una almazara con un decánter a la izquierda, cuatro decantadores de fondo cónico en el centro y depósitos altos de almacenamiento a la derecha" width="1024" height="572">
           <svg class="tour-map" viewBox="0 0 1024 572" preserveAspectRatio="none" aria-hidden="true">
             <defs>
               <mask id="tourSpot" maskUnits="userSpaceOnUse" x="0" y="0" width="1024" height="572">
@@ -128,13 +169,13 @@
               </mask>
             </defs>
             <rect class="tour-dim" width="1024" height="572" mask="url(#tourSpot)" />
-            <polygon class="equip-shape" data-i="0" points="14,372 40,352 105,295 160,270 240,262 250,248 300,248 308,262 306,420 300,430 195,492 48,492 14,462" />
-            <polygon class="equip-shape" data-i="1" points="358,252 664,252 664,400 358,400" />
-            <polygon class="equip-shape" data-i="2" points="668,215 700,188 745,150 830,138 860,160 860,402 800,402 668,392" />
+            <polygon class="equip-shape" data-cursor="Ver" data-i="0" points="14,372 40,352 105,295 160,270 240,262 250,248 300,248 308,262 306,420 300,430 195,492 48,492 14,462" />
+            <polygon class="equip-shape" data-cursor="Ver" data-i="1" points="358,252 664,252 664,400 358,400" />
+            <polygon class="equip-shape" data-cursor="Ver" data-i="2" points="668,215 700,188 745,150 830,138 860,160 860,402 800,402 668,392" />
           </svg>
-          <button type="button" class="equip-label" data-i="0" style="--x:15.6%;--y:41.6%" aria-expanded="false">Decánter Flottweg</button>
-          <button type="button" class="equip-label" data-i="1" style="--x:49.9%;--y:42%" aria-expanded="false">Decantadores</button>
-          <button type="button" class="equip-label" data-i="2" style="--x:74.7%;--y:22.5%" aria-expanded="false">Depósitos de almacenamiento</button>
+          <button type="button" class="equip-label" data-cursor="Ver" data-i="0" style="--x:15.6%;--y:41.6%" aria-expanded="false">Decánter Flottweg</button>
+          <button type="button" class="equip-label" data-cursor="Ver" data-i="1" style="--x:49.9%;--y:42%" aria-expanded="false">Decantadores</button>
+          <button type="button" class="equip-label" data-cursor="Ver" data-i="2" style="--x:74.7%;--y:22.5%" aria-expanded="false">Depósitos de almacenamiento</button>
         </div>
       </div>
 
@@ -181,8 +222,8 @@
   <div class="wrap process-grid">
     <div class="process-visual">
       <div class="process-sticky">
-        <div class="process-media">
-          <img class="process-poster" id="procPoster" src="frames-proceso/p001.webp" alt="Soldadura TIG sobre acero inoxidable que, al avanzar, revela un depósito terminado en el taller" width="720" height="1280" loading="lazy">
+        <div class="process-media" data-cursor="Scroll">
+          <img class="process-poster" id="procPoster" src="frames-proceso/p001.webp" alt="Soldadura TIG sobre acero inoxidable que, al avanzar, revela un depósito terminado en el taller" width="720" height="1280" loading="lazy" decoding="async">
           <canvas class="process-canvas" id="procCanvas" aria-hidden="true"></canvas>
         </div>
       </div>
@@ -255,10 +296,10 @@
       <button class="round-btn" id="hNext" aria-label="Etapa siguiente">›</button>
     </div>
   </div>
-  <div class="history-track" id="historyTrack" tabindex="0" aria-label="Línea de tiempo de Calderería Manzano, usa las flechas para desplazarte">
+  <div class="history-track drag-scroll" data-cursor="Arrastra" id="historyTrack" tabindex="0" aria-label="Línea de tiempo de Calderería Manzano, usa las flechas para desplazarte">
     <article class="era">
       <figure class="era-img">
-        <img src="assets/historia-1918.webp" alt="Recreación de un taller de calderería de principios del siglo XX con un depósito remachado en construcción" width="1376" height="768" loading="lazy">
+        <img src="assets/historia-1918.webp" alt="Recreación de un taller de calderería de principios del siglo XX con un depósito remachado en construcción" width="1376" height="768" loading="lazy" decoding="async">
         <figcaption>Recreación</figcaption>
       </figure>
       <h3 class="era-year">1918</h3>
@@ -266,7 +307,7 @@
     </article>
     <article class="era">
       <figure class="era-img">
-        <img src="assets/historia-1927.webp" alt="Recreación de la fachada de un taller en una calle encalada de Bujalance, con un depósito sobre un carro" width="1376" height="768" loading="lazy">
+        <img src="assets/historia-1927.webp" alt="Recreación de la fachada de un taller en una calle encalada de Bujalance, con un depósito sobre un carro" width="1376" height="768" loading="lazy" decoding="async">
         <figcaption>Recreación</figcaption>
       </figure>
       <h3 class="era-year">1927</h3>
@@ -274,7 +315,7 @@
     </article>
     <article class="era">
       <figure class="era-img">
-        <img src="assets/historia-2017.webp" alt="Decánter centrífugo de acero inoxidable en una almazara" width="1376" height="768" loading="lazy">
+        <img src="assets/historia-2017.webp" alt="Decánter centrífugo de acero inoxidable en una almazara" width="1376" height="768" loading="lazy" decoding="async">
         <figcaption>Imagen ilustrativa</figcaption>
       </figure>
       <h3 class="era-year">2017</h3>
@@ -282,7 +323,7 @@
     </article>
     <article class="era">
       <figure class="era-img">
-        <img src="assets/historia-2024.webp" alt="Nave de Manzano Flottweg al atardecer, con furgonetas de la empresa delante" width="549" height="364" loading="lazy">
+        <img src="assets/historia-2024.webp" alt="Nave de Manzano Flottweg al atardecer, con furgonetas de la empresa delante" width="549" height="364" loading="lazy" decoding="async">
         <figcaption>Planta de Villafranca de Córdoba</figcaption>
       </figure>
       <h3 class="era-year">2024</h3>
@@ -290,7 +331,7 @@
     </article>
     <article class="era">
       <figure class="era-img">
-        <img src="assets/historia-hoy.webp" alt="Soldador trabajando con soldadura TIG en un depósito de acero inoxidable" width="1376" height="768" loading="lazy">
+        <img src="assets/historia-hoy.webp" alt="Soldador trabajando con soldadura TIG en un depósito de acero inoxidable" width="1376" height="768" loading="lazy" decoding="async">
         <figcaption>Imagen ilustrativa</figcaption>
       </figure>
       <h3 class="era-year">Hoy</h3>
@@ -314,19 +355,19 @@
     <p class="note">Proyectos de ejemplo para la demo, con imágenes generadas con IA. Se sustituirán por obras reales con sus fotos.</p>
     <ul class="mosaic" id="mosaic">
       <li class="tile t-tall" data-cat="depositos">
-        <img src="assets/proyecto-bodega-exterior.webp" alt="Depósitos altos de acero inoxidable en el exterior de una almazara, con pasarela y olivar al fondo" width="768" height="1376" loading="lazy">
+        <img src="assets/proyecto-bodega-exterior.webp" alt="Depósitos altos de acero inoxidable en el exterior de una almazara, con pasarela y olivar al fondo" width="768" height="1376" loading="lazy" decoding="async">
         <div class="tile-info"><h3>Bodega de exterior</h3><p>Córdoba. Depósitos de almacenamiento con pasarela</p></div>
       </li>
       <li class="tile t-wide" data-cat="bodegas">
-        <img src="assets/proyecto-montilla.webp" alt="Bodega de vino con depósitos de inoxidable, pasarela elevada y barricas de roble" width="1200" height="896" loading="lazy">
+        <img src="assets/proyecto-montilla.webp" alt="Bodega de vino con depósitos de inoxidable, pasarela elevada y barricas de roble" width="1200" height="896" loading="lazy" decoding="async">
         <div class="tile-info"><h3>Bodega de vino</h3><p>Montilla-Moriles. Depósitos, pasarela y escalera</p></div>
       </li>
       <li class="tile" data-cat="internacional depositos">
-        <img src="assets/proyecto-alentejo.webp" alt="Decantadores de fondo cónico en un lagar tradicional de paredes encaladas" width="1200" height="896" loading="lazy">
+        <img src="assets/proyecto-alentejo.webp" alt="Decantadores de fondo cónico en un lagar tradicional de paredes encaladas" width="1200" height="896" loading="lazy" decoding="async">
         <div class="tile-info"><h3>Lagar en el Alentejo</h3><p>Portugal. Decantadores en un lagar tradicional</p></div>
       </li>
       <li class="tile" data-cat="depositos">
-        <img src="assets/proyecto-sevilla.webp" alt="Bodega de selección con dos filas simétricas de depósitos de fondo cónico" width="1200" height="896" loading="lazy">
+        <img src="assets/proyecto-sevilla.webp" alt="Bodega de selección con dos filas simétricas de depósitos de fondo cónico" width="1200" height="896" loading="lazy" decoding="async">
         <div class="tile-info"><h3>Bodega de selección</h3><p>Sevilla. Depósitos con fondo cónico</p></div>
       </li>
     </ul>
@@ -344,7 +385,7 @@
       </div>
     </div>
     <p class="note">Testimonios de ejemplo. Se sustituirán por testimonios reales de clientes.</p>
-    <div class="quotes-track" id="quotesTrack" tabindex="0" aria-label="Testimonios, usa las flechas para desplazarte">
+    <div class="quotes-track drag-scroll" data-cursor="Arrastra" id="quotesTrack" tabindex="0" aria-label="Testimonios, usa las flechas para desplazarte">
       <figure class="quote">
         <blockquote>“Montaron la bodega entera en seis semanas, justo antes de que entrara la primera aceituna. Ni un retraso, ni una fuga.”</blockquote>
         <figcaption><strong>Gerente</strong> de una cooperativa oleícola de Jaén</figcaption>

@@ -217,6 +217,70 @@
   }
 
   /* ------------------------------------------------------------------
+     Cursor propio: crece sobre enlaces y muestra una etiqueta en las zonas con data-cursor
+  ------------------------------------------------------------------ */
+  const cursorEl = $('#cursor');
+  if (finePointer && cursorEl) {
+    document.documentElement.classList.add('has-cursor');
+    const cLabel = $('#cursorLabel');
+    let mx = -100, my = -100, cx = -100, cy = -100, started = false;
+    const INTERACTIVE = 'a, button, [role="button"], label, select, summary, .chip, .opt';
+    window.addEventListener('pointermove', e => {
+      if (e.pointerType !== 'mouse') return;
+      mx = e.clientX; my = e.clientY;
+      if (!started) { cx = mx; cy = my; started = true; }
+      cursorEl.classList.add('is-on');
+      const t = e.target instanceof Element ? e.target : null;
+      const zone = t && t.closest('[data-cursor]');
+      const inter = t && t.closest(INTERACTIVE);
+      // Un botón dentro de una zona con etiqueta (los nombres de equipos) conserva su etiqueta
+      const useLabel = zone && (!inter || inter.hasAttribute('data-cursor') || !zone.contains(inter) || inter === zone);
+      const isText = t && t.closest('input:not([type="radio"]):not([type="checkbox"]), textarea');
+      cursorEl.classList.toggle('is-label', !!useLabel && !isText);
+      cursorEl.classList.toggle('is-hover', !useLabel && !!inter && !isText);
+      cursorEl.style.opacity = isText ? '0' : '';
+      if (useLabel && cLabel.textContent !== zone.dataset.cursor) cLabel.textContent = zone.dataset.cursor;
+    }, { passive: true });
+    document.addEventListener('pointerdown', () => cursorEl.classList.add('is-down'));
+    document.addEventListener('pointerup', () => cursorEl.classList.remove('is-down'));
+    document.documentElement.addEventListener('pointerleave', () => cursorEl.classList.remove('is-on'));
+    const loop = () => {
+      const k = reduce ? 1 : 0.2;
+      cx += (mx - cx) * k; cy += (my - cy) * k;
+      cursorEl.style.transform = `translate3d(${cx.toFixed(1)}px, ${cy.toFixed(1)}px, 0)`;
+      requestAnimationFrame(loop);
+    };
+    requestAnimationFrame(loop);
+  }
+
+  // Carruseles horizontales: se pueden arrastrar con el ratón
+  $$('.drag-scroll').forEach(track => {
+    let down = false, moved = false, sx = 0, sl = 0;
+    track.addEventListener('pointerdown', e => {
+      if (e.pointerType !== 'mouse' || e.button !== 0) return;
+      down = true; moved = false; sx = e.clientX; sl = track.scrollLeft;
+    });
+    window.addEventListener('pointermove', e => {
+      if (!down) return;
+      const dx = e.clientX - sx;
+      if (!moved && Math.abs(dx) > 5) { moved = true; track.classList.add('is-dragging'); }
+      if (moved) track.scrollLeft = sl - dx;
+    });
+    window.addEventListener('pointerup', () => {
+      if (!down) return;
+      down = false;
+      if (moved) {
+        // Al soltar, recupera el ajuste magnético y se coloca en la tarjeta más cercana
+        const keep = track.scrollLeft;
+        track.classList.remove('is-dragging');
+        track.scrollLeft = keep;
+      }
+    });
+    track.addEventListener('click', e => { if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; } }, true);
+    track.addEventListener('dragstart', e => e.preventDefault());
+  });
+
+  /* ------------------------------------------------------------------
      Carruseles nativos (soluciones en móvil, testimonios)
   ------------------------------------------------------------------ */
   function wireScroller(track, prev, next, itemSel) {
@@ -427,6 +491,18 @@
     el.innerHTML = parts.map(p => `<span class="line-mask"><span>${p.trim()}</span></span>`).join('');
     return $$('.line-mask > span', el);
   }
+  // Separa un título en líneas, palabras y letras. El lector de pantalla recibe el texto entero.
+  function splitChars(el) {
+    const label = el.textContent.replace(/\s+/g, ' ').trim();
+    const lines = splitLines(el);
+    lines.forEach(line => {
+      const words = line.textContent.trim().split(/\s+/);
+      line.innerHTML = words.map(w => '<span class="wd">' + Array.from(w).map(ch => `<span class="ch">${ch}</span>`).join('') + '</span>').join(' ');
+      line.setAttribute('aria-hidden', 'true');
+    });
+    el.setAttribute('aria-label', label);
+    return $$('.ch', el);
+  }
   function splitWords(el) {
     const words = el.textContent.trim().split(/\s+/);
     el.innerHTML = words.map(w => `<span class="w">${w}</span>`).join(' ');
@@ -563,10 +639,11 @@
     .to('#heroFlood', { opacity: 1, duration: 0.07, ease: 'power1.in' }, 0.93);
 
   // --- Títulos de sección: revelado por líneas
+  // Cada letra sube desde debajo de su línea y se ensancha (Archivo es variable: anchura 62 a 125)
   $$('.reveal-lines').forEach(el => {
-    const lines = splitLines(el);
-    gsap.from(lines, {
-      yPercent: 110, duration: 1.1, stagger: 0.09, ease: 'expo.out',
+    const chars = splitChars(el);
+    gsap.fromTo(chars, { yPercent: 115, '--w': 62 }, {
+      yPercent: 0, '--w': 125, duration: 1.15, stagger: 0.022, ease: 'expo.out',
       scrollTrigger: { trigger: el, start: 'top 88%', once: true }
     });
   });
@@ -648,10 +725,45 @@
   });
 
   // --- Historia: las etapas entran en orden
-  gsap.from('.era', { opacity: 0, x: 60, duration: 1, stagger: 0.12, ease: 'power3.out', scrollTrigger: { trigger: '.history-track', start: 'top 85%', once: true } });
+  const eraTl = gsap.timeline({ scrollTrigger: { trigger: '.history-track', start: 'top 82%', once: true } });
+  eraTl
+    .fromTo('.era-img', { clipPath: 'inset(0% 100% 0% 0% round 6px)' }, { clipPath: 'inset(0% 0% 0% 0% round 6px)', duration: 1.3, stagger: 0.14, ease: 'expo.inOut' }, 0)
+    .fromTo('.era-img img', { scale: 1.35 }, { scale: 1, duration: 1.8, stagger: 0.14, ease: 'expo.out' }, 0.25)
+    .fromTo('.era-year, .era p', { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.9, stagger: 0.07, ease: 'power3.out' }, 0.5);
 
   // --- Proyectos
-  gsap.from('.tile', { opacity: 0, y: 50, duration: 1, stagger: 0.08, ease: 'power3.out', scrollTrigger: { trigger: '.mosaic', start: 'top 85%', once: true } });
+  $$('.tile').forEach((tile, k) => {
+    const img = $('img', tile);
+    gsap.timeline({ scrollTrigger: { trigger: tile, start: 'top 90%', once: true }, delay: (k % 2) * 0.12 })
+      .fromTo(tile, { clipPath: 'inset(100% 0% 0% 0% round 6px)' }, { clipPath: 'inset(0% 0% 0% 0% round 6px)', duration: 1.25, ease: 'expo.inOut' }, 0)
+      .fromTo(img, { scale: 1.45 }, { scale: 1.12, duration: 1.8, ease: 'expo.out' }, 0.15)
+      .from($('.tile-info', tile), { opacity: 0, y: 20, duration: 0.8, ease: 'power3.out' }, 0.7);
+    gsap.fromTo(img, { yPercent: -5 }, { yPercent: 5, ease: 'none', scrollTrigger: { trigger: tile, start: 'top bottom', end: 'bottom top', scrub: true } });
+  });
+
+  // --- Banda de texto: avanza sola y acelera e inclina con la velocidad del scroll
+  const tTrack = $('#tickerTrack');
+  if (tTrack) {
+    let tx = 0, vel = 0, skew = 0, dir = 1, visible = false;
+    const half = () => tTrack.scrollWidth / 2;
+    ScrollTrigger.create({
+      trigger: '.ticker', start: 'top bottom', end: 'bottom top',
+      onToggle: self => { visible = self.isActive; },
+      onUpdate: self => { vel = self.getVelocity(); if (self.direction) dir = self.direction; }
+    });
+    const skewTo = gsap.quickSetter(tTrack, 'skewX', 'deg');
+    const xTo = gsap.quickSetter(tTrack, 'x', 'px');
+    gsap.ticker.add((time, dt) => {
+      vel *= 0.9;
+      if (!visible) return;
+      const boost = 1 + Math.min(Math.abs(vel) / 250, 8);
+      tx -= 0.06 * dt * boost * dir;
+      const w = half();
+      if (w) { if (tx <= -w) tx += w; if (tx > 0) tx -= w; }
+      skew += (gsap.utils.clamp(-12, 12, -vel / 180) - skew) * 0.12;
+      xTo(tx); skewTo(skew);
+    });
+  }
 
   // --- Mapa
   const river = $('#mapRiver');
