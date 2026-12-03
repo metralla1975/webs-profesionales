@@ -640,7 +640,15 @@
 
   // --- Títulos de sección: revelado por líneas
   // Cada letra sube desde debajo de su línea y se ensancha (Archivo es variable: anchura 62 a 125)
-  $$('.reveal-lines').forEach(el => {
+  // Solo en los títulos principales (.reveal-chars); el resto entra por líneas
+  $$('.reveal-lines:not(.reveal-chars)').forEach(el => {
+    const lines = splitLines(el);
+    gsap.from(lines, {
+      yPercent: 110, duration: 1.1, stagger: 0.09, ease: 'expo.out',
+      scrollTrigger: { trigger: el, start: 'top 88%', once: true }
+    });
+  });
+  $$('.reveal-chars').forEach(el => {
     const chars = splitChars(el);
     gsap.fromTo(chars, { yPercent: 115, '--w': 62 }, {
       yPercent: 0, '--w': 125, duration: 1.15, stagger: 0.022, ease: 'expo.out',
@@ -740,6 +748,19 @@
       .from($('.tile-info', tile), { opacity: 0, y: 20, duration: 0.8, ease: 'power3.out' }, 0.7);
     gsap.fromTo(img, { yPercent: -5 }, { yPercent: 5, ease: 'none', scrollTrigger: { trigger: tile, start: 'top bottom', end: 'bottom top', scrub: true } });
   });
+
+  // --- Zoom al pasar el ratón por las fotos de proyectos e historia.
+  // GSAP controla la escala de estas imágenes (revelado y parallax), así que el zoom también va por GSAP.
+  const hoverZoom = (cardSel, imgSel, base, zoom) => $$(cardSel).forEach(card => {
+    const img = $(imgSel, card);
+    const to = s => gsap.to(img, { scale: s, duration: 0.9, ease: 'power3.out', overwrite: 'auto' });
+    card.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') to(zoom); });
+    card.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') to(base); });
+    card.addEventListener('focusin', () => to(zoom));
+    card.addEventListener('focusout', () => to(base));
+  });
+  hoverZoom('.tile', 'img', 1.12, 1.2);
+  hoverZoom('.era', '.era-img img', 1, 1.06);
 
   // --- Banda de texto: avanza sola y acelera e inclina con la velocidad del scroll
   const tTrack = $('#tickerTrack');
