@@ -445,11 +445,83 @@
   }
 
   /* ------------------------------------------------------------------
+     Secuencia del vídeo de soldadura (sección Proceso)
+  ------------------------------------------------------------------ */
+  const P_COUNT = 120, P_W = 720, P_H = 1280, P_FOCUS_Y = 0.45;
+  const pSrc = i => `frames-proceso/p${String(i + 1).padStart(3, '0')}.webp`;
+  const pFrames = new Array(P_COUNT);
+  const pReady = new Uint8Array(P_COUNT);
+  const pCanvas = $('#procCanvas');
+  const pCtx = pCanvas.getContext('2d');
+  const pState = { frame: 0 };
+  let pLast = -1;
+
+  function pNearest(i) {
+    if (pReady[i]) return i;
+    for (let d = 1; d < P_COUNT; d++) {
+      if (i - d >= 0 && pReady[i - d]) return i - d;
+      if (i + d < P_COUNT && pReady[i + d]) return i + d;
+    }
+    return -1;
+  }
+  function pRender() {
+    const i = pNearest(Math.round(pState.frame));
+    if (i < 0 || i === pLast) return;
+    const W = pCanvas.width, H = pCanvas.height;
+    if (!W || !H) return;
+    const s = Math.max(W / P_W, H / P_H);
+    const w = P_W * s, h = P_H * s;
+    const y = Math.min(0, Math.max(H - h, H * P_FOCUS_Y - h * P_FOCUS_Y));
+    pCtx.drawImage(pFrames[i], (W - w) / 2, y, w, h);
+    pLast = i;
+  }
+  function pSize() {
+    const r = pCanvas.getBoundingClientRect();
+    const d = Math.min(window.devicePixelRatio || 1, 2);
+    pCanvas.width = Math.round(r.width * d);
+    pCanvas.height = Math.round(r.height * d);
+    pLast = -1; pRender();
+  }
+  window.addEventListener('resize', pSize);
+  pSize();
+
+  let pLoading = false;
+  function loadProcess() {
+    if (pLoading) return;
+    pLoading = true;
+    const ord = [], seenP = new Set();
+    const add = i => { if (!seenP.has(i)) { seenP.add(i); ord.push(i); } };
+    add(0); add(P_COUNT - 1);
+    [8, 4, 2, 1].forEach(st => { for (let i = 0; i < P_COUNT; i += st) add(i); });
+    let cur = 0, act = 0;
+    const next = () => {
+      while (act < 4 && cur < ord.length) {
+        const i = ord[cur++]; act++;
+        const img = new Image();
+        img.decoding = 'async';
+        img.onload = img.onerror = () => {
+          act--;
+          if (img.naturalWidth) { pFrames[i] = img; pReady[i] = 1; pLast = -1; pRender(); }
+          next();
+        };
+        img.src = pSrc(i);
+      }
+    };
+    next();
+  }
+  // Empieza a cargar cuando la sección se acerca, para no competir con el vídeo del hero
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { loadProcess(); io.disconnect(); } }, { rootMargin: '1500px 0px' });
+    io.observe($('.process'));
+  } else loadProcess();
+
+  /* ------------------------------------------------------------------
      Sin GSAP o con movimiento reducido: estado final estático
   ------------------------------------------------------------------ */
   if (!hasGsap || reduce) {
     state.frame = FRAME_COUNT - 1;
     lastDrawn = -1; render();
+    pState.frame = P_COUNT - 1; $('#procPoster').src = pSrc(P_COUNT - 1); pLast = -1; pRender();
     if (!hasGsap && !reduce) {
       document.querySelector('.hero').style.height = 'auto';
       $('.hero-sticky').style.position = 'relative';
@@ -566,7 +638,14 @@
   $$('.step').forEach(step => {
     gsap.fromTo(step, { opacity: 0.32 }, { opacity: 1, duration: 0.4, scrollTrigger: { trigger: step, start: 'top 62%', toggleActions: 'play none none reverse' } });
   });
-  gsap.from('.process-sticky .process-img', { clipPath: 'inset(12% 12% 12% 12% round 6px)', ease: 'none', scrollTrigger: { trigger: '.process', start: 'top 80%', end: 'top 20%', scrub: true } });
+  gsap.from('.process-media', { clipPath: 'inset(10% 10% 10% 10% round 6px)', ease: 'none', scrollTrigger: { trigger: '.process', start: 'top 80%', end: 'top 25%', scrub: true } });
+  const pScrub = self => { pState.frame = self.progress * (P_COUNT - 1); pRender(); };
+  mm.add('(min-width: 861px)', () => {
+    ScrollTrigger.create({ trigger: '.process-grid', start: 'top 60%', end: 'bottom 75%', scrub: 0.5, onUpdate: pScrub, onRefresh: () => { pSize(); } });
+  });
+  mm.add('(max-width: 860px)', () => {
+    ScrollTrigger.create({ trigger: '.process-media', start: 'top 85%', end: 'bottom 25%', scrub: 0.5, onUpdate: pScrub, onRefresh: () => { pSize(); } });
+  });
 
   // --- Historia: las etapas entran en orden
   gsap.from('.era', { opacity: 0, x: 60, duration: 1, stagger: 0.12, ease: 'power3.out', scrollTrigger: { trigger: '.history-track', start: 'top 85%', once: true } });
