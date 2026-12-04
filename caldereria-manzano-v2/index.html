@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Calderería Manzano · Del acero al depósito</title>
+<meta name="description" content="Depósitos de acero inoxidable para bodegas y almazaras, diseñados, fabricados e instalados por Calderería Manzano en Bujalance (Córdoba) desde 1918.">
+<meta name="theme-color" content="#0c0c10">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="preload" as="image" href="frames/montaje/001.webp" fetchpriority="high">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- Pantalla de carga -->
+<div class="loader" id="loader" aria-hidden="true">
+  <img src="assets/manzano-m.png" alt="" class="loader__logo">
+  <div class="loader__bar"><span id="loaderBar"></span></div>
+  <p class="loader__txt mono">Preparando el acero <span id="loaderPct">0</span>%</p>
+</div>
+
+<div class="progress" aria-hidden="true"><span id="progress"></span></div>
+
+<header class="nav" id="nav">
+  <a href="#inicio" class="nav__brand" aria-label="Calderería Manzano, inicio">
+    <img src="assets/manzano-m.png" alt="" width="44" height="30">
+    <span>Calderería <b>Manzano</b></span>
+  </a>
+  <nav class="nav__links" aria-label="Secciones">
+    <a href="#proceso">Proceso</a>
+    <a href="#deposito">El depósito</a>
+    <a href="#modelos">Modelos</a>
+    <a href="#historia">Historia</a>
+    <a href="#proyectos">Proyectos</a>
+  </nav>
+  <a href="#contacto" class="btn btn--yellow btn--sm">Pedir presupuesto</a>
+</header>
+
+<main>
+
+<!-- 01 · PLANO + MONTAJE ------------------------------------------------ -->
+<section class="scene scene--hero" id="inicio" data-scene="hero">
+  <div class="stage">
+    <canvas class="seq" id="seqMontaje" aria-hidden="true"></canvas>
+    <canvas class="sparks" id="sparks" aria-hidden="true"></canvas>
+    <div class="blueprint" id="blueprint" aria-hidden="true">
+      <svg viewBox="0 0 640 900" class="bp">
+        <defs>
+          <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse">
+            <path d="M20 0H0V20" fill="none" stroke="currentColor" stroke-width=".4" opacity=".25"/>
+          </pattern>
+          <marker id="arrow" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M0 0L10 5L0 10z" fill="currentColor"/>
+          </marker>
+        </defs>
+        <rect class="bp-grid" x="0" y="0" width="640" height="900" fill="url(#grid)"/>
+        <!-- eje -->
+        <line class="bp-draw bp-thin bp-axis" x1="300" y1="200" x2="300" y2="840"/>
+        <!-- zócalo -->
+        <rect class="bp-draw" x="177" y="786" width="246" height="34"/>
+        <line class="bp-draw bp-thin" x1="120" y1="820" x2="480" y2="820"/>
+        <!-- cuerpo -->
+        <path class="bp-draw bp-bold" d="M206.5 786V293H393.5V786Z"/>
+        <path class="bp-draw bp-bold" d="M206.5 293Q300 239 393.5 293"/>
+        <!-- virolas -->
+        <line class="bp-draw bp-thin" x1="206.5" y1="662.75" x2="393.5" y2="662.75"/>
+        <line class="bp-draw bp-thin" x1="206.5" y1="539.5" x2="393.5" y2="539.5"/>
+        <line class="bp-draw bp-thin" x1="206.5" y1="416.25" x2="393.5" y2="416.25"/>
+        <!-- boca superior -->
+        <rect class="bp-draw" x="278" y="247" width="44" height="19"/>
+        <rect class="bp-draw" x="275" y="243" width="50" height="4"/>
+        <rect class="bp-draw" x="337" y="252" width="10" height="22"/>
+        <!-- nivel -->
+        <line class="bp-draw bp-red" x1="249" y1="330" x2="249" y2="740"/>
+        <!-- boca de hombre -->
+        <ellipse class="bp-draw" cx="300" cy="726.5" rx="22" ry="29"/>
+        <ellipse class="bp-draw bp-thin" cx="300" cy="726.5" rx="12" ry="15"/>
+        <!-- válvula -->
+        <path class="bp-draw" d="M338 769H362"/>
+        <circle class="bp-draw" cx="366" cy="769" r="9"/>
+        <path class="bp-draw bp-thin" d="M366 760V748H384"/>
+        <!-- cotas -->
+        <g class="bp-dim">
+          <line class="bp-draw bp-thin" x1="206.5" y1="790" x2="206.5" y2="862"/>
+          <line class="bp-draw bp-thin" x1="393.5" y1="790" x2="393.5" y2="862"/>
+          <line class="bp-draw bp-thin" x1="206.5" y1="852" x2="393.5" y2="852" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+          <text class="bp-txt" x="300" y="874" text-anchor="middle">Ø 2.200</text>
+          <line class="bp-draw bp-thin" x1="398" y1="293" x2="470" y2="293"/>
+          <line class="bp-draw bp-thin" x1="398" y1="786" x2="470" y2="786"/>
+          <line class="bp-draw bp-thin" x1="460" y1="293" x2="460" y2="786" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+          <text class="bp-txt" x="472" y="545" transform="rotate(-90 472 545)" text-anchor="middle">5.800</text>
+          <line class="bp-draw bp-thin" x1="330" y1="243" x2="530" y2="243"/>
+          <line class="bp-draw bp-thin" x1="428" y1="820" x2="530" y2="820"/>
+          <line class="bp-draw bp-thin" x1="520" y1="243" x2="520" y2="820" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+          <text class="bp-txt" x="532" y="535" transform="rotate(-90 532 535)" text-anchor="middle">6.780</text>
+        </g>
+        <!-- etiquetas -->
+        <g class="bp-labels">
+          <path class="bp-draw bp-thin" d="M300 243L210 190H90"/>
+          <text class="bp-txt bp-lbl" x="90" y="182">A · BOCA SUPERIOR Ø 520</text>
+          <path class="bp-draw bp-thin" d="M249 420L150 380H60"/>
+          <text class="bp-txt bp-lbl" x="60" y="372">B · NIVEL VISUAL</text>
+          <path class="bp-draw bp-thin" d="M215 600L150 600H60"/>
+          <text class="bp-txt bp-lbl" x="60" y="592">C · VIROLAS AISI 304</text>
+          <path class="bp-draw bp-thin" d="M278 726L150 726H60"/>
+          <text class="bp-txt bp-lbl" x="60" y="718">D · BOCA DE HOMBRE</text>
+          <path class="bp-draw bp-thin" d="M375 772L430 700H560"/>
+          <text class="bp-txt bp-lbl" x="560" y="692" text-anchor="end">E · VÁLVULA DN 50</text>
+        </g>
+        <!-- cajetín -->
+        <g class="bp-block">
+          <rect class="bp-draw bp-thin" x="420" y="40" width="200" height="86"/>
+          <line class="bp-draw bp-thin" x1="420" y1="70" x2="620" y2="70"/>
+          <text class="bp-txt" x="430" y="60">CALDERERÍA MANZANO</text>
+          <text class="bp-txt bp-sm" x="430" y="88">DEPÓSITO FONDO PLANO · 22.000 L</text>
+          <text class="bp-txt bp-sm" x="430" y="104">PLANO MZ-22-FP · ESC. 1:25</text>
+          <text class="bp-txt bp-sm" x="430" y="118">COTAS EN MM · DEMO</text>
+        </g>
+      </svg>
+    </div>
+
+    <div class="hero__copy" id="heroCopy">
+      <p class="eyebrow mono">Calderería Manzano · Bujalance, desde 1918</p>
+      <h1 class="display" data-split>Del acero <em>al depósito.</em></h1>
+      <p class="lead">Cada depósito empieza como una línea en un plano. Siga bajando y verá cómo lo construimos.</p>
+      <div class="scrollcue mono"><span></span>Desliza</div>
+    </div>
+
+    <div class="plano__copy" id="planoCopy">
+      <p class="eyebrow mono">Capítulo 01 · El plano</p>
+      <h2 class="h2">Primero, <em>a medida.</em></h2>
+      <p>Visitamos su bodega o su almazara, medimos y calculamos. Usted recibe planos y un presupuesto cerrado antes de cortar la primera chapa.</p>
+    </div>
+
+    <ol class="steps" id="steps" aria-label="Fases de montaje">
+      <li><span class="mono">02.1</span> Fondo</li>
+      <li><span class="mono">02.2</span> Virolas</li>
+      <li><span class="mono">02.3</span> Techo abombado</li>
+      <li><span class="mono">02.4</span> Nivel, boca y válvula</li>
+    </ol>
+    <div class="montaje__end" id="montajeEnd">
+      <p class="eyebrow mono">Capítulo 02 · El montaje</p>
+      <h2 class="h2">Pieza a pieza, <em>sin prisa.</em></h2>
+    </div>
+  </div>
+</section>
+
+<!-- banda -->
+<div class="band" aria-hidden="true">
+  <div class="band__track">
+    <span>Acero inoxidable AISI 304 y 316</span><i></i><span>Soldadura TIG</span><i></i><span>Bodegas y almazaras</span><i></i><span>Llave en mano</span><i></i><span>Desde 1918</span><i></i>
+    <span>Acero inoxidable AISI 304 y 316</span><i></i><span>Soldadura TIG</span><i></i><span>Bodegas y almazaras</span><i></i><span>Llave en mano</span><i></i><span>Desde 1918</span><i></i>
+  </div>
+</div>
+
+<!-- 03 · SOLDADURA -------------------------------------------------------- -->
+<section class="scene scene--weld" id="proceso" data-scene="weld">
+  <div class="stage stage--split">
+    <div class="weld__text">
+      <p class="eyebrow mono">Capítulo 03 · El oficio</p>
+      <h2 class="h2">Un cordón <em>que no se ve</em> y no se rompe.</h2>
+      <div class="weld__list">
+        <article class="weld__item"><span class="mono">01</span><h3>Corte y conformado</h3><p>La chapa se corta a medida y se cilindra en frío hasta formar cada virola.</p></article>
+        <article class="weld__item"><span class="mono">02</span><h3>Soldadura TIG</h3><p>Cordones continuos con gas de protección, sin poros ni rebabas donde pueda quedar el producto.</p></article>
+        <article class="weld__item"><span class="mono">03</span><h3>Decapado y pasivado</h3><p>El acero recupera su capa protectora: superficie sanitaria apta para vino y aceite.</p></article>
+        <article class="weld__item"><span class="mono">04</span><h3>Prueba de estanqueidad</h3><p>Cada depósito se llena y se prueba en nuestras plantas antes de salir hacia su bodega.</p></article>
+      </div>
+    </div>
+    <div class="weld__media">
+      <canvas class="seq seq--contain" id="seqSoldadura" aria-hidden="true"></canvas>
+      <div class="weld__glow" aria-hidden="true"></div>
+      <span class="weld__tag mono">Planta de Bujalance</span>
+    </div>
+  </div>
+</section>
+
+<!-- 04 · GIRO 360 --------------------------------------------------------- -->
+<section class="scene scene--spin" id="deposito" data-scene="spin">
+  <div class="stage">
+    <canvas class="seq" id="seqGiro" aria-hidden="true"></canvas>
+    <div class="spin__copy">
+      <p class="eyebrow mono">Capítulo 04 · El depósito</p>
+      <h2 class="h2">Mírelo <em>por todos lados.</em></h2>
+      <p>Pulse sobre los puntos para conocer cada parte.</p>
+    </div>
+    <div class="spin__deg mono" aria-hidden="true"><span id="deg">000</span>°</div>
+    <div class="hotspots" id="hotspots"></div>
+    <aside class="hcard" id="hcard" role="dialog" aria-modal="false" aria-labelledby="hcardTitle" hidden>
+      <button class="hcard__close" id="hcardClose" aria-label="Cerrar">×</button>
+      <span class="mono hcard__k" id="hcardK"></span>
+      <h3 id="hcardTitle"></h3>
+      <p id="hcardTxt"></p>
+    </aside>
+    <p class="note mono">Recreación 3D y datos técnicos de ejemplo para la demo</p>
+  </div>
+</section>
+
+<!-- 05 · MODELOS ---------------------------------------------------------- -->
+<section class="section models" id="modelos">
+  <div class="wrap">
+    <header class="sec-head">
+      <p class="eyebrow mono">Capítulo 05 · Modelos</p>
+      <h2 class="h2" data-split>Dos formas <em>de guardar una cosecha.</em></h2>
+    </header>
+    <div class="models__grid">
+      <article class="model" data-tilt>
+        <div class="model__img"><img src="assets/modelo-plano.webp" alt="Depósito de acero inoxidable de fondo plano con techo abombado, nivel rojo y boca de hombre" loading="lazy" width="900" height="1125"></div>
+        <div class="model__body">
+          <span class="mono">Modelo FP</span>
+          <h3>Fondo plano</h3>
+          <p>Almacenamiento de vino y aceite. Techo abombado, boca de hombre ovalada y vaciado total.</p>
+          <ul class="specs mono"><li><b>1.000 – 100.000</b> litros</li><li><b>AISI 304 / 316</b></li><li><b>Sobre zócalo</b> de obra</li></ul>
+        </div>
+      </article>
+      <article class="model" data-tilt>
+        <div class="model__img"><img src="assets/modelo-conico.webp" alt="Fermentador de acero inoxidable con fondo cónico, patas y camisas de refrigeración" loading="lazy" width="900" height="1125"></div>
+        <div class="model__body">
+          <span class="mono">Modelo FC</span>
+          <h3>Fondo cónico</h3>
+          <p>Fermentación y decantación. Camisas de frío, patas regulables y salida de fondos por el cono.</p>
+          <ul class="specs mono"><li><b>500 – 30.000</b> litros</li><li><b>Camisas</b> de refrigeración</li><li><b>Sobre patas</b> regulables</li></ul>
+        </div>
+      </article>
+    </div>
+    <p class="note mono">Capacidades de ejemplo, pendientes de confirmar por Calderería Manzano</p>
+  </div>
+</section>
+
+<!-- 06 · CIFRAS ----------------------------------------------------------- -->
+<section class="section stats" aria-label="Manzano en cifras">
+  <div class="wrap stats__grid">
+    <div class="stat"><b class="count" data-to="1918" data-plain>1918</b><span>Fundada en Bujalance</span></div>
+    <div class="stat"><b class="count" data-to="15">15</b><span>Países con instalaciones</span></div>
+    <div class="stat"><b class="count" data-to="2">2</b><span>Plantas en Córdoba</span></div>
+    <div class="stat"><b class="count" data-to="80" data-prefix="~">~80</b><span>Profesionales</span></div>
+  </div>
+</section>
+
+<!-- 07 · HISTORIA (horizontal) ------------------------------------------- -->
+<section class="scene scene--history" id="historia">
+  <div class="stage history">
+    <header class="history__head">
+      <p class="eyebrow mono">Capítulo 06 · Historia</p>
+      <h2 class="h2">Un siglo <em>de chapa y soldadura.</em></h2>
+    </header>
+    <div class="history__track" id="historyTrack">
+      <article class="hcardh"><div class="hcardh__img"><img src="assets/historia-1918.webp" alt="Recreación del taller de calderería en 1918" loading="lazy"></div><b class="year">1918</b><p>Nace en Bujalance un taller de calderería que fabrica depósitos de acero para el aceite de la campiña cordobesa.</p><span class="mono tag">Recreación</span></article>
+      <article class="hcardh"><div class="hcardh__img"><img src="assets/historia-1927.webp" alt="Recreación de la sede de Bujalance en 1927" loading="lazy"></div><b class="year">1927</b><p>La empresa se instala en su sede de Bujalance. Allí siguen hoy la dirección y buena parte de la fabricación.</p><span class="mono tag">Recreación</span></article>
+      <article class="hcardh"><div class="hcardh__img"><img src="assets/historia-2017.webp" alt="Decantador de una almazara" loading="lazy"></div><b class="year">2017</b><p>Alianza con Flottweg. Manzano pasa a ofrecer almazaras completas con la tecnología de extracción alemana.</p><span class="mono tag">Imagen ilustrativa</span></article>
+      <article class="hcardh"><div class="hcardh__img"><img src="assets/historia-2024.webp" alt="Planta de Villafranca de Córdoba" loading="lazy"></div><b class="year">2024</b><p>Inauguramos la planta de Villafranca de Córdoba, dedicada a depósitos y decantadores.</p><span class="mono tag">Villafranca de Córdoba</span></article>
+      <article class="hcardh"><div class="hcardh__img"><img src="assets/historia-hoy.webp" alt="Instalación actual de depósitos" loading="lazy"></div><b class="year">Hoy</b><p>Instalaciones en 15 países y una plantilla de unos 80 profesionales. La misma familia, el mismo oficio.</p><span class="mono tag">Imagen ilustrativa</span></article>
+    </div>
+  </div>
+</section>
+
+<!-- 08 · PROYECTOS -------------------------------------------------------- -->
+<section class="section projects" id="proyectos">
+  <div class="wrap">
+    <header class="sec-head">
+      <p class="eyebrow mono">Capítulo 07 · Proyectos</p>
+      <h2 class="h2" data-split>Donde ya <em>trabaja nuestro acero.</em></h2>
+    </header>
+    <div class="projects__grid">
+      <figure class="proj proj--tall"><div class="proj__img"><img src="assets/proyecto-montilla.webp" alt="Bodega con depósitos, pasarela y escalera en Montilla-Moriles" loading="lazy"></div><figcaption><b>Bodega de vino</b><span>Montilla-Moriles · Depósitos, pasarela y escalera</span></figcaption></figure>
+      <figure class="proj"><div class="proj__img"><img src="assets/proyecto-bodega-exterior.webp" alt="Depósitos de almacenamiento al exterior con pasarela en Córdoba" loading="lazy"></div><figcaption><b>Bodega de exterior</b><span>Córdoba · Almacenamiento con pasarela</span></figcaption></figure>
+      <figure class="proj"><div class="proj__img"><img src="assets/proyecto-sevilla.webp" alt="Bodega de selección con depósitos de fondo cónico en Sevilla" loading="lazy"></div><figcaption><b>Bodega de selección</b><span>Sevilla · Depósitos de fondo cónico</span></figcaption></figure>
+      <figure class="proj proj--wide"><div class="proj__img"><img src="assets/proyecto-alentejo.webp" alt="Lagar tradicional con decantadores en el Alentejo" loading="lazy"></div><figcaption><b>Lagar en el Alentejo</b><span>Portugal · Decantadores en un lagar tradicional</span></figcaption></figure>
+    </div>
+    <p class="note mono">Proyectos de ejemplo con imágenes generadas con IA, a sustituir por obras reales</p>
+  </div>
+</section>
+
+<!-- 09 · BODEGA (recorrido) ---------------------------------------------- -->
+<section class="scene scene--cellar" id="bodega" data-scene="cellar">
+  <div class="stage">
+    <canvas class="seq" id="seqBodega" aria-hidden="true"></canvas>
+    <div class="cellar__shade" aria-hidden="true"></div>
+    <div class="cellar__a" id="cellarA">
+      <p class="eyebrow mono">Capítulo 08 · Llave en mano</p>
+      <h2 class="h2">Y un día, <em>su bodega.</em></h2>
+    </div>
+    <div class="cellar__b" id="cellarB">
+      <h2 class="display display--sm">Transporte, montaje <em>y primera campaña.</em></h2>
+      <p class="lead">Un solo interlocutor desde el primer boceto hasta el primer litro que entra en el depósito.</p>
+      <a href="#contacto" class="btn btn--yellow">Cuéntenos su proyecto</a>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACTO -------------------------------------------------------------- -->
+<section class="section contact" id="contacto">
+  <div class="wrap contact__grid">
+    <div>
+      <p class="eyebrow mono">Contacto</p>
+      <h2 class="display display--sm" data-split>Hablemos <em>de su proyecto.</em></h2>
+      <p class="lead">Un técnico estudiará su caso y le llamará para concretar la visita.</p>
+    </div>
+    <ul class="contact__list">
+      <li><span class="mono">Teléfono</span><a href="tel:+34957170225">957 170 225</a></li>
+      <li><span class="mono">Email</span><a href="mailto:comercial@caldereriamanzano.net">comercial@caldereriamanzano.net</a></li>
+      <li><span class="mono">Bujalance</span><p>Sede y fabricación desde 1927. Extramuros, 123. 14650 Bujalance (Córdoba)</p></li>
+      <li><span class="mono">Villafranca</span><p>Planta de depósitos y decantadores. Polígono Industrial Dehesa de Cebrián, Villafranca de Córdoba</p></li>
+    </ul>
+  </div>
+  <footer class="foot wrap">
+    <img src="assets/manzano-m.png" alt="" width="44" height="30">
+    <span>© Calderería Manzano S.A. · Demo de diseño</span>
+    <span class="mono">Escenas 3D modeladas y renderizadas en Blender</span>
+  </footer>
+</section>
+
+</main>
+
+<script src="vendor/gsap.min.js"></script>
+<script src="vendor/ScrollTrigger.min.js"></script>
+<script src="vendor/lenis.min.js"></script>
+<script src="main.js"></script>
+</body>
+</html>
