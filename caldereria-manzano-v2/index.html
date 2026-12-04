@@ -31,11 +31,10 @@
     <span>Calderería <b>Manzano</b></span>
   </a>
   <nav class="nav__links" aria-label="Secciones">
-    <a href="#plano">Proceso</a>
-    <a href="#deposito">El depósito</a>
-    <a href="#modelos">Modelos</a>
-    <a href="#historia">Historia</a>
+    <a href="#plano">Cómo trabajamos</a>
+    <a href="#soluciones">Lo que fabricamos</a>
     <a href="#proyectos">Proyectos</a>
+    <a href="#historia">Historia</a>
   </nav>
   <a href="#contacto" class="btn btn--yellow btn--sm">Pedir presupuesto</a>
 </header>
@@ -59,7 +58,7 @@
       <div class="olive__step" id="oStep3">
         <h2 class="display" data-split>Acero para <em>el oro líquido.</em></h2>
         <p class="lead">Depósitos de acero inoxidable, almazaras llave en mano y maquinaria Flottweg. Diseñamos, fabricamos e instalamos.</p>
-        <div class="ctas"><a href="#contacto" class="btn btn--yellow">Solicitar proyecto</a><a href="#plano" class="btn btn--ghost">Ver cómo lo hacemos</a></div>
+        <div class="ctas"><a href="#contacto" class="btn btn--yellow">Solicitar proyecto</a><a href="#plano" class="btn btn--ghost">Cómo trabajamos</a></div>
       </div>
     </div>
     <div class="scrollcue mono olive__cue" id="oliveCue"><span></span>Desliza para llegar a la fábrica</div>
@@ -155,32 +154,15 @@
     </div>
     <canvas class="sparks" id="sparks" aria-hidden="true"></canvas>
     <div class="plano__copy" id="planoCopy">
-      <p class="eyebrow mono">Capítulo 01 · El plano</p>
+      <p class="eyebrow mono">Cómo trabajamos · El plano</p>
       <h2 class="h2">Primero, <em>a medida.</em></h2>
       <p>Visitamos su bodega o su almazara, medimos y calculamos. Usted recibe planos y un presupuesto cerrado antes de cortar la primera chapa.</p>
     </div>
     <div class="plano__copy plano__copy--b" id="planoCopy2">
       <p class="eyebrow mono">Del plano al acero</p>
-      <h2 class="h2">Lo que dibujamos <em>es lo que entregamos.</em></h2>
-      <p>Cada cota del plano acaba en una pieza de acero inoxidable soldada en nuestras plantas de Córdoba.</p>
+      <h2 class="h2 h2--xl">Cómo <em>trabajamos.</em></h2>
+      <p>Lo que dibujamos es lo que entregamos: cada cota del plano acaba en una pieza de acero inoxidable soldada en nuestras plantas de Córdoba.</p>
     </div>
-  </div>
-</section>
-
-<!-- 02 · EL MONTAJE ------------------------------------------------------ -->
-<section class="scene scene--build" id="montaje" aria-label="Montaje del depósito">
-  <div class="stage">
-    <canvas class="seq" id="seqMontaje" aria-hidden="true"></canvas>
-    <div class="build__head">
-      <p class="eyebrow mono">Capítulo 02 · El montaje</p>
-      <h2 class="h2">Pieza a pieza, <em>sin prisa.</em></h2>
-    </div>
-    <ol class="steps" id="steps" aria-label="Fases de montaje">
-      <li><span class="mono">02.1</span> Fondo</li>
-      <li><span class="mono">02.2</span> Virolas</li>
-      <li><span class="mono">02.3</span> Techo abombado</li>
-      <li><span class="mono">02.4</span> Nivel, boca y válvula</li>
-    </ol>
   </div>
 </section>
 
@@ -192,76 +174,111 @@
   </div>
 </div>
 
-<!-- 03 · SOLDADURA -------------------------------------------------------- -->
-<section class="scene scene--weld" id="proceso" data-scene="weld">
-  <div class="stage stage--split">
-    <div class="weld__text">
-      <p class="eyebrow mono">Capítulo 03 · El oficio</p>
-      <h2 class="h2">Un cordón <em>que no se ve</em> y no se rompe.</h2>
-      <div class="weld__list">
-        <article class="weld__item"><span class="mono">01</span><h3>Corte y conformado</h3><p>La chapa se corta a medida y se cilindra en frío hasta formar cada virola.</p></article>
-        <article class="weld__item"><span class="mono">02</span><h3>Soldadura TIG</h3><p>Cordones continuos con gas de protección, sin poros ni rebabas donde pueda quedar el producto.</p></article>
-        <article class="weld__item"><span class="mono">03</span><h3>Decapado y pasivado</h3><p>El acero recupera su capa protectora: superficie sanitaria apta para vino y aceite.</p></article>
-        <article class="weld__item"><span class="mono">04</span><h3>Prueba de estanqueidad</h3><p>Cada depósito se llena y se prueba en nuestras plantas antes de salir hacia su bodega.</p></article>
+<!-- LO QUE FABRICAMOS (nave interactiva de la v1) -->
+<section class="tour" id="soluciones" aria-labelledby="tourTitle">
+  <div class="wrap tour-head">
+    <div>
+      <p class="eyebrow mono">Lo que fabricamos</p>
+      <h2 class="h2" id="tourTitle" data-split>Lo que fabricamos <em>e instalamos.</em></h2>
+    </div>
+    <p class="lead">Toque cualquier equipo de la nave para ver qué es y para qué sirve. Todo sale de nuestras plantas de Bujalance y Villafranca de Córdoba.</p>
+  </div>
+
+  <div class="wrap">
+    <div class="tour-stage" id="tourStage">
+      <div class="tour-scroller" id="tourScroller">
+        <div class="tour-canvas" id="tourCanvas">
+          <img src="assets/almazara-interior.webp" alt="Interior de una almazara con un decánter a la izquierda, cuatro decantadores de fondo cónico en el centro y depósitos altos de almacenamiento a la derecha" width="1024" height="572">
+          <svg class="tour-map" viewBox="0 0 1024 572" preserveAspectRatio="none" aria-hidden="true">
+            <defs>
+              <mask id="tourSpot" maskUnits="userSpaceOnUse" x="0" y="0" width="1024" height="572">
+                <rect width="1024" height="572" fill="#fff" />
+                <polygon id="tourSpotHole" points="" fill="#000" />
+              </mask>
+            </defs>
+            <rect class="tour-dim" width="1024" height="572" mask="url(#tourSpot)" />
+            <polygon class="equip-shape" data-i="0" points="14,372 40,352 105,295 160,270 240,262 250,248 300,248 308,262 306,420 300,430 195,492 48,492 14,462" />
+            <polygon class="equip-shape" data-i="1" points="358,252 664,252 664,400 358,400" />
+            <polygon class="equip-shape" data-i="2" points="668,215 700,188 745,150 830,138 860,160 860,402 800,402 668,392" />
+          </svg>
+          <button type="button" class="equip-label" data-i="0" style="--x:15.6%;--y:41.6%" aria-expanded="false">Decánter Flottweg</button>
+          <button type="button" class="equip-label" data-i="1" style="--x:49.9%;--y:42%" aria-expanded="false">Decantadores</button>
+          <button type="button" class="equip-label" data-i="2" style="--x:74.7%;--y:22.5%" aria-expanded="false">Depósitos de almacenamiento</button>
+        </div>
+      </div>
+
+      <aside class="tour-panel" id="tourPanel" aria-live="polite" hidden>
+        <button type="button" class="tour-close" id="tourClose" aria-label="Cerrar ficha">×</button>
+        <p class="tp-stage" id="tpStage"></p>
+        <h3 class="tp-title" id="tpTitle"></h3>
+        <p class="tp-text" id="tpText"></p>
+        <ul class="tp-facts" id="tpFacts"></ul>
+        <div class="tp-actions">
+          <a class="btn btn--yellow" id="tpCta" href="#contacto">Pedir presupuesto de este equipo</a>
+        </div>
+        <div class="tp-nav">
+          <button type="button" class="round-btn" id="tpPrev" aria-label="Equipo anterior">‹</button>
+          <span id="tpCount">1 de 3</span>
+          <button type="button" class="round-btn" id="tpNext" aria-label="Equipo siguiente">›</button>
+        </div>
+      </aside>
+    </div>
+    <p class="note mono tour-note">Imagen de demostración generada con IA y datos técnicos de ejemplo, pendientes de revisión por Calderería Manzano. En móvil, deslice la imagen para ver toda la nave.</p>
+
+    <div class="also">
+      <h3 class="also-title">Y además</h3>
+      <ul class="also-list">
+        <li>
+          <h4>Almazaras llave en mano</h4>
+          <p>Proyecto, fabricación, montaje y puesta en marcha de la línea completa, de la tolva de recepción a la bodega.</p>
+        </li>
+        <li>
+          <h4>Bodegas e industria alimentaria</h4>
+          <p>La misma calderería sanitaria aplicada al vino y a otros líquidos: depósitos, pasarelas, tuberías e intercambiadores.</p>
+        </li>
+        <li>
+          <h4>Servicio técnico y mantenimiento</h4>
+          <p>Revisión antes de campaña, reparaciones y ampliaciones. Conocemos cada soldadura porque la hicimos nosotros.</p>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- PROYECTOS (de la v1) -->
+<section class="projects" id="proyectos">
+  <div class="wrap">
+    <div class="projects-head">
+      <div>
+        <p class="eyebrow mono">Proyectos</p>
+        <h2 class="h2" data-split>Donde ya <em>trabaja nuestro acero.</em></h2>
+      </div>
+      <div class="filters" role="group" aria-label="Filtrar proyectos">
+        <button class="chip is-on" data-filter="todos" aria-pressed="true">Todos</button>
+        <button class="chip" data-filter="depositos" aria-pressed="false">Depósitos</button>
+        <button class="chip" data-filter="bodegas" aria-pressed="false">Bodegas</button>
+        <button class="chip" data-filter="internacional" aria-pressed="false">Internacional</button>
       </div>
     </div>
-    <div class="weld__media">
-      <canvas class="seq seq--contain" id="seqSoldadura" aria-hidden="true"></canvas>
-      <div class="weld__glow" aria-hidden="true"></div>
-      <span class="weld__tag mono">Planta de Bujalance</span>
-    </div>
-  </div>
-</section>
-
-<!-- 04 · GIRO 360 --------------------------------------------------------- -->
-<section class="scene scene--spin" id="deposito" data-scene="spin">
-  <div class="stage">
-    <canvas class="seq" id="seqGiro" aria-hidden="true"></canvas>
-    <div class="spin__copy">
-      <p class="eyebrow mono">Capítulo 04 · El depósito</p>
-      <h2 class="h2">Mírelo <em>por todos lados.</em></h2>
-      <p>Pulse sobre los puntos para conocer cada parte.</p>
-    </div>
-    <div class="spin__deg mono" aria-hidden="true"><span id="deg">000</span>°</div>
-    <div class="hotspots" id="hotspots"></div>
-    <aside class="hcard" id="hcard" role="dialog" aria-modal="false" aria-labelledby="hcardTitle" hidden>
-      <button class="hcard__close" id="hcardClose" aria-label="Cerrar">×</button>
-      <span class="mono hcard__k" id="hcardK"></span>
-      <h3 id="hcardTitle"></h3>
-      <p id="hcardTxt"></p>
-    </aside>
-    <p class="note mono">Recreación 3D y datos técnicos de ejemplo para la demo</p>
-  </div>
-</section>
-
-<!-- 05 · MODELOS ---------------------------------------------------------- -->
-<section class="section models" id="modelos">
-  <div class="wrap">
-    <header class="sec-head">
-      <p class="eyebrow mono">Capítulo 05 · Modelos</p>
-      <h2 class="h2" data-split>Dos formas <em>de guardar una cosecha.</em></h2>
-    </header>
-    <div class="models__grid">
-      <article class="model" data-tilt>
-        <div class="model__img"><img src="assets/modelo-plano.webp" alt="Depósito de acero inoxidable de fondo plano con techo abombado, nivel rojo y boca de hombre" loading="lazy" width="900" height="1125"></div>
-        <div class="model__body">
-          <span class="mono">Modelo FP</span>
-          <h3>Fondo plano</h3>
-          <p>Almacenamiento de vino y aceite. Techo abombado, boca de hombre ovalada y vaciado total.</p>
-          <ul class="specs mono"><li><b>1.000 – 100.000</b> litros</li><li><b>AISI 304 / 316</b></li><li><b>Sobre zócalo</b> de obra</li></ul>
-        </div>
-      </article>
-      <article class="model" data-tilt>
-        <div class="model__img"><img src="assets/modelo-conico.webp" alt="Fermentador de acero inoxidable con fondo cónico, patas y camisas de refrigeración" loading="lazy" width="900" height="1125"></div>
-        <div class="model__body">
-          <span class="mono">Modelo FC</span>
-          <h3>Fondo cónico</h3>
-          <p>Fermentación y decantación. Camisas de frío, patas regulables y salida de fondos por el cono.</p>
-          <ul class="specs mono"><li><b>500 – 30.000</b> litros</li><li><b>Camisas</b> de refrigeración</li><li><b>Sobre patas</b> regulables</li></ul>
-        </div>
-      </article>
-    </div>
-    <p class="note mono">Capacidades de ejemplo, pendientes de confirmar por Calderería Manzano</p>
+    <p class="note mono">Proyectos de ejemplo para la demo, con imágenes generadas con IA. Se sustituirán por obras reales con sus fotos.</p>
+    <ul class="mosaic" id="mosaic">
+      <li class="tile t-tall" data-cat="depositos">
+        <img src="assets/proyecto-bodega-exterior.webp" alt="Depósitos altos de acero inoxidable en el exterior de una almazara, con pasarela y olivar al fondo" width="768" height="1376" loading="lazy" decoding="async">
+        <div class="tile-info"><h3>Bodega de exterior</h3><p>Córdoba. Depósitos de almacenamiento con pasarela</p></div>
+      </li>
+      <li class="tile t-wide" data-cat="bodegas">
+        <img src="assets/proyecto-montilla.webp" alt="Bodega de vino con depósitos de inoxidable, pasarela elevada y barricas de roble" width="1200" height="896" loading="lazy" decoding="async">
+        <div class="tile-info"><h3>Bodega de vino</h3><p>Montilla-Moriles. Depósitos, pasarela y escalera</p></div>
+      </li>
+      <li class="tile" data-cat="internacional depositos">
+        <img src="assets/proyecto-alentejo.webp" alt="Decantadores de fondo cónico en un lagar tradicional de paredes encaladas" width="1200" height="896" loading="lazy" decoding="async">
+        <div class="tile-info"><h3>Lagar en el Alentejo</h3><p>Portugal. Decantadores en un lagar tradicional</p></div>
+      </li>
+      <li class="tile" data-cat="depositos">
+        <img src="assets/proyecto-sevilla.webp" alt="Bodega de selección con dos filas simétricas de depósitos de fondo cónico" width="1200" height="896" loading="lazy" decoding="async">
+        <div class="tile-info"><h3>Bodega de selección</h3><p>Sevilla. Depósitos con fondo cónico</p></div>
+      </li>
+    </ul>
   </div>
 </section>
 
@@ -279,7 +296,7 @@
 <section class="scene scene--history" id="historia">
   <div class="stage history">
     <header class="history__head">
-      <p class="eyebrow mono">Capítulo 06 · Historia</p>
+      <p class="eyebrow mono">Historia</p>
       <h2 class="h2">Un siglo <em>de chapa y soldadura.</em></h2>
     </header>
     <div class="history__track" id="historyTrack">
@@ -288,40 +305,6 @@
       <article class="hcardh"><div class="hcardh__img"><img src="assets/historia-2017.webp" alt="Decantador de una almazara" loading="lazy"></div><b class="year">2017</b><p>Alianza con Flottweg. Manzano pasa a ofrecer almazaras completas con la tecnología de extracción alemana.</p><span class="mono tag">Imagen ilustrativa</span></article>
       <article class="hcardh"><div class="hcardh__img"><img src="assets/historia-2024.webp" alt="Planta de Villafranca de Córdoba" loading="lazy"></div><b class="year">2024</b><p>Inauguramos la planta de Villafranca de Córdoba, dedicada a depósitos y decantadores.</p><span class="mono tag">Villafranca de Córdoba</span></article>
       <article class="hcardh"><div class="hcardh__img"><img src="assets/historia-hoy.webp" alt="Instalación actual de depósitos" loading="lazy"></div><b class="year">Hoy</b><p>Instalaciones en 15 países y una plantilla de unos 80 profesionales. La misma familia, el mismo oficio.</p><span class="mono tag">Imagen ilustrativa</span></article>
-    </div>
-  </div>
-</section>
-
-<!-- 08 · PROYECTOS -------------------------------------------------------- -->
-<section class="section projects" id="proyectos">
-  <div class="wrap">
-    <header class="sec-head">
-      <p class="eyebrow mono">Capítulo 07 · Proyectos</p>
-      <h2 class="h2" data-split>Donde ya <em>trabaja nuestro acero.</em></h2>
-    </header>
-    <div class="projects__grid">
-      <figure class="proj proj--tall"><div class="proj__img"><img src="assets/proyecto-montilla.webp" alt="Bodega con depósitos, pasarela y escalera en Montilla-Moriles" loading="lazy"></div><figcaption><b>Bodega de vino</b><span>Montilla-Moriles · Depósitos, pasarela y escalera</span></figcaption></figure>
-      <figure class="proj"><div class="proj__img"><img src="assets/proyecto-bodega-exterior.webp" alt="Depósitos de almacenamiento al exterior con pasarela en Córdoba" loading="lazy"></div><figcaption><b>Bodega de exterior</b><span>Córdoba · Almacenamiento con pasarela</span></figcaption></figure>
-      <figure class="proj"><div class="proj__img"><img src="assets/proyecto-sevilla.webp" alt="Bodega de selección con depósitos de fondo cónico en Sevilla" loading="lazy"></div><figcaption><b>Bodega de selección</b><span>Sevilla · Depósitos de fondo cónico</span></figcaption></figure>
-      <figure class="proj proj--wide"><div class="proj__img"><img src="assets/proyecto-alentejo.webp" alt="Lagar tradicional con decantadores en el Alentejo" loading="lazy"></div><figcaption><b>Lagar en el Alentejo</b><span>Portugal · Decantadores en un lagar tradicional</span></figcaption></figure>
-    </div>
-    <p class="note mono">Proyectos de ejemplo con imágenes generadas con IA, a sustituir por obras reales</p>
-  </div>
-</section>
-
-<!-- 09 · BODEGA (recorrido) ---------------------------------------------- -->
-<section class="scene scene--cellar" id="bodega" data-scene="cellar">
-  <div class="stage">
-    <canvas class="seq" id="seqBodega" aria-hidden="true"></canvas>
-    <div class="cellar__shade" aria-hidden="true"></div>
-    <div class="cellar__a" id="cellarA">
-      <p class="eyebrow mono">Capítulo 08 · Llave en mano</p>
-      <h2 class="h2">Y un día, <em>su bodega.</em></h2>
-    </div>
-    <div class="cellar__b" id="cellarB">
-      <h2 class="display display--sm">Transporte, montaje <em>y primera campaña.</em></h2>
-      <p class="lead">Un solo interlocutor desde el primer boceto hasta el primer litro que entra en el depósito.</p>
-      <a href="#contacto" class="btn btn--yellow">Cuéntenos su proyecto</a>
     </div>
   </div>
 </section>
@@ -344,7 +327,7 @@
   <footer class="foot wrap">
     <img src="assets/manzano-m.png" alt="" width="44" height="30">
     <span>© Calderería Manzano S.A. · Demo de diseño</span>
-    <span class="mono">Escenas 3D modeladas y renderizadas en Blender</span>
+    <span class="mono">Depósito 3D modelado y renderizado en Blender</span>
   </footer>
 </section>
 

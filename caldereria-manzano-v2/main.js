@@ -112,13 +112,7 @@
     }
   }
 
-  // En móvil (vertical) el depósito se reduce y se desplaza para dejar sitio a los textos
-  const tall = innerHeight > innerWidth * 1.15;
   const seqOlivar = new Seq($("#seqOlivar"), "olivar", 190);
-  const seqMontaje = new Seq($("#seqMontaje"), "montaje", 96, "cover", tall ? { zoom: 0.8, alignY: 0.45 } : {});
-  const seqSold = new Seq($("#seqSoldadura"), "soldadura", 120);
-  const seqGiro = new Seq($("#seqGiro"), "giro", 60, "cover", tall ? { zoom: 0.78, alignY: 0.95 } : {});
-  const seqBodega = new Seq($("#seqBodega"), "bodega", 80);
 
   // ------------------------------------------------------------ carga inicial
   const loader = $("#loader");
@@ -131,7 +125,6 @@
     loader.classList.add("is-done");
     introHero();
     // el resto de escenas se cargan en orden de aparición
-    seqMontaje.load().then(() => seqSold.load()).then(() => seqGiro.load()).then(() => seqBodega.load());
   };
 
   // ------------------------------------------------------------ scroll suave
@@ -344,135 +337,6 @@
       .set({}, {}, 7.4);
   }
 
-  // ------------------------------------------------------------ 02 · montaje
-  const steps = $$("#steps li");
-  const stepAt = [0.02, 0.10, 0.52, 0.64, 0.92];
-  const setSteps = (p) => steps.forEach((li, i) => {
-    li.classList.toggle("is-on", p >= stepAt[i] && p < stepAt[i + 1]);
-    li.classList.toggle("is-done", p >= stepAt[i + 1]);
-  });
-  if (reduced) {
-    seqMontaje.load().then(() => seqMontaje.draw(1, true));
-  } else {
-    gsap.set("#steps", { opacity: 1 });
-    ScrollTrigger.create({
-      trigger: "#montaje", start: "top top", end: mobile ? "+=300%" : "+=360%", pin: "#montaje .stage", scrub: true,
-      onUpdate(self) { seqMontaje.draw(self.progress); setSteps(self.progress); },
-      onEnter: () => seqMontaje.draw(0, true),
-    });
-  }
-
-  // ------------------------------------------------------------ 03 · soldadura
-  const weldItems = $$(".weld__item");
-  if (reduced) {
-    seqSold.draw(1, true);
-    seqSold.load().then(() => seqSold.draw(1, true));
-  } else {
-    let curItem = -1;
-    const showItem = (i) => {
-      if (i === curItem) return;
-      weldItems.forEach((el, k) => gsap.to(el, { opacity: k === i ? 1 : 0, y: k === i ? 0 : k < i ? -16 : 16, duration: 0.5, ease: "power3.out", overwrite: true }));
-      curItem = i;
-    };
-    showItem(0);
-    ScrollTrigger.create({
-      trigger: "#proceso", start: "top top", end: "+=320%", pin: "#proceso .stage", scrub: true,
-      onUpdate(self) {
-        const p = self.progress;
-        seqSold.draw(p);
-        showItem(Math.min(3, Math.floor(p * 4)));
-        $(".weld__glow").style.opacity = p < 0.55 ? (0.6 + Math.random() * 0.4) * (1 - p / 0.55) : 0;
-      },
-    });
-  }
-
-  // ------------------------------------------------------------ 04 · giro 360 + puntos
-  const INFO = {
-    techo: ["A", "Techo abombado", "Boca superior de carga con tapa de cierre rápido y venteo. La forma abombada evacúa condensaciones."],
-    nivel: ["B", "Nivel visual", "Tubo indicador con escala graduada para leer el volumen sin abrir el depósito."],
-    virola: ["C", "Virolas soldadas TIG", "Chapa de acero AISI 304 o 316 cilindrada en frío. Cordones decapados y pasivados."],
-    puerta: ["D", "Boca de hombre", "Puerta ovalada de apertura interior para limpieza e inspección, con cierre estanco."],
-    valvula: ["E", "Válvula de mariposa", "Vaciado total por la parte baja con conexión sanitaria para manguera."],
-  };
-  let puntos = null;
-  const hotWrap = $("#hotspots");
-  const hots = {};
-  const card = $("#hcard");
-  let activeHot = null;
-  Object.entries(INFO).forEach(([k, [letter, title]]) => {
-    const b = document.createElement("button");
-    b.className = "hot is-off";
-    b.type = "button";
-    b.setAttribute("aria-label", title);
-    b.innerHTML = `<span>${letter} · ${title}</span>`;
-    b.addEventListener("click", () => openCard(k));
-    hotWrap.appendChild(b);
-    hots[k] = b;
-  });
-  function openCard(k) {
-    const [letter, title, txt] = INFO[k];
-    $("#hcardK").textContent = letter + " · Detalle";
-    $("#hcardTitle").textContent = title;
-    $("#hcardTxt").textContent = txt;
-    card.hidden = false;
-    Object.values(hots).forEach((h) => h.classList.remove("is-active"));
-    hots[k].classList.add("is-active");
-    activeHot = k;
-  }
-  $("#hcardClose").addEventListener("click", () => {
-    card.hidden = true;
-    if (activeHot) hots[activeHot].classList.remove("is-active");
-    activeHot = null;
-  });
-  function placeHots() {
-    if (!puntos || !seqGiro.L) return;
-    const i = seqGiro.cur < 0 ? 0 : seqGiro.cur;
-    const L = seqGiro.L;
-    Object.entries(hots).forEach(([k, el]) => {
-      const d = puntos.puntos[k] && puntos.puntos[k][i];
-      if (!d) return;
-      const x = L.ox + d[0] * L.iw * L.s;
-      const y = L.oy + d[1] * L.ih * L.s;
-      el.style.transform = `translate(${x}px, ${y}px)`;
-      el.classList.toggle("is-off", !d[2]);
-    });
-  }
-  fetch("frames/giro/puntos.json").then((r) => r.json()).then((j) => { puntos = j; placeHots(); }).catch(() => {});
-  addEventListener("resize", () => requestAnimationFrame(placeHots));
-  const deg = $("#deg");
-  if (reduced) {
-    seqGiro.load().then(() => { seqGiro.draw(0, true); placeHots(); });
-  } else {
-    ScrollTrigger.create({
-      trigger: "#deposito", start: "top top", end: "+=300%", pin: "#deposito .stage", scrub: true,
-      onUpdate(self) {
-        seqGiro.draw(self.progress);
-        deg.textContent = pad3(Math.round(self.progress * 359));
-        placeHots();
-      },
-      onEnter: () => { seqGiro.draw(0, true); placeHots(); },
-    });
-    const _draw = seqGiro.draw.bind(seqGiro);
-    seqGiro.draw = (p, f) => { _draw(p, f); placeHots(); };
-  }
-
-  // ------------------------------------------------------------ 05 · modelos
-  if (!reduced) {
-    $$(".model").forEach((m, i) => {
-      gsap.timeline({ scrollTrigger: { trigger: m, start: "top 82%" } })
-        .to($(".model__img", m), { clipPath: "inset(0% 0 0 0)", duration: 1.4, ease: "expo.inOut", delay: i * 0.12 })
-        .to($(".model__img img", m), { scale: 1, duration: 1.8, ease: "expo.out" }, "-=1");
-      if (!mobile) {
-        m.addEventListener("pointermove", (e) => {
-          const r = m.getBoundingClientRect();
-          const x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
-          m.style.transform = `rotateY(${x * 7}deg) rotateX(${-y * 7}deg)`;
-        });
-        m.addEventListener("pointerleave", () => { m.style.transform = ""; });
-      }
-    });
-  }
-
   // ------------------------------------------------------------ 06 · cifras
   $$(".count").forEach((el) => {
     const to = +el.dataset.to;
@@ -510,29 +374,156 @@
     track.style.width = "auto";
   }
 
-  // ------------------------------------------------------------ 08 · proyectos
-  if (!reduced) {
-    $$(".proj").forEach((p) => {
-      gsap.to($(".proj__img", p), { clipPath: "inset(0 0 0% 0)", duration: 1.3, ease: "expo.inOut", scrollTrigger: { trigger: p, start: "top 85%" } });
-      gsap.fromTo($(".proj__img img", p), { yPercent: -10 }, { yPercent: 0, ease: "none", scrollTrigger: { trigger: p, start: "top bottom", end: "bottom top", scrub: true } });
-    });
+  // ------------------------------------------------------------ lo que fabricamos · nave interactiva (de la v1)
+  const TOUR = [
+    {
+      stage: '1. Extracción',
+      title: 'Decánter Flottweg',
+      text: 'Separa el aceite del agua y del orujo por centrifugación, a partir de la masa de aceituna batida. Es el corazón de la almazara: de él depende el rendimiento de cada campaña.',
+      facts: [['Tecnología', 'Flottweg, Alemania'], ['Sistemas', 'Dos y tres fases'], ['Con Manzano', 'Venta, montaje y servicio técnico oficial']],
+      tipo: 'tipo-flottweg', cx: 0.156, cy: 0.656
+    },
+    {
+      stage: '2. Decantación',
+      title: 'Decantadores',
+      text: 'Depósitos de fondo cónico donde el aceite recién extraído reposa. El agua y las impurezas bajan al cono y se purgan por la válvula inferior, y el aceite sale limpio hacia la bodega.',
+      facts: [['Material', 'Acero inoxidable AISI 304 o 316'], ['Diseño', 'Fondo cónico con purga inferior'], ['Fabricación', 'Planta de Villafranca de Córdoba']],
+      tipo: 'tipo-depositos', cx: 0.5, cy: 0.57
+    },
+    {
+      stage: '3. Almacenamiento',
+      title: 'Depósitos de almacenamiento',
+      text: 'Guardan el aceite hasta su venta o envasado, protegido de la luz, el oxígeno y los cambios de temperatura. Se fabrican a la medida de cada bodega, con pasarelas y escaleras.',
+      facts: [['Material', 'Acero inoxidable AISI 304 o 316'], ['Capacidad', 'A medida de la bodega'], ['Incluye', 'Pasarelas, escaleras y tubería']],
+      tipo: 'tipo-depositos', cx: 0.742, cy: 0.472
+    }
+  ];
+  const tourStage = $('#tourStage');
+  const tourCanvas = $('#tourCanvas');
+  const tourScroller = $('#tourScroller');
+  const tourPanel = $('#tourPanel');
+  const spotHole = $('#tourSpotHole');
+  const shapes = $$('.equip-shape', tourStage);
+  const labels = $$('.equip-label', tourStage);
+  let tourIndex = -1;
+  let tourOpener = null;
+  const isNarrow = () => window.matchMedia('(max-width: 860px)').matches;
+
+  function zoomTo(i) {
+    if (isNarrow()) {
+      tourCanvas.style.transform = '';
+      tourCanvas.style.setProperty('--inv', '1');
+      if (i < 0) return;
+      const left = TOUR[i].cx * tourCanvas.offsetWidth - tourScroller.clientWidth / 2;
+      tourScroller.scrollTo({ left: Math.max(0, left), behavior: reduced ? 'auto' : 'smooth' });
+      return;
+    }
+    if (i < 0 || reduced) { tourCanvas.style.transform = ''; tourCanvas.style.setProperty('--inv', '1'); return; }
+    const { cx: x, cy: y } = TOUR[i];
+    const s = 1.6;
+    const panelW = (tourPanel.offsetWidth + 16) / tourStage.clientWidth;
+    const cx = (1 - panelW) / 2;       // centro del espacio libre a la izquierda de la ficha
+    const clamp = (v, extra = 0) => Math.min(0, Math.max(1 - s - extra, v));
+    // en horizontal se permite desplazar más, porque el hueco queda tapado por la ficha
+    const tx = clamp(cx - x * s, panelW), ty = clamp(0.5 - y * s);
+    tourCanvas.style.transform = `translate(${(tx * 100).toFixed(2)}%, ${(ty * 100).toFixed(2)}%) scale(${s})`;
+    tourCanvas.style.setProperty('--inv', (1 / s).toFixed(4));
   }
 
-  // ------------------------------------------------------------ 09 · bodega
-  if (reduced) {
-    seqBodega.load().then(() => seqBodega.draw(1, true));
-    $("#cellarB").style.opacity = 1;
-    $("#cellarA").style.opacity = 0;
-  } else {
-    const o = { p: 0 };
-    gsap.timeline({
-      defaults: { ease: "none" },
-      scrollTrigger: { trigger: "#bodega", start: "top top", end: "+=320%", pin: "#bodega .stage", scrub: 0.6 },
-    })
-      .to(o, { p: 1, duration: 8, onUpdate: () => seqBodega.draw(o.p) }, 0)
-      .to("#cellarA", { opacity: 0, y: -40, duration: 1.2 }, 2.4)
-      .fromTo("#cellarB", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 1.2 }, 6.6)
-      .set({}, {}, 9);
+  function markEquip(i) {
+    shapes.forEach((el, k) => el.classList.toggle('is-active', k === i));
+    labels.forEach((el, k) => { el.classList.toggle('is-active', k === i); el.setAttribute('aria-expanded', String(k === i)); });
+    spotHole.setAttribute('points', i >= 0 ? shapes[i].getAttribute('points') : '');
+  }
+
+  function openTour(i, fromEl) {
+    tourIndex = (i + TOUR.length) % TOUR.length;
+    const d = TOUR[tourIndex];
+    if (fromEl) tourOpener = fromEl;
+    $('#tpStage').textContent = d.stage;
+    $('#tpTitle').textContent = d.title;
+    $('#tpText').textContent = d.text;
+    $('#tpFacts').innerHTML = d.facts.map(([k, v]) => `<li><span>${k}</span>${v}</li>`).join('');
+    $('#tpCount').textContent = `${tourIndex + 1} de ${TOUR.length}`;
+    tourPanel.hidden = false;
+    tourPanel.scrollTop = 0;
+    tourPanel.style.animation = 'none'; void tourPanel.offsetWidth; tourPanel.style.animation = '';
+    tourStage.classList.add('is-open');
+    markEquip(tourIndex);
+    zoomTo(tourIndex);
+  }
+  function closeTour() {
+    tourIndex = -1;
+    tourPanel.hidden = true;
+    tourStage.classList.remove('is-open');
+    markEquip(-1);
+    zoomTo(-1);
+    if (tourOpener && tourOpener.focus) tourOpener.focus({ preventScroll: true });
+    tourOpener = null;
+  }
+  const toggleEquip = (i, el) => (i === tourIndex ? closeTour() : openTour(i, el));
+
+  // Tocar la máquina (zona dibujada sobre la foto) o su nombre abre la ficha
+  shapes.forEach(el => {
+    const i = +el.dataset.i;
+    el.addEventListener('click', () => toggleEquip(i, labels[i]));
+    el.addEventListener('pointerenter', () => labels[i].classList.add('is-hover'));
+    el.addEventListener('pointerleave', () => labels[i].classList.remove('is-hover'));
+  });
+  labels.forEach(el => {
+    const i = +el.dataset.i;
+    el.addEventListener('click', () => toggleEquip(i, el));
+    el.addEventListener('pointerenter', () => shapes[i].classList.add('is-hover'));
+    el.addEventListener('pointerleave', () => shapes[i].classList.remove('is-hover'));
+    el.addEventListener('focus', () => shapes[i].classList.add('is-hover'));
+    el.addEventListener('blur', () => shapes[i].classList.remove('is-hover'));
+  });
+  // Tocar fuera de las máquinas cierra la ficha
+  tourCanvas.addEventListener('click', e => {
+    if (tourIndex >= 0 && !e.target.closest('.equip-shape, .equip-label')) closeTour();
+  });
+  $('#tourClose').addEventListener('click', closeTour);
+  $('#tpPrev').addEventListener('click', () => openTour(tourIndex - 1));
+  $('#tpNext').addEventListener('click', () => openTour(tourIndex + 1));
+  tourStage.addEventListener('keydown', e => {
+    if (tourIndex < 0) return;
+    if (e.key === 'Escape') closeTour();
+    if (e.key === 'ArrowRight') openTour(tourIndex + 1);
+    if (e.key === 'ArrowLeft') openTour(tourIndex - 1);
+  });
+  window.addEventListener('resize', () => { if (tourIndex >= 0) zoomTo(tourIndex); });
+  if (!reduced) {
+  gsap.from('.tour-canvas img', { scale: 1.12, ease: 'none', scrollTrigger: { trigger: '.tour-stage', start: 'top bottom', end: 'center center', scrub: true } });
+  ScrollTrigger.create({
+    trigger: '.tour-stage', start: 'top 65%', once: true,
+    onEnter: () => {
+      shapes.forEach((el, k) => {
+        setTimeout(() => el.classList.add('is-intro'), k * 250);
+        setTimeout(() => el.classList.remove('is-intro'), 2600 + k * 250);
+      });
+      gsap.fromTo('.equip-label', { opacity: 0 }, { opacity: 1, duration: 0.7, stagger: 0.25, ease: 'power2.out', clearProps: 'opacity' });
+    }
+  });
+
+  }
+
+  // ------------------------------------------------------------ proyectos · filtros y aparición (de la v1)
+  $$('.chip').forEach(chip => {
+    chip.addEventListener('click', () => {
+      const f = chip.dataset.filter;
+      $$('.chip').forEach(c => { const on = c === chip; c.classList.toggle('is-on', on); c.setAttribute('aria-pressed', String(on)); });
+      const shown = [];
+      $$('.tile').forEach(t => {
+        const match = f === 'todos' || t.dataset.cat.split(' ').includes(f);
+        t.classList.toggle('is-out', !match);
+        if (match) shown.push(t);
+      });
+      if (!reduced) gsap.fromTo(shown, { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.6, stagger: 0.06, ease: 'power3.out' });
+      ScrollTrigger.refresh();
+    });
+  });
+  if (!reduced) {
+    gsap.from(".tile", { opacity: 0, y: 40, duration: 1, stagger: 0.1, ease: "power3.out", scrollTrigger: { trigger: "#mosaic", start: "top 82%" } });
   }
 
   addEventListener("load", () => ScrollTrigger.refresh());
