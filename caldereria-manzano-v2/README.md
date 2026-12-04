@@ -4,8 +4,9 @@ Segunda demo para Calderería Manzano, más ilustrativa que la primera (`caldere
 
 | Capítulo | Qué pasa al hacer scroll |
 |---|---|
-| 01 · El plano | Un plano técnico del depósito se dibuja solo, con cotas y etiquetas, entre chispas de soldadura |
-| 02 · El montaje | El plano se funde con el 3D y el depósito se monta pieza a pieza: fondo, virolas, techo, nivel, boca y válvula |
+| Hero | El dron vuela sobre el olivar hasta la fábrica (secuencia de la v1) |
+| 01 · El plano | Un plano técnico se dibuja solo y una línea de escaneo descubre el depósito terminado, renderizado en vista frontal a la misma escala que el plano |
+| 02 · El montaje | El depósito se monta pieza a pieza: fondo, virolas, techo, nivel, boca y válvula |
 | 03 · El oficio | Vídeo de soldadura TIG (fotogramas reutilizados de la v1) con las cuatro fases de fabricación |
 | 04 · El depósito | Giro de 360° con puntos interactivos que siguen a cada accesorio |
 | 05 · Modelos | Fondo plano y fondo cónico, renderizados en 3D |
@@ -20,10 +21,11 @@ Segunda demo para Calderería Manzano, más ilustrativa que la primera (`caldere
 - `frames/montaje`, `frames/giro`, `frames/bodega`: secuencias renderizadas en Blender (WebP 1280×720).
 - `frames/giro/puntos.json`: posición en pantalla de cada accesorio en cada fotograma del giro, calculada en Blender.
 - `frames/soldadura`: 120 fotogramas del vídeo TIG de la v1.
+- `frames/olivar`: 190 fotogramas del hero de la v1 (dron sobre el olivar hasta la nave).
 - `assets/`: logo, iconos, renders de los modelos y fotos de historia y proyectos de la v1.
 - `blender/`: todo el 3D, hecho por código.
   - `manzano3d.py`: materiales (inox satinado y pulido), depósito de fondo plano, fermentador cónico, estudio, nave y cámara.
-  - `montaje.py`, `giro.py`, `bodega.py`, `modelo.py`: una escena cada uno.
+  - `montaje.py`, `giro.py`, `bodega.py`, `modelo.py`, `plano_foto.py`: una escena cada uno (`plano_foto.py` es la vista frontal ortográfica que encaja con el plano SVG).
   - `render_todo.sh`: renderiza todo y lo convierte a WebP.
 
 ## Ver en local

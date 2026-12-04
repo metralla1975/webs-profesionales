@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap">
-<link rel="preload" as="image" href="frames/montaje/001.webp" fetchpriority="high">
+<link rel="preload" as="image" href="frames/olivar/001.webp" fetchpriority="high">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -31,7 +31,7 @@
     <span>Calderería <b>Manzano</b></span>
   </a>
   <nav class="nav__links" aria-label="Secciones">
-    <a href="#proceso">Proceso</a>
+    <a href="#plano">Proceso</a>
     <a href="#deposito">El depósito</a>
     <a href="#modelos">Modelos</a>
     <a href="#historia">Historia</a>
@@ -42,11 +42,33 @@
 
 <main>
 
-<!-- 01 · PLANO + MONTAJE ------------------------------------------------ -->
-<section class="scene scene--hero" id="inicio" data-scene="hero">
+<!-- HERO · DEL OLIVAR A LA FÁBRICA (de la v1) ------------------------- -->
+<section class="scene scene--olive" id="inicio" aria-label="Del olivar a la fábrica">
   <div class="stage">
-    <canvas class="seq" id="seqMontaje" aria-hidden="true"></canvas>
-    <canvas class="sparks" id="sparks" aria-hidden="true"></canvas>
+    <canvas class="seq" id="seqOlivar" aria-hidden="true"></canvas>
+    <div class="olive__shade" aria-hidden="true"></div>
+    <div class="olive__fade" id="oliveFade" aria-hidden="true"></div>
+    <div class="olive__copy">
+      <div class="olive__step" id="oStep1">
+        <p class="eyebrow mono">Calderería Manzano · Bujalance, Córdoba, desde 1918</p>
+        <h1 class="display" data-split>Todo empieza <em>en el olivar.</em></h1>
+      </div>
+      <div class="olive__step" id="oStep2">
+        <p class="olive__mid">Más de un siglo construyendo los depósitos donde se decanta, se selecciona y se guarda el aceite de oliva.</p>
+      </div>
+      <div class="olive__step" id="oStep3">
+        <h2 class="display" data-split>Acero para <em>el oro líquido.</em></h2>
+        <p class="lead">Depósitos de acero inoxidable, almazaras llave en mano y maquinaria Flottweg. Diseñamos, fabricamos e instalamos.</p>
+        <div class="ctas"><a href="#contacto" class="btn btn--yellow">Solicitar proyecto</a><a href="#plano" class="btn btn--ghost">Ver cómo lo hacemos</a></div>
+      </div>
+    </div>
+    <div class="scrollcue mono olive__cue" id="oliveCue"><span></span>Desliza para llegar a la fábrica</div>
+  </div>
+</section>
+
+<!-- 01 · EL PLANO → DEPÓSITO TERMINADO ---------------------------------- -->
+<section class="scene scene--plan" id="plano" aria-label="Del plano al depósito">
+  <div class="stage">
     <div class="blueprint" id="blueprint" aria-hidden="true">
       <svg viewBox="0 0 640 900" class="bp">
         <defs>
@@ -56,8 +78,12 @@
           <marker id="arrow" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
             <path d="M0 0L10 5L0 10z" fill="currentColor"/>
           </marker>
+          <clipPath id="reveal"><rect id="revealRect" x="0" y="900" width="640" height="0"/></clipPath>
+          <filter id="glow" filterUnits="userSpaceOnUse" x="0" y="-40" width="640" height="80"><feGaussianBlur stdDeviation="4"/></filter>
         </defs>
         <rect class="bp-grid" x="0" y="0" width="640" height="900" fill="url(#grid)"/>
+        <image class="bp-photo" href="assets/deposito-plano.webp" x="0" y="0" width="640" height="900" clip-path="url(#reveal)" preserveAspectRatio="none"/>
+        <g class="bp-main">
         <!-- eje -->
         <line class="bp-draw bp-thin bp-axis" x1="300" y1="200" x2="300" y2="840"/>
         <!-- zócalo -->
@@ -75,14 +101,19 @@
         <rect class="bp-draw" x="275" y="243" width="50" height="4"/>
         <rect class="bp-draw" x="337" y="252" width="10" height="22"/>
         <!-- nivel -->
-        <line class="bp-draw bp-red" x1="249" y1="330" x2="249" y2="740"/>
+        <line class="bp-draw bp-red" x1="249" y1="310" x2="249" y2="752"/>
         <!-- boca de hombre -->
         <ellipse class="bp-draw" cx="300" cy="726.5" rx="22" ry="29"/>
         <ellipse class="bp-draw bp-thin" cx="300" cy="726.5" rx="12" ry="15"/>
         <!-- válvula -->
-        <path class="bp-draw" d="M338 769H362"/>
-        <circle class="bp-draw" cx="366" cy="769" r="9"/>
-        <path class="bp-draw bp-thin" d="M366 760V748H384"/>
+        <path class="bp-draw" d="M338 769H342"/>
+        <circle class="bp-draw" cx="350" cy="769" r="10"/>
+        <path class="bp-draw bp-thin" d="M350 759V752H372"/>
+        </g>
+        <g class="bp-scan" id="scan" transform="translate(0 900)">
+          <line x1="140" y1="0" x2="500" y2="0" stroke="#fece22" stroke-width="6" filter="url(#glow)"/>
+          <line x1="140" y1="0" x2="500" y2="0" stroke="#fff6c8" stroke-width="1.2"/>
+        </g>
         <!-- cotas -->
         <g class="bp-dim">
           <line class="bp-draw bp-thin" x1="206.5" y1="790" x2="206.5" y2="862"/>
@@ -93,10 +124,10 @@
           <line class="bp-draw bp-thin" x1="398" y1="786" x2="470" y2="786"/>
           <line class="bp-draw bp-thin" x1="460" y1="293" x2="460" y2="786" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
           <text class="bp-txt" x="472" y="545" transform="rotate(-90 472 545)" text-anchor="middle">5.800</text>
-          <line class="bp-draw bp-thin" x1="330" y1="243" x2="530" y2="243"/>
+          <line class="bp-draw bp-thin" x1="330" y1="247" x2="530" y2="247"/>
           <line class="bp-draw bp-thin" x1="428" y1="820" x2="530" y2="820"/>
-          <line class="bp-draw bp-thin" x1="520" y1="243" x2="520" y2="820" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
-          <text class="bp-txt" x="532" y="535" transform="rotate(-90 532 535)" text-anchor="middle">6.780</text>
+          <line class="bp-draw bp-thin" x1="520" y1="247" x2="520" y2="820" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+          <text class="bp-txt" x="532" y="535" transform="rotate(-90 532 535)" text-anchor="middle">6.740</text>
         </g>
         <!-- etiquetas -->
         <g class="bp-labels">
@@ -108,7 +139,7 @@
           <text class="bp-txt bp-lbl" x="60" y="592">C · VIROLAS AISI 304</text>
           <path class="bp-draw bp-thin" d="M278 726L150 726H60"/>
           <text class="bp-txt bp-lbl" x="60" y="718">D · BOCA DE HOMBRE</text>
-          <path class="bp-draw bp-thin" d="M375 772L430 700H560"/>
+          <path class="bp-draw bp-thin" d="M360 772L430 700H560"/>
           <text class="bp-txt bp-lbl" x="560" y="692" text-anchor="end">E · VÁLVULA DN 50</text>
         </g>
         <!-- cajetín -->
@@ -122,30 +153,34 @@
         </g>
       </svg>
     </div>
-
-    <div class="hero__copy" id="heroCopy">
-      <p class="eyebrow mono">Calderería Manzano · Bujalance, desde 1918</p>
-      <h1 class="display" data-split>Del acero <em>al depósito.</em></h1>
-      <p class="lead">Cada depósito empieza como una línea en un plano. Siga bajando y verá cómo lo construimos.</p>
-      <div class="scrollcue mono"><span></span>Desliza</div>
-    </div>
-
+    <canvas class="sparks" id="sparks" aria-hidden="true"></canvas>
     <div class="plano__copy" id="planoCopy">
       <p class="eyebrow mono">Capítulo 01 · El plano</p>
       <h2 class="h2">Primero, <em>a medida.</em></h2>
       <p>Visitamos su bodega o su almazara, medimos y calculamos. Usted recibe planos y un presupuesto cerrado antes de cortar la primera chapa.</p>
     </div>
+    <div class="plano__copy plano__copy--b" id="planoCopy2">
+      <p class="eyebrow mono">Del plano al acero</p>
+      <h2 class="h2">Lo que dibujamos <em>es lo que entregamos.</em></h2>
+      <p>Cada cota del plano acaba en una pieza de acero inoxidable soldada en nuestras plantas de Córdoba.</p>
+    </div>
+  </div>
+</section>
 
+<!-- 02 · EL MONTAJE ------------------------------------------------------ -->
+<section class="scene scene--build" id="montaje" aria-label="Montaje del depósito">
+  <div class="stage">
+    <canvas class="seq" id="seqMontaje" aria-hidden="true"></canvas>
+    <div class="build__head">
+      <p class="eyebrow mono">Capítulo 02 · El montaje</p>
+      <h2 class="h2">Pieza a pieza, <em>sin prisa.</em></h2>
+    </div>
     <ol class="steps" id="steps" aria-label="Fases de montaje">
       <li><span class="mono">02.1</span> Fondo</li>
       <li><span class="mono">02.2</span> Virolas</li>
       <li><span class="mono">02.3</span> Techo abombado</li>
       <li><span class="mono">02.4</span> Nivel, boca y válvula</li>
     </ol>
-    <div class="montaje__end" id="montajeEnd">
-      <p class="eyebrow mono">Capítulo 02 · El montaje</p>
-      <h2 class="h2">Pieza a pieza, <em>sin prisa.</em></h2>
-    </div>
   </div>
 </section>
 
