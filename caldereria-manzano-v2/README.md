@@ -5,7 +5,7 @@ Segunda demo para Calderería Manzano, más ilustrativa que la primera (`caldere
 | Sección | Qué pasa |
 |---|---|
 | Hero | El dron vuela sobre el olivar hasta la fábrica al hacer scroll (secuencia de la v1) |
-| Cómo trabajamos | Un plano técnico se dibuja solo y una línea de escaneo, con chispas, descubre el depósito terminado (render frontal de Blender a la misma escala que el plano). Termina con el título "Cómo trabajamos" |
+| Cómo trabajamos | Escena de Blender que avanza con el scroll: un plano azul sobre una mesa de taller se dibuja solo, van llegando la escuadra, el lápiz, la regla, el flexómetro, la lupa y la llave, la cámara baja girando y del plano sale una maqueta del depósito, primero como holograma y luego en acero. Termina con el título "Cómo trabajamos" |
 | Lo que fabricamos | Nave interactiva de la v1: se pulsa el decánter, los decantadores o los depósitos para ver su ficha |
 | Proyectos | Mosaico con filtros, como en la v1 |
 | Cifras e historia | Contadores y línea de tiempo horizontal 1918 → hoy |
@@ -16,10 +16,14 @@ Segunda demo para Calderería Manzano, más ilustrativa que la primera (`caldere
 - `index.html`, `styles.css`, `main.js`: la web (HTML, CSS y JS, sin compilación).
 - `vendor/`: GSAP 3.12.5 + ScrollTrigger y Lenis 1.1.13, incluidos en la carpeta para no depender de CDN.
 - `frames/olivar`: 190 fotogramas del hero de la v1.
+- `frames/mesa`: 160 fotogramas de la escena de la mesa (Cómo trabajamos).
 - `assets/`: logo, iconos, render del depósito para el plano (`deposito-plano.webp`), foto de la nave interactiva y fotos de historia y proyectos de la v1.
 - `blender/`: todo el 3D, hecho por código.
   - `manzano3d.py`: materiales (inox satinado y pulido), depósito de fondo plano, fermentador cónico, estudio, nave y cámara.
-  - `plano_foto.py`: la vista frontal ortográfica del depósito que encaja con el plano SVG (es la que usa la web).
+  - `mesa.py`: la escena de Cómo trabajamos (mesa, plano, útiles, maqueta con holograma y cámara).
+  - `descargar_polyhaven.py`: baja las texturas, el HDRI y los modelos CC0 de Poly Haven que usa la mesa (a `blender/ph/`, fuera de git).
+  - `plano.svg` y `plano_textura.js`: el plano técnico del depósito y el script de Playwright que genera las 45 imágenes del plano azul dibujándose.
+  - `plano_foto.py`: vista frontal ortográfica del depósito (versión anterior de la sección, ya no se usa).
   - `montaje.py`, `giro.py`, `bodega.py`, `modelo.py`: escenas preparadas para otras secciones (montaje, giro 360°, recorrido por bodega y modelos) que ahora no se usan.
   - `render_todo.sh`: renderiza todo y lo convierte a WebP.
 
@@ -30,6 +34,18 @@ cd caldereria-manzano-v2
 python3 -m http.server
 # abrir http://localhost:8000
 ```
+
+## Volver a renderizar la escena de la mesa
+
+```bash
+cd caldereria-manzano-v2/blender
+../../bl/bin/python descargar_polyhaven.py
+node plano_textura.js plano.svg ph/plano 45
+../../bl/bin/python mesa.py --out out/mesa/f --frames 160      # ~20 s por fotograma en CPU
+mkdir -p ../frames/mesa && for f in out/mesa/f*.png; do n=$(basename $f .png); ffmpeg -loglevel error -i $f -c:v libwebp -quality 72 ../frames/mesa/$(printf %03d $((10#${n#f}))).webp; done
+```
+
+Prueba de un solo fotograma: `--only 100 --w 640 --h 360 --samples 12`.
 
 ## Volver a renderizar el depósito del plano
 

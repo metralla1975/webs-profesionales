@@ -113,6 +113,7 @@
   }
 
   const seqOlivar = new Seq($("#seqOlivar"), "olivar", 190);
+  const seqMesa = new Seq($("#seqMesa"), "mesa", 160);
 
   // ------------------------------------------------------------ carga inicial
   const loader = $("#loader");
@@ -196,53 +197,6 @@
       .from("#oStep1 .eyebrow, #oliveCue", { opacity: 0, y: 20, duration: 1, stagger: 0.1, ease: "power3.out" }, 0.4);
   }
 
-  // ------------------------------------------------------------ chispas
-  const sparks = (() => {
-    const c = $("#sparks");
-    const ctx = c.getContext("2d");
-    let w, h, ps = [], on = false, rate = 0.3;
-    const size = () => {
-      const d = Math.min(devicePixelRatio || 1, 2);
-      w = c.clientWidth; h = c.clientHeight;
-      c.width = w * d; c.height = h * d; ctx.setTransform(d, 0, 0, d, 0, 0);
-    };
-    size(); addEventListener("resize", size);
-    const emit = (x, y, n, spread = 2.4, power = 7) => {
-      for (let i = 0; i < n; i++) {
-        const a = -Math.PI / 2 + (Math.random() - 0.5) * spread;
-        const v = 1.5 + Math.random() * power;
-        ps.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, life: 1, decay: 0.01 + Math.random() * 0.025, s: 0.6 + Math.random() * 1.3 });
-      }
-    };
-    let t = 0;
-    const tick = () => {
-      if (!on) return;
-      t++;
-      ctx.clearRect(0, 0, w, h);
-      if (Math.random() < 0.5 * rate) ps.push({ x: Math.random() * w, y: h + 10, vx: (Math.random() - 0.5) * 0.6, vy: -0.6 - Math.random() * 1.4, life: 1, decay: 0.003 + Math.random() * 0.004, s: 0.5 + Math.random(), ember: true });
-      ctx.globalCompositeOperation = "lighter";
-      for (let i = ps.length - 1; i >= 0; i--) {
-        const p = ps[i];
-        if (!p.ember) p.vy += 0.16; else p.vx += Math.sin((t + i) * 0.05) * 0.02;
-        p.x += p.vx; p.y += p.vy; p.life -= p.decay;
-        if (p.life <= 0 || p.y > h + 20) { ps.splice(i, 1); continue; }
-        ctx.strokeStyle = "hsla(" + (28 + p.life * 22) + ",100%," + (55 + p.life * 35) + "%," + p.life + ")";
-        ctx.lineWidth = p.s;
-        ctx.beginPath();
-        ctx.moveTo(p.x, p.y);
-        ctx.lineTo(p.x - p.vx * (p.ember ? 2 : 3), p.y - p.vy * (p.ember ? 2 : 3));
-        ctx.stroke();
-      }
-      requestAnimationFrame(tick);
-    };
-    return {
-      emit,
-      set rate(v) { rate = v; }, get rate() { return rate; },
-      pause() { on = false; ctx.clearRect(0, 0, w, h); ps = []; },
-      play() { if (!on && !reduced) { on = true; requestAnimationFrame(tick); } },
-    };
-  })();
-
   // ------------------------------------------------------------ hero · del olivar a la fábrica
   if (reduced) {
     seqOlivar.draw(1, true);
@@ -265,76 +219,22 @@
       .to("#oliveFade", { opacity: 1, duration: 0.07, ease: "power1.in" }, 0.93);
   }
 
-  // ------------------------------------------------------------ 01 · plano -> depósito terminado
-  const draws = $$("#blueprint .bp-draw");
-  draws.forEach((el) => {
-    if (el.classList.contains("bp-axis")) return;
-    const len = el.getTotalLength ? el.getTotalLength() : 600;
-    el.style.strokeDasharray = len;
-    el.style.strokeDashoffset = len;
-  });
-  const svgEl = $("#blueprint .bp");
-  const revealRect = $("#revealRect");
-  const scan = $("#scan");
-  const setScan = (y) => {
-    revealRect.setAttribute("y", y);
-    revealRect.setAttribute("height", 900 - y);
-    scan.setAttribute("transform", "translate(0 " + y + ")");
-  };
-  // de coordenadas del plano a píxeles del lienzo de chispas
-  const toScreen = (x, y) => {
-    const m = svgEl.getScreenCTM();
-    const r = $("#sparks").getBoundingClientRect();
-    return { x: m.a * x + m.c * y + m.e - r.left, y: m.b * x + m.d * y + m.f - r.top };
-  };
-  // ancho del depósito a cada altura del plano (zócalo, cuerpo, techo, boca)
-  const widthAt = (y) => (y > 786 ? [177, 423] : y > 293 ? [206, 394] : y > 262 ? [240, 360] : [278, 322]);
-
+  // ------------------------------------------------------------ 01 · cómo trabajamos: el plano sobre la mesa
   if (reduced) {
-    draws.forEach((el) => { el.style.strokeDashoffset = 0; });
-    setScan(0);
-    $("#blueprint .bp-main").style.opacity = 0.2;
+    seqMesa.draw(1, true);
     $("#planoCopy").style.display = "none";
     Object.assign($("#planoCopy2").style, { opacity: 1, visibility: "visible" });
   } else {
-    const sc = { y: 900 };
-    let lastEmit = 900;
+    const o = { p: 0 };
     gsap.timeline({
       defaults: { ease: "none" },
-      scrollTrigger: {
-        trigger: "#plano", start: "top top", end: mobile ? "+=360%" : "+=440%",
-        pin: "#plano .stage", scrub: 0.6,
-        onToggle: (self) => (self.isActive ? sparks.play() : sparks.pause()),
-      },
+      scrollTrigger: { trigger: "#plano", start: "top top", end: mobile ? "+=380%" : "+=460%", pin: "#plano .stage", scrub: 0.6 },
     })
-      .from("#planoCopy", { autoAlpha: 0, y: 30, duration: 0.4 }, 0)
-      .to(draws.filter((d) => d.closest(".bp-main")), { strokeDashoffset: 0, duration: 1.4, stagger: 0.07 }, 0.1)
-      .to(draws.filter((d) => d.closest(".bp-dim")), { strokeDashoffset: 0, duration: 0.7, stagger: 0.05 }, 1.5)
-      .to("#blueprint [marker-start]", { opacity: 0.75, duration: 0.3 }, 1.8)
-      .from("#blueprint .bp-dim text", { opacity: 0, duration: 0.4, stagger: 0.1 }, 2.0)
-      .to(draws.filter((d) => d.closest(".bp-labels, .bp-block")), { strokeDashoffset: 0, duration: 0.7, stagger: 0.04 }, 2.1)
-      .from("#blueprint .bp-labels text, #blueprint .bp-block text", { opacity: 0, x: -8, duration: 0.4, stagger: 0.07 }, 2.4)
-      // escaneo: la foto del depósito aparece de abajo arriba, con chispas en la línea
-      .to("#scan", { opacity: 1, duration: 0.15 }, 3.2)
-      .to(sc, {
-        y: 200, duration: 1.9, ease: "power1.inOut",
-        onUpdate: () => {
-          setScan(sc.y);
-          if (Math.abs(sc.y - lastEmit) > 6 && sc.y < 840 && sc.y > 240) {
-            const [x0, x1] = widthAt(sc.y);
-            const p = toScreen(x0 + Math.random() * (x1 - x0), sc.y);
-            sparks.emit(p.x, p.y, 6 + Math.random() * 8);
-            lastEmit = sc.y;
-          }
-        },
-      }, 3.3)
-      .to("#scan", { opacity: 0, duration: 0.25 }, 5.1)
-      .to("#blueprint .bp-main", { opacity: 0.16, duration: 0.6 }, 4.9)
-      .to("#planoCopy", { autoAlpha: 0, y: -30, duration: 0.4 }, 4.4)
-      .fromTo("#planoCopy2", { autoAlpha: 0, y: 30 }, { autoAlpha: 1, y: 0, duration: 0.5 }, 5.0)
-      .to(sparks, { rate: 0, duration: 0.6 }, 5.2)
-      .to("#blueprint .bp-dim, #blueprint .bp-labels, #blueprint .bp-block, #blueprint .bp-grid", { opacity: 0, duration: 0.7 }, 6.2)
-      .set({}, {}, 7.4);
+      .to(o, { p: 1, duration: 1, onUpdate: () => seqMesa.draw(o.p) }, 0)
+      .from("#planoCopy", { autoAlpha: 0, y: 30, duration: 0.06 }, 0)
+      .to("#planoCopy", { autoAlpha: 0, y: -30, duration: 0.06 }, 0.42)
+      .fromTo("#planoCopy2", { autoAlpha: 0, y: 30 }, { autoAlpha: 1, y: 0, duration: 0.08 }, 0.86)
+      .set({}, {}, 1.12);
   }
 
   // ------------------------------------------------------------ 06 · cifras
@@ -534,6 +434,6 @@
     bar.style.width = v + "%";
     pct.textContent = v;
     if (f >= 0.35) openSite();
-  });
+  }).then(() => seqMesa.load());
   setTimeout(openSite, 7000);
 })();
