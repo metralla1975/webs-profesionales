@@ -131,7 +131,7 @@
         <p class="tp-text" id="tpText"></p>
         <ul class="tp-facts" id="tpFacts"></ul>
         <div class="tp-actions">
-          <a class="btn btn--yellow" id="tpCta" href="#contacto">Pedir presupuesto de este equipo</a>
+          <a class="btn btn--yellow" id="tpCta" href="#quote">Pedir presupuesto de este equipo</a>
         </div>
         <div class="tp-nav">
           <button type="button" class="round-btn" id="tpPrev" aria-label="Equipo anterior">‹</button>
@@ -229,17 +229,129 @@
 <!-- CONTACTO -------------------------------------------------------------- -->
 <section class="section contact" id="contacto">
   <div class="wrap contact__grid">
-    <div>
-      <p class="eyebrow mono">Contacto</p>
+    <div class="contact__intro">
+      <p class="eyebrow mono">Contacto · Presupuesto</p>
       <h2 class="display display--sm" data-split>Hablemos <em>de su proyecto.</em></h2>
-      <p class="lead">Un técnico estudiará su caso y le llamará para concretar la visita.</p>
+      <p class="lead">Cuatro preguntas y un técnico estudiará su caso. Le llamamos en 24&nbsp;horas laborables para concretar la visita.</p>
+      <ul class="contact__list">
+        <li><span class="mono">Teléfono</span><a class="ulink" href="tel:+34957170225">957 170 225</a></li>
+        <li><span class="mono">Email</span><a class="ulink" href="mailto:comercial@caldereriamanzano.net">comercial@caldereriamanzano.net</a></li>
+        <li><span class="mono">Bujalance</span><p>Sede y fabricación desde 1927. Extramuros, 123. 14650 Bujalance (Córdoba)</p></li>
+        <li><span class="mono">Villafranca</span><p>Planta de depósitos y decantadores. Polígono Industrial Dehesa de Cebrián, Villafranca de Córdoba</p></li>
+      </ul>
     </div>
-    <ul class="contact__list">
-      <li><span class="mono">Teléfono</span><a href="tel:+34957170225">957 170 225</a></li>
-      <li><span class="mono">Email</span><a href="mailto:comercial@caldereriamanzano.net">comercial@caldereriamanzano.net</a></li>
-      <li><span class="mono">Bujalance</span><p>Sede y fabricación desde 1927. Extramuros, 123. 14650 Bujalance (Córdoba)</p></li>
-      <li><span class="mono">Villafranca</span><p>Planta de depósitos y decantadores. Polígono Industrial Dehesa de Cebrián, Villafranca de Córdoba</p></li>
-    </ul>
+
+    <form class="quote" id="quote" data-offset="90" novalidate aria-labelledby="quoteTitle">
+      <div class="quote__head">
+        <p class="mono" id="quoteTitle">Solicitud de presupuesto</p>
+        <p class="mono quote__count"><span id="qStepNum">1</span> / 4</p>
+      </div>
+      <div class="quote__bar" aria-hidden="true"><span id="qBar"></span></div>
+      <ol class="quote__steps mono" aria-hidden="true">
+        <li class="is-on">Instalación</li><li>Equipos</li><li>Proyecto</li><li>Contacto</li>
+      </ol>
+
+      <!-- 1 · tipo de instalación -->
+      <fieldset class="qstep is-on" data-step="1">
+        <legend class="qstep__title">¿Para qué tipo de instalación?</legend>
+        <div class="qcards">
+          <label class="qcard"><input type="radio" name="instalacion" value="Bodega" required>
+            <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M17 6h14v8c0 4 5 6 5 13v15H12V27c0-7 5-9 5-13z"/><path d="M12 30h24"/></svg>
+            <b>Bodega</b><small>Vino, fermentación y crianza</small></label>
+          <label class="qcard"><input type="radio" name="instalacion" value="Almazara">
+            <svg viewBox="0 0 48 48" aria-hidden="true"><ellipse cx="24" cy="28" rx="10" ry="13"/><path d="M24 15c0-5 4-9 10-9"/><path d="M28 9c4-1 7 1 8 4"/></svg>
+            <b>Almazara</b><small>Aceite de oliva</small></label>
+          <label class="qcard"><input type="radio" name="instalacion" value="Industria alimentaria">
+            <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 42V20l10 6v-6l10 6v-6l12 7v15z"/><path d="M14 34h4M24 34h4M34 34h2"/></svg>
+            <b>Alimentaria</b><small>Lácteos, zumos, química</small></label>
+          <label class="qcard"><input type="radio" name="instalacion" value="Otra">
+            <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="16"/><path d="M19 19a5 5 0 1 1 7 5c-2 1-2 2-2 4M24 33v1"/></svg>
+            <b>Otra</b><small>Cuéntenos su caso</small></label>
+        </div>
+        <p class="qerror" role="alert"></p>
+      </fieldset>
+
+      <!-- 2 · equipos -->
+      <fieldset class="qstep" data-step="2" hidden>
+        <legend class="qstep__title">¿Qué necesita?</legend>
+        <p class="qhint">Puede marcar varios.</p>
+        <div class="qchips">
+          <label class="qchip"><input type="checkbox" name="equipos" value="Depósitos de fondo plano"><span>Depósitos de fondo plano</span></label>
+          <label class="qchip"><input type="checkbox" name="equipos" value="Fermentadores cónicos"><span>Fermentadores cónicos</span></label>
+          <label class="qchip"><input type="checkbox" name="equipos" value="Camisa de refrigeración"><span>Camisa de refrigeración</span></label>
+          <label class="qchip"><input type="checkbox" name="equipos" value="Decánter"><span>Decánter</span></label>
+          <label class="qchip"><input type="checkbox" name="equipos" value="Decantadores"><span>Decantadores</span></label>
+          <label class="qchip"><input type="checkbox" name="equipos" value="Bodega de aceite"><span>Bodega de aceite</span></label>
+          <label class="qchip"><input type="checkbox" name="equipos" value="Instalación llave en mano"><span>Llave en mano</span></label>
+          <label class="qchip"><input type="checkbox" name="equipos" value="Reparación o ampliación"><span>Reparación o ampliación</span></label>
+        </div>
+        <div class="qrow">
+          <label class="qfield qfield--range">
+            <span class="mono">Capacidad por depósito</span>
+            <output id="qCapOut">22.000 L</output>
+            <input type="range" id="qCap" name="capacidad" min="0" max="20" step="1" value="10" aria-describedby="qCapOut">
+            <span class="qscale mono"><i>1.000 L</i><i>500.000 L</i></span>
+          </label>
+          <div class="qfield">
+            <span class="mono" id="qNumLbl">Número de depósitos</span>
+            <div class="qstepper" role="group" aria-labelledby="qNumLbl">
+              <button type="button" data-d="-1" aria-label="Uno menos">−</button>
+              <input type="number" name="unidades" id="qNum" value="4" min="1" max="200" inputmode="numeric">
+              <button type="button" data-d="1" aria-label="Uno más">+</button>
+            </div>
+          </div>
+        </div>
+        <p class="qerror" role="alert"></p>
+      </fieldset>
+
+      <!-- 3 · proyecto -->
+      <fieldset class="qstep" data-step="3" hidden>
+        <legend class="qstep__title">Sobre el proyecto</legend>
+        <label class="qfield"><span class="mono">Ubicación de la instalación</span>
+          <input type="text" name="ubicacion" placeholder="Municipio, provincia o país" autocomplete="address-level2" required></label>
+        <div class="qfield"><span class="mono">¿Cuándo lo necesita?</span>
+          <div class="qchips qchips--radio">
+            <label class="qchip"><input type="radio" name="plazo" value="Antes de 3 meses"><span>Antes de 3 meses</span></label>
+            <label class="qchip"><input type="radio" name="plazo" value="De 3 a 6 meses" checked><span>3 a 6 meses</span></label>
+            <label class="qchip"><input type="radio" name="plazo" value="Más de 6 meses"><span>Más de 6 meses</span></label>
+            <label class="qchip"><input type="radio" name="plazo" value="Solo me estoy informando"><span>Solo me informo</span></label>
+          </div>
+        </div>
+        <label class="qfield"><span class="mono">Algo más que debamos saber <em class="qopt">(opcional)</em></span>
+          <textarea name="mensaje" rows="3" placeholder="Producto, espacio disponible, si hay planos…"></textarea></label>
+        <p class="qerror" role="alert"></p>
+      </fieldset>
+
+      <!-- 4 · contacto -->
+      <fieldset class="qstep" data-step="4" hidden>
+        <legend class="qstep__title">¿Cómo le contactamos?</legend>
+        <div class="qrow">
+          <label class="qfield"><span class="mono">Nombre</span><input type="text" name="nombre" autocomplete="name" required></label>
+          <label class="qfield"><span class="mono">Empresa <em class="qopt">(opcional)</em></span><input type="text" name="empresa" autocomplete="organization"></label>
+        </div>
+        <div class="qrow">
+          <label class="qfield"><span class="mono">Teléfono</span><input type="tel" name="telefono" autocomplete="tel" required pattern="[0-9 +()\-]{9,}"></label>
+          <label class="qfield"><span class="mono">Email</span><input type="email" name="email" autocomplete="email" required></label>
+        </div>
+        <label class="qcheck"><input type="checkbox" name="privacidad" required><span>Acepto que Calderería Manzano use estos datos para responder a mi solicitud.</span></label>
+        <p class="qerror" role="alert"></p>
+      </fieldset>
+
+      <!-- enviado -->
+      <div class="qdone" id="qDone" hidden tabindex="-1">
+        <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="28"/><path d="M20 33l8 8 16-17"/></svg>
+        <h3 class="qstep__title">Solicitud recibida.</h3>
+        <p>Gracias, <span id="qDoneName"></span>. Un técnico le llamará en 24&nbsp;horas laborables.</p>
+        <dl class="qsummary" id="qSummary"></dl>
+        <p class="note">Demo de diseño: la solicitud no se envía a ningún sitio.</p>
+        <button type="button" class="btn btn--ghost btn--sm" id="qAgain">Nueva solicitud</button>
+      </div>
+
+      <div class="quote__nav" id="qNav">
+        <button type="button" class="btn btn--ghost btn--sm" id="qBack" hidden>← Atrás</button>
+        <button type="button" class="btn btn--yellow" id="qNext">Siguiente →</button>
+      </div>
+    </form>
   </div>
   <footer class="foot wrap">
     <img src="assets/manzano-m.png" alt="" width="44" height="30">

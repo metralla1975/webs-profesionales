@@ -9,7 +9,8 @@ Segunda demo para Calderería Manzano, más ilustrativa que la primera (`caldere
 | Lo que fabricamos | Nave interactiva de la v1: se pulsa el decánter, los decantadores o los depósitos para ver su ficha |
 | Proyectos | Mosaico con filtros, como en la v1 |
 | Cifras e historia | Contadores y línea de tiempo horizontal 1918 → hoy |
-| Contacto | Teléfono, email y plantas |
+| Contacto | Formulario de presupuesto en 4 pasos (instalación, equipos y capacidad, proyecto, contacto) con resumen final. Desde la ficha de un equipo de la nave llega ya rellenado. En la demo no envía nada: falta conectarlo a un email o CRM |
+| Detalles | Cursor propio (crece sobre enlaces, "Ver" en proyectos, "Abrir" en la nave), botones magnéticos y subrayados animados. Solo con ratón y sin "reducir movimiento" |
 
 ## Estructura
 
@@ -59,6 +60,8 @@ ffmpeg -i out/plano/deposito.png -c:v libwebp -quality 85 ../assets/deposito-pla
 ```
 
 ## Pendiente para la versión final
+
+- Conectar el formulario de presupuesto a un envío real (email o CRM) y enlazar la política de privacidad.
 
 - Fotos reales del taller, de las instalaciones y de los proyectos.
 - Confirmar las cifras (15 países, ~80 profesionales), las capacidades y las medidas de los modelos.

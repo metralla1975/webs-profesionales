@@ -140,7 +140,7 @@
       const t = $(a.getAttribute("href"));
       if (!t) return;
       e.preventDefault();
-      lenis.scrollTo(t, { offset: 0, duration: 1.6 });
+      lenis.scrollTo(t, { offset: -(+t.dataset.offset || 0), duration: 1.6 });
     }));
   }
 
@@ -425,6 +425,182 @@
   if (!reduced) {
     gsap.from(".tile", { opacity: 0, y: 40, duration: 1, stagger: 0.1, ease: "power3.out", scrollTrigger: { trigger: "#mosaic", start: "top 82%" } });
   }
+
+  // ------------------------------------------------------------ cursor propio y botones magnéticos
+  const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+  const btnText = (el, txt) => { (el.querySelector(".btn__in") || el).textContent = txt; };
+  if (finePointer && !reduced) {
+    // botones magnéticos: el botón sigue un poco al ratón y el texto un poco más
+    $$(".btn, .round-btn").forEach((el) => {
+      if (el.classList.contains("btn") && !el.querySelector(".btn__in")) {
+        const s = document.createElement("span");
+        s.className = "btn__in";
+        while (el.firstChild) s.appendChild(el.firstChild);
+        el.appendChild(s);
+      }
+      const inner = el.querySelector(".btn__in");
+      const xTo = gsap.quickTo(el, "x", { duration: 0.5, ease: "power3.out" });
+      const yTo = gsap.quickTo(el, "y", { duration: 0.5, ease: "power3.out" });
+      const ixTo = inner && gsap.quickTo(inner, "x", { duration: 0.5, ease: "power3.out" });
+      const iyTo = inner && gsap.quickTo(inner, "y", { duration: 0.5, ease: "power3.out" });
+      el.addEventListener("mousemove", (e) => {
+        const r = el.getBoundingClientRect();
+        const dx = e.clientX - (r.left + r.width / 2), dy = e.clientY - (r.top + r.height / 2);
+        xTo(dx * 0.28); yTo(dy * 0.38);
+        if (inner) { ixTo(dx * 0.12); iyTo(dy * 0.16); }
+      });
+      el.addEventListener("mouseleave", () => {
+        gsap.to(el, { x: 0, y: 0, duration: 0.9, ease: "elastic.out(1, 0.4)" });
+        if (inner) gsap.to(inner, { x: 0, y: 0, duration: 0.9, ease: "elastic.out(1, 0.4)" });
+      });
+    });
+
+    // etiquetas del cursor en las zonas que se pueden explorar
+    $$(".tile").forEach((t) => (t.dataset.cursor = "Ver"));
+    $$(".equip-shape").forEach((t) => (t.dataset.cursor = "Abrir"));
+
+    const cur = document.createElement("div");
+    cur.className = "cursor is-hidden";
+    cur.setAttribute("aria-hidden", "true");
+    cur.innerHTML = '<div class="cursor__ring"><span></span></div><div class="cursor__dot"></div>';
+    document.body.appendChild(cur);
+    document.documentElement.classList.add("has-cursor");
+    const dot = cur.querySelector(".cursor__dot"), ring = cur.querySelector(".cursor__ring"), lbl = ring.querySelector("span");
+    const m = { x: innerWidth / 2, y: innerHeight / 2 }, r = { ...m };
+    addEventListener("mousemove", (e) => {
+      m.x = e.clientX; m.y = e.clientY;
+      dot.style.transform = `translate(${m.x}px, ${m.y}px)`;
+      cur.classList.remove("is-hidden");
+    }, { passive: true });
+    document.addEventListener("mouseleave", () => cur.classList.add("is-hidden"));
+    addEventListener("mousedown", () => cur.classList.add("is-down"));
+    addEventListener("mouseup", () => cur.classList.remove("is-down"));
+    gsap.ticker.add(() => {
+      r.x += (m.x - r.x) * 0.2; r.y += (m.y - r.y) * 0.2;
+      ring.style.transform = `translate(${r.x}px, ${r.y}px)`;
+    });
+    const TEXT = "input[type=text], input[type=tel], input[type=email], input[type=number], textarea";
+    document.addEventListener("mouseover", (e) => {
+      const t = e.target;
+      const lab = t.closest && t.closest("[data-cursor]");
+      const text = !lab && t.closest(TEXT);
+      const link = !lab && !text && t.closest("a, button, label, .chip, input[type=range], [role=button]");
+      cur.classList.toggle("is-label", !!lab);
+      cur.classList.toggle("is-text", !!text);
+      cur.classList.toggle("is-link", !!link);
+      if (lab) lbl.textContent = lab.dataset.cursor;
+    });
+  }
+
+  // ------------------------------------------------------------ presupuesto por pasos
+  (() => {
+    const form = $("#quote");
+    if (!form) return;
+    const steps = $$(".qstep", form);
+    const marks = $$(".quote__steps li", form);
+    const bar = $("#qBar"), num = $("#qStepNum"), back = $("#qBack"), next = $("#qNext");
+    const nav = $("#qNav"), done = $("#qDone");
+    const CAPS = [1000, 2000, 3000, 5000, 7500, 10000, 12000, 15000, 18000, 20000, 22000, 25000, 30000, 40000, 50000, 75000, 100000, 150000, 200000, 300000, 500000];
+    const fmt = (n) => n.toLocaleString("es-ES") + " L";
+    const cap = $("#qCap"), capOut = $("#qCapOut"), qn = $("#qNum");
+    const paintCap = () => {
+      capOut.textContent = fmt(CAPS[+cap.value]);
+      cap.style.setProperty("--p", (cap.value / cap.max) * 100 + "%");
+      cap.setAttribute("aria-valuetext", capOut.textContent);
+    };
+    cap.addEventListener("input", paintCap); paintCap();
+    $$(".qstepper button", form).forEach((b) => b.addEventListener("click", () => {
+      qn.value = clamp((parseInt(qn.value, 10) || 1) + +b.dataset.d, 1, 200);
+    }));
+
+    let step = 1;
+    const val = (n) => { const el = form.elements[n]; return el ? (el.value || "").trim() : ""; };
+    const checked = (n) => $$(`input[name="${n}"]:checked`, form).map((i) => i.value);
+    const show = (n, dir = 1) => {
+      steps.forEach((s) => {
+        const on = +s.dataset.step === n;
+        s.hidden = !on;
+        s.classList.toggle("is-on", on);
+        s.classList.remove("is-in", "is-in-back");
+        if (on && !reduced) { void s.offsetWidth; s.classList.add(dir > 0 ? "is-in" : "is-in-back"); }
+      });
+      marks.forEach((li, i) => { li.classList.toggle("is-on", i + 1 === n); li.classList.toggle("is-done", i + 1 < n); });
+      bar.style.width = n * 25 + "%";
+      num.textContent = n;
+      back.hidden = n === 1;
+      btnText(next, n === 4 ? "Enviar solicitud" : "Siguiente →");
+      step = n;
+      const top = form.getBoundingClientRect().top;
+      if (top < 0) lenis ? lenis.scrollTo(form, { offset: -90, duration: 0.8 }) : form.scrollIntoView({ behavior: "smooth" });
+    };
+    const fail = (msg, el) => {
+      const box = $(`.qstep[data-step="${step}"] .qerror`, form);
+      box.textContent = msg;
+      if (el) { el.classList.add("is-bad"); el.focus({ preventScroll: true }); }
+      if (!reduced) gsap.fromTo(box, { x: -6 }, { x: 0, duration: 0.5, ease: "elastic.out(1, 0.3)" });
+      return false;
+    };
+    const check = () => {
+      $$(".is-bad", form).forEach((e) => e.classList.remove("is-bad"));
+      $(`.qstep[data-step="${step}"] .qerror`, form).textContent = "";
+      if (step === 1 && !checked("instalacion").length) return fail("Elija un tipo de instalación.");
+      if (step === 2 && !checked("equipos").length) return fail("Marque al menos un equipo.");
+      if (step === 3 && val("ubicacion").length < 2) return fail("Indique dónde sería la instalación.", form.elements.ubicacion);
+      if (step === 4) {
+        if (val("nombre").length < 2) return fail("Escriba su nombre.", form.elements.nombre);
+        if (!/^[0-9 +()\-]{9,}$/.test(val("telefono"))) return fail("Revise el teléfono: al menos 9 cifras.", form.elements.telefono);
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(val("email"))) return fail("Revise el email.", form.elements.email);
+        if (!form.elements.privacidad.checked) return fail("Necesitamos su permiso para responderle.");
+      }
+      return true;
+    };
+    const finish = () => {
+      const rows = [
+        ["Instalación", checked("instalacion")[0]],
+        ["Equipos", checked("equipos").join(", ")],
+        ["Capacidad", `${qn.value} × ${fmt(CAPS[+cap.value])}`],
+        ["Ubicación", val("ubicacion")],
+        ["Plazo", checked("plazo")[0] || "—"],
+        ["Contacto", [val("nombre"), val("empresa")].filter(Boolean).join(" · ") + "<br>" + val("telefono") + " · " + val("email")],
+      ];
+      const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+      $("#qSummary").innerHTML = rows.map(([k, v]) => `<dt>${k}</dt><dd>${k === "Contacto" ? v.split("<br>").map(esc).join("<br>") : esc(v)}</dd>`).join("");
+      $("#qDoneName").textContent = val("nombre").split(" ")[0];
+      steps.forEach((s) => (s.hidden = true));
+      marks.forEach((li) => { li.classList.remove("is-on"); li.classList.add("is-done"); });
+      bar.style.width = "100%";
+      nav.hidden = true;
+      done.hidden = false;
+      done.focus({ preventScroll: true });
+    };
+    next.addEventListener("click", () => { if (!check()) return; step < 4 ? show(step + 1) : finish(); });
+    back.addEventListener("click", () => show(step - 1, -1));
+    form.addEventListener("submit", (e) => { e.preventDefault(); next.click(); });
+    form.addEventListener("input", (e) => {
+      e.target.classList && e.target.classList.remove("is-bad");
+      // al elegir la instalación pasa solo al siguiente paso
+      if (e.target.name === "instalacion" && step === 1) setTimeout(() => show(2), 280);
+    });
+    form.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" && e.target.tagName !== "TEXTAREA" && e.target.type !== "button") { e.preventDefault(); next.click(); }
+    });
+    $("#qAgain").addEventListener("click", () => {
+      form.reset(); paintCap();
+      done.hidden = true; nav.hidden = false;
+      show(1, -1);
+    });
+
+    // "Pedir presupuesto de este equipo" desde la nave: el formulario llega ya rellenado
+    const tpCta = $("#tpCta");
+    if (tpCta) tpCta.addEventListener("click", () => {
+      const t = ($("#tpTitle").textContent || "").toLowerCase();
+      const pick = t.includes("decánter") ? "Decánter" : t.includes("decantador") ? "Decantadores" : "Depósitos de fondo plano";
+      form.reset(); paintCap(); done.hidden = true; nav.hidden = false;
+      form.querySelector('input[name="instalacion"][value="Almazara"]').checked = true;
+      form.querySelector(`input[name="equipos"][value="${pick}"]`).checked = true;
+      show(2);
+    });
+  })();
 
   addEventListener("load", () => ScrollTrigger.refresh());
 
