@@ -113,7 +113,7 @@
   }
 
   const seqOlivar = new Seq($("#seqOlivar"), "olivar", 190);
-  const seqMesa = new Seq($("#seqMesa"), "mesa", 160);
+  const seqMesa = new Seq($("#seqMesa"), "mesa", 160, "cover", innerWidth < innerHeight ? { zoom: 0.62, alignY: 0.22 } : {});
 
   // ------------------------------------------------------------ carga inicial
   const loader = $("#loader");
