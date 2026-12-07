@@ -10,18 +10,25 @@
 
   /* ------------------------------------------------------------ cabecera y menú */
   const cab = $("#cabecera"), btn = $("#menu-btn"), nav = $("#nav");
-  const solida = () => cab.classList.toggle("solida", window.scrollY > 8);
+  const vistaInicio = $("#vista-inicio");
+  // sobre la foto de portada la cabecera es transparente; al bajar (o en una ficha) pasa a blanca
+  const solida = () => {
+    cab.classList.toggle("solida", window.scrollY > 8);
+    cab.classList.toggle("transparente", window.scrollY < 40 && !vistaInicio.hidden && !nav.classList.contains("abierto"));
+  };
   window.addEventListener("scroll", solida, { passive: true });
   solida();
   function cerrarMenu() {
     nav.classList.remove("abierto");
     btn.setAttribute("aria-expanded", "false");
     btn.setAttribute("aria-label", "Abrir menú");
+    solida();
   }
   btn.addEventListener("click", () => {
     const si = nav.classList.toggle("abierto");
     btn.setAttribute("aria-expanded", si);
     btn.setAttribute("aria-label", si ? "Cerrar menú" : "Abrir menú");
+    solida();
   });
   nav.addEventListener("click", (e) => e.target.closest("a") && cerrarMenu());
   document.addEventListener("keydown", (e) => e.key === "Escape" && cerrarMenu());
@@ -47,6 +54,7 @@
       $("#ficha-titulo").setAttribute("tabindex", "-1");
       $("#ficha-titulo").focus({ preventScroll: true });
       $$(".nav a").forEach((a) => a.setAttribute("aria-current", a.getAttribute("href") === "#coches" ? "true" : "false"));
+      solida();
       return;
     }
     const veniaDeFicha = !ficha.hidden;
@@ -58,6 +66,7 @@
       else irA(h);
       volver = null;
     } else if (h) irA(h, true);
+    solida();
   }
   // recordar desde qué sección se entra a una ficha
   document.addEventListener("click", (e) => {
@@ -73,6 +82,7 @@
     ficha.hidden = true;
     inicio.hidden = false;
     irA(e.detail, true);
+    solida();
   });
 
   /* ------------------------------------------------------------ aparición suave y contadores */

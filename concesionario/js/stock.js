@@ -20,7 +20,7 @@
     comb: '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V5a1 1 0 0 1 1-1h7a1 1 0 0 1 1 1v15M4 20h11M5 10h9M14 8l3 3v6a1.5 1.5 0 0 0 3 0V9l-3-3"/></svg>',
   };
 
-  const PAGINA = 9; // coches por tanda; "Mostrar más" carga la siguiente
+  const PAGINA = 6; // coches por tanda; "Mostrar más" carga la siguiente
   const st = { coches: [], conf: {}, listo: false, limite: PAGINA };
   const ruta = (c, n, peque) => `img/coches/${c.id}/${String(n).padStart(2, "0")}${peque ? "-s" : ""}.webp`;
   const nombre = (c) => `${c.marca} ${c.modelo}`;
@@ -78,21 +78,35 @@
     contar();
   }
 
+  // siluetas de perfil hechas a mano: genéricas, sin ninguna marca reconocible
+  const SIL = {
+    todos: '<rect x="8" y="4" width="18" height="14" rx="3"/><rect x="34" y="4" width="18" height="14" rx="3"/><rect x="8" y="26" width="18" height="14" rx="3"/><rect x="34" y="26" width="18" height="14" rx="3"/>',
+    Turismo: '<path d="M8 36v-7c0-3 2-4 6-5l18-2 13-9c2-1 4-2 7-2h22c4 0 6 1 9 4l9 8 13 2c4 1 5 3 5 7v4"/><path d="M42 22h52"/><path d="M66 13v9"/>',
+    "SUV y 4x4": '<path d="M8 36V25c0-3 2-4 5-4l17-1 11-11c1-1 3-2 5-2h36c3 0 5 1 6 3l8 10 12 2c3 1 4 3 4 6v8"/><path d="M38 20h60"/><path d="M64 9v11"/><path d="M42 6h40"/>',
+    Todoterreno: '<path d="M10 36V20c0-2 1-3 3-3h15l6-11h52c2 0 3 1 4 3l4 8h12c2 0 3 1 3 3v16"/><path d="M28 17h74"/><path d="M60 6v11"/><path d="M4 21h6v12H4z"/>',
+    Furgoneta: '<path d="M8 36V9c0-2 2-4 4-4h68c4 0 6 1 9 4l12 12 11 3c3 1 4 3 4 6v6"/><path d="M80 5v16h21"/><path d="M50 5v31"/>',
+  };
+  const silueta = (k) => `<svg class="tipo__silueta" viewBox="0 0 120 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">${SIL[k] || SIL.todos}${k === "todos" ? "" : '<circle class="rueda" cx="30" cy="37" r="7"/><circle class="rueda" cx="94" cy="37" r="7"/>'}</svg>`;
+  const FLECHA = '<span class="tipo__flecha" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>';
+
   function pintarTipos() {
-    // foto de cada tipo: el coche más potente de esa categoría
-    $("tipos-lista").innerHTML = porCategoria().map((t) => {
-      const cs = st.coches.filter((c) => c.categoria === t);
-      const c = cs.reduce((a, b) => ((b.cv || 0) > (a.cv || 0) ? b : a));
-      return `<li data-aparece><a class="tipo" href="#coches" data-tipo="${esc(t)}">
-        <img src="${ruta(c, 1, true)}" alt="" loading="lazy" width="540" height="540">
-        <span class="tipo__txt"><b>${esc(PLURAL[t] || t)}</b><span>${cs.length} ${cs.length === 1 ? "vehículo" : "vehículos"} →</span></span></a></li>`;
-    }).join("");
+    const n = (k) => `${k} ${k === 1 ? "vehículo" : "vehículos"}`;
+    const item = (t, txt, cant) => `<li data-aparece><a class="tipo" href="#coches" data-tipo="${esc(t)}">
+        ${silueta(t || "todos")}
+        <span class="tipo__txt"><span><b>${esc(txt)}</b><small>${n(cant)}</small></span>${FLECHA}</span></a></li>`;
+    $("tipos-lista").innerHTML = item("", "Todos", st.coches.length) +
+      porCategoria().map((t) => item(t, PLURAL[t] || t, st.coches.filter((c) => c.categoria === t).length)).join("");
     $("tipos-lista").addEventListener("click", (e) => {
       const a = e.target.closest("[data-tipo]");
       if (!a) return;
       e.preventDefault();
       aplicar({ categoria: a.dataset.tipo });
     });
+  }
+  function marcarTipo() {
+    const cats = $$('input[name="categoria"]:checked').map((i) => i.value);
+    const actual = cats.length === 1 ? cats[0] : cats.length ? null : "";
+    $$("#tipos-lista .tipo").forEach((a) => a.classList.toggle("activo", a.dataset.tipo === actual));
   }
 
   // fija los filtros desde fuera (buscador, tipos) y baja al stock
@@ -193,6 +207,7 @@
     $("o-precio").textContent = eur(f.precio) + " €";
     $("o-km").textContent = km(f.km);
     const lista = filtrar(f);
+    marcarTipo();
     ["categoria", "combustible", "cambio", "etiqueta"].forEach((k) => {
       const base = filtrar(f, k);
       $$(`[data-num^="${k}:"]`).forEach((s) => (s.textContent = base.filter((c) => String(c[k]) === s.dataset.num.slice(k.length + 1)).length));
@@ -349,5 +364,5 @@
     montarFicha();
     iniciar();
   });
-  window.Stock = { mostrarFicha, estado: st };
+  window.Stock = { mostrarFicha, estado: st, aplicar, ruta, nombre, PLURAL };
 })();

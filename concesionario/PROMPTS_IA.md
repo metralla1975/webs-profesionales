@@ -1,5 +1,49 @@
 # Vídeos e imágenes con IA para la demo
 
+## 0 · Imagen del hero (la que se ve al abrir la web)
+
+Dos archivos, en `img/escenas/`: `hero-portada.webp` (escritorio, **16:9**, mínimo 2560×1440) y
+`hero-portada-movil.webp` (móvil, **4:5**, 1080×1350). El texto va a la izquierda, así que el coche tiene que
+estar en la mitad derecha y la izquierda tiene que quedar oscura y limpia. Es una imagen ilustrativa de
+ambiente: no debe parecer un coche concreto del stock ni llevar marca.
+
+**A · Showroom de noche (recomendado)**
+
+```
+Cinematic automotive advertising photograph, ultra-wide 16:9. A sleek modern premium SUV in deep metallic
+crimson red, three-quarter front view, parked on the right side of the frame, inside a dark luxury car
+showroom at night. Polished black concrete floor with soft mirror reflections of the car, thin linear LED
+light strips on the ceiling, warm accent lights in the background, subtle haze. The left 45% of the image is
+dark, empty and out of focus, perfect negative space for text. Low camera angle, 35mm lens, shallow depth of
+field, crisp reflections on the paint, headlights on with a cool white glow. Photorealistic, high-end
+commercial look, rich contrast, deep blacks.
+Completely unbadged generic car design: no brand logos, no emblems, no grille badges, no text, no letters,
+no license plate characters, no watermarks.
+```
+
+**B · Exterior al atardecer**
+
+```
+Cinematic automotive advertising photograph, ultra-wide 16:9. A sleek modern premium SUV in metallic
+graphite grey, three-quarter front view, on the right side of the frame, driving slowly on an empty road
+through the olive groves of Andalusia at golden hour, low sun behind the hills, warm rim light on the car's
+silhouette, dust glowing in the air. The left 45% of the image is darker sky and soft landscape, clean
+negative space for text. Low camera angle, slight motion blur on the wheels and road, photorealistic, high-end
+commercial look.
+Completely unbadged generic car design: no brand logos, no emblems, no text, no letters, no license plate
+characters, no watermarks.
+```
+
+**Versión móvil (4:5):** el mismo prompt cambiando "ultra-wide 16:9" por "vertical 4:5 portrait" y la frase
+del espacio libre por: *"The car is in the lower half of the frame, centered; the upper half is dark and empty
+for text."*
+
+Consejos: genera 4–6 y elige la de reflejos más limpios; si sale algún logotipo o letras, bórralos con la
+herramienta de borrado del propio generador. Exporta en WebP (calidad 80): `cwebp -q 80 hero.png -o
+hero-portada.webp`. Si haces vídeo (Flow/Veo), el mismo prompt con "slow dolly-in, the car's headlights
+turn on, 8 seconds, seamless loop" sirve de fondo animado.
+
+
 > **Diseño actual (claro):** ya no hay escenas al scroll; la portada usa una foto real. Estos vídeos son
 > opcionales: el del hero puede ir de fondo, en bucle y sin sonido, en la foto de la portada. Lo de abajo
 > (fotogramas, `data-fotogramas`, `puntos.json`) es de la versión anterior y se deja como referencia.

@@ -17,8 +17,8 @@ python3 -m http.server 8080
 # abrir http://localhost:8080
 ```
 
-No hace falta instalar nada: las tipografías (Inter Tight para titulares e Inter para texto, licencia
-OFL) están en `fonts/`. La web no carga nada de terceros ni usa cookies.
+No hace falta instalar nada: las tipografías (Inter Tight para titulares, Inter para texto e Instrument Serif
+cursiva para los destacados, licencia OFL) están en `fonts/`. La web no carga nada de terceros ni usa cookies.
 
 Para enseñarla sin servidor (un solo archivo que se abre con doble clic o se manda por correo):
 
@@ -30,9 +30,10 @@ python3 herramientas/empaquetar.py   # → dist/huertas-demo.html (≈7 MB, foto
 
 | Sección | Qué hace | Archivos |
 |---------|----------|----------|
-| Portada (`#inicio`) | Titular, buscador (marca, tipo, año; el botón dice cuántos coches hay: "Ver 11 coches"), datos clave y foto real de su exposición. Debajo, franja de confianza: 12 meses de garantía, km certificado, único propietario, envío a toda España. | `index.html`, `img/escenas/portada.webp` |
-| Tipos (`#tipos`) | Turismos, SUV y 4×4, Todoterrenos y Furgonetas con su número de coches; cada uno filtra el stock. | `js/stock.js` |
-| Stock (`#coches`) | Los 26 vehículos reales. Filtros en columna fija (en móvil, panel a pantalla completa con "Ver N vehículos"): búsqueda, marca, tipo, cambio, combustible, etiqueta DGT, año, precio y km, con el número de coches de cada opción. Orden. Se muestran 9 y "Mostrar más". | `data/coches.json`, `js/stock.js`, `img/coches/` |
+| Portada (`#inicio`) | Foto a pantalla completa con el texto a la izquierda (mayúsculas finas + cursiva Instrument Serif), cabecera transparente que pasa a blanca al bajar, botones "Encontrar mi coche" y "Hacer el test", y barra inferior con "Descubre", cifras y "Ver el stock". Foto: `img/escenas/hero-portada.webp` (escritorio, 16:9) y `hero-portada-movil.webp` (móvil, 4:5). **Ahora son provisionales**, hechas con una foto del stock; sustituir por las imágenes de IA (prompts en `PROMPTS_IA.md`). | `index.html`, `img/escenas/` |
+| Elige (`#elige`) | Fondo oscuro. "¿Qué estás buscando?": Todos, Turismos, SUV y 4×4, Todoterrenos y Furgonetas con siluetas dibujadas (sin marcas) y su número de coches; cada uno filtra el stock. Debajo, buscador por marca, tipo y año. | `js/stock.js` |
+| Test (`#test`) | "¿Qué coche te encaja?": 4 preguntas (uso, plazas, cambio, prioridad). Puntúa cada coche del stock y enseña los 3 con más afinidad; desde ahí se ve el stock filtrado o se pasa al formulario de cita con la búsqueda ya escrita en el mensaje. | `js/test.js` |
+| Stock (`#coches`) | Los 26 vehículos reales. Filtros en columna fija (en móvil, panel a pantalla completa con "Ver N vehículos"): búsqueda, marca, tipo, cambio, combustible, etiqueta DGT, año, precio y km, con el número de coches de cada opción. Orden. Se muestran 6 y "Mostrar más". | `data/coches.json`, `js/stock.js`, `img/coches/` |
 | Ficha (`#coche/<id>`) | Página propia de cada coche, enlazable y compatible con "atrás": galería en mosaico + visor a pantalla completa (teclado y deslizar), datos, resumen, equipamiento, historial, garantía, caja fija con precio/cuota, WhatsApp con el coche ya escrito, "Pedir cita" (llega al formulario con el coche elegido), compartir y coches parecidos. | `js/stock.js`, `js/app.js` |
 | Revisión (`#revision`) | Lo que se revisa antes de entregar (motor, frenos, neumáticos, batería, documentación). | `index.html` |
 | Financiación (`#financiacion`) | Barras de precio, entrada y plazo; cuota orientativa y ejemplo representativo con TIN, TAE (con la comisión de apertura), importe total adeudado y precio total a plazos. | `js/financiacion.js` |
@@ -42,7 +43,7 @@ python3 herramientas/empaquetar.py   # → dist/huertas-demo.html (≈7 MB, foto
 | Contacto (`#contacto`) | Dirección, teléfonos, WhatsApp, email, horario, mapa (abre OpenStreetMap) y formulario de cita. Botón flotante de WhatsApp. | `index.html`, `js/formularios.js` |
 | Legal | `aviso-legal.html`, `privacidad.html`, `cookies.html` (borradores). Casilla de privacidad obligatoria. Los formularios **no envían nada** en la demo y lo dicen en una línea pequeña. | |
 
-Identidad: blanco y gris piedra (#F5F5F2), texto casi negro (#121315) y el rojo del logotipo (#D71920)
+Identidad: alterna secciones oscuras (#0D0E10: portada, elige, financiación, franja de confianza, pie) con blancas y gris piedra (#F5F5F2), texto casi negro (#121315) y el rojo del logotipo (#D71920)
 solo en botones y detalles. Logotipos en `img/marca/` (`escudo-oscuro.webp` para la cabecera clara,
 `logo-claro.webp` para el pie oscuro), favicon y `img/og.jpg`.
 
@@ -158,7 +159,7 @@ de Poly Haven (`blender/ph/`) no se suben a git; sí los scripts y los WebP.
 | Logotipos, fotos de los vehículos y textos de los anuncios | huertaspremiumcars.com (del cliente) | Del cliente; usados solo para esta propuesta |
 | Escenas 3D (alternativa) | Modeladas por código en `blender/` | Del proyecto |
 | HDRI, texturas y modelos de Poly Haven (solo para el 3D) | Poly Haven | CC0 |
-| Tipografías Inter Tight (titulares) e Inter (texto) | Fontsource (Google Fonts) | SIL OFL 1.1 (`fonts/OFL-*.txt`) |
+| Tipografías Inter Tight (titulares), Inter (texto) e Instrument Serif cursiva (destacados) | Fontsource (Google Fonts) | SIL OFL 1.1 (`fonts/OFL-*.txt`) |
 
 ## Pendiente de confirmar con el cliente
 

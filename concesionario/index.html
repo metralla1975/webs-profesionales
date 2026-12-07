@@ -889,7 +889,7 @@
 <header class="cabecera" id="cabecera">
   <div class="cabecera__in">
     <a class="marca" href="#inicio" aria-label="Huertas Premium Cars, ir al inicio">
-      <img class="marca__escudo" src="img/marca/escudo-oscuro.webp" alt="" width="266" height="309">
+      <img class="marca__escudo marca__escudo--oscuro" src="img/marca/escudo-oscuro.webp" alt="" width="266" height="309"><img class="marca__escudo marca__escudo--claro" src="img/marca/escudo.webp" alt="" width="266" height="309">
       <span class="marca__texto">Huertas<small>Premium Cars</small></span>
     </a>
     <nav class="nav" id="nav" aria-label="Principal">
@@ -914,68 +914,67 @@
 <!-- ================================================================ INICIO -->
 <div class="vista" id="vista-inicio">
 
-<section class="portada" id="inicio" data-seo-title="Huertas Premium Cars · Coches de ocasión revisados en Córdoba">
-  <div class="contenedor portada__grid">
-    <div class="portada__texto">
-      <p class="antetitulo">Compraventa de vehículos de ocasión desde 1978</p>
-      <h1 class="titulo-1">Coches de ocasión revisados, con 12 meses de garantía.</h1>
-      <p class="portada__sub">Turismos, SUV, 4x4 y furgonetas en Cañete de las Torres (Córdoba). Kilómetros certificados, financiación a medida y envío a toda España.</p>
-      <form class="buscador" id="buscador" role="search" aria-label="Buscar coches">
-        <label class="buscador__campo">Marca
-          <select id="b-marca"><option value="">Todas las marcas</option></select>
-        </label>
-        <label class="buscador__campo">Tipo
-          <select id="b-tipo"><option value="">Todos los tipos</option></select>
-        </label>
-        <label class="buscador__campo">Año desde
-          <select id="b-anio"><option value="">Cualquiera</option></select>
-        </label>
-        <button class="btn btn--rojo buscador__btn" type="submit" id="b-ir">Ver coches</button>
-      </form>
-      <ul class="portada__datos">
-        <li><b>47</b> años de experiencia</li>
-        <li><b id="dato-stock">26</b> vehículos en stock</li>
-        <li><b>12</b> meses de garantía</li>
-      </ul>
+<section class="hero" id="inicio" data-seo-title="Huertas Premium Cars · Coches de ocasión revisados en Córdoba">
+  <div class="hero__fondo" aria-hidden="true">
+    <picture>
+      <source media="(max-width: 640px)" srcset="img/escenas/hero-portada-movil.webp" width="864" height="1080">
+      <img src="img/escenas/hero-portada.webp" alt="" width="1920" height="1080" fetchpriority="high">
+    </picture>
+  </div>
+  <div class="contenedor hero__in">
+    <div class="hero__texto">
+      <p class="hero__ante">Huertas Premium Cars · Desde 1978</p>
+      <h1 class="hero__titulo"><span class="hero__l1">Tu próximo coche,</span> <em class="hero__l2">revisado y con garantía.</em></h1>
+      <p class="hero__sub">Turismos, SUV, 4×4 y furgonetas seleccionados uno a uno en Cañete de las Torres (Córdoba). Kilómetros certificados y envío a toda España.</p>
+      <div class="hero__botones">
+        <a class="btn btn--rojo btn--grande" href="#elige">Encontrar mi coche</a>
+        <a class="btn btn--cristal btn--grande" href="#test">Hacer el test · 30 s</a>
+      </div>
     </div>
-    <figure class="portada__foto">
-      <img src="img/escenas/portada.webp" alt="Exposición de Huertas Premium Cars en Cañete de las Torres" width="1080" height="1080" fetchpriority="high">
-      <figcaption class="portada__nota"><span class="punto-verde" aria-hidden="true"></span>Atendemos con cita, también en fin de semana</figcaption>
-    </figure>
+  </div>
+  <div class="contenedor hero__pie">
+    <a class="hero__bajar" href="#elige"><span class="hero__linea" aria-hidden="true"></span>Descubre</a>
+    <ul class="hero__datos" aria-label="Huertas Premium Cars en cifras">
+      <li><b>47</b> años</li>
+      <li><b id="dato-stock">26</b> coches en stock</li>
+      <li><b>12</b> meses de garantía</li>
+    </ul>
+    <a class="hero__ver" href="#coches"><span class="hero__circulo" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>Ver el stock</a>
   </div>
 </section>
 
-<section class="confianza" aria-label="Por qué comprar aquí">
-  <ul class="contenedor confianza__lista">
-    <li data-aparece>
-      <svg class="ico ico--l" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 5 6v5c0 4.5 3 8.3 7 10 4-1.7 7-5.5 7-10V6z"/><path d="m9 12 2 2 4-4"/></svg>
-      <div><h3>12 meses de garantía</h3><p>Incluida en todos nuestros vehículos.</p></div>
-    </li>
-    <li data-aparece>
-      <svg class="ico ico--l" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17a8 8 0 1 1 16 0"/><path d="m12 17 4-5"/></svg>
-      <div><h3>Kilometraje certificado</h3><p>Garantizado y verificado en cada coche.</p></div>
-    </li>
-    <li data-aparece>
-      <svg class="ico ico--l" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
-      <div><h3>Único propietario</h3><p>Nacionales y con historial transparente.</p></div>
-    </li>
-    <li data-aparece>
-      <svg class="ico ico--l" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7z"/><circle cx="7" cy="18" r="1.8"/><circle cx="17" cy="18" r="1.8"/></svg>
-      <div><h3>Envío a toda España</h3><p>Con todos los trámites hechos.</p></div>
-    </li>
-  </ul>
-</section>
-
-<section class="seccion" id="tipos" aria-labelledby="tipos-titulo">
+<section class="elige" id="elige" aria-labelledby="elige-titulo">
   <div class="contenedor">
     <header class="seccion__cab seccion__cab--fila">
       <div>
         <p class="antetitulo">Explora el stock</p>
-        <h2 class="titulo-2" id="tipos-titulo">¿Qué tipo de vehículo buscas?</h2>
+        <h2 class="titulo-2" id="elige-titulo">¿Qué estás <em>buscando</em>?</h2>
       </div>
-      <a class="enlace-flecha" href="#coches">Ver todo el stock</a>
+      <p class="elige__intro">Elige un tipo o busca por marca y año. Si no lo tienes claro, haz el test de abajo.</p>
     </header>
     <ul class="tipos" id="tipos-lista"></ul>
+    <form class="buscador buscador--elige" id="buscador" role="search" aria-label="Buscar coches">
+      <label class="buscador__campo">Marca
+        <select id="b-marca"><option value="">Todas las marcas</option></select>
+      </label>
+      <label class="buscador__campo">Tipo
+        <select id="b-tipo"><option value="">Todos los tipos</option></select>
+      </label>
+      <label class="buscador__campo">Año desde
+        <select id="b-anio"><option value="">Cualquiera</option></select>
+      </label>
+      <button class="btn btn--rojo buscador__btn" type="submit" id="b-ir">Ver coches</button>
+    </form>
+
+    <div class="test" id="test" role="region" aria-labelledby="test-titulo" data-seo-title="Test: ¿qué coche necesitas? · Huertas Premium Cars">
+      <div class="test__intro">
+        <p class="antetitulo">Test · 4 preguntas</p>
+        <h2 class="titulo-2" id="test-titulo">¿Qué coche te <em>encaja</em>?</h2>
+        <p>Cuéntanos cómo lo vas a usar y te enseñamos los coches de nuestro stock que mejor encajan contigo, ordenados por afinidad.</p>
+        <ol class="test__progreso" id="test-progreso" aria-hidden="true"><li></li><li></li><li></li><li></li></ol>
+      </div>
+      <div class="test__caja" id="test-caja" aria-live="polite"></div>
+    </div>
   </div>
 </section>
 
@@ -1039,6 +1038,27 @@
   </div>
 </section>
 
+<section class="confianza confianza--oscura" aria-label="Por qué comprar aquí">
+  <ul class="contenedor confianza__lista">
+    <li data-aparece>
+      <svg class="ico ico--l" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 5 6v5c0 4.5 3 8.3 7 10 4-1.7 7-5.5 7-10V6z"/><path d="m9 12 2 2 4-4"/></svg>
+      <div><h3>12 meses de garantía</h3><p>Incluida en todos nuestros vehículos.</p></div>
+    </li>
+    <li data-aparece>
+      <svg class="ico ico--l" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17a8 8 0 1 1 16 0"/><path d="m12 17 4-5"/></svg>
+      <div><h3>Kilometraje certificado</h3><p>Garantizado y verificado en cada coche.</p></div>
+    </li>
+    <li data-aparece>
+      <svg class="ico ico--l" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
+      <div><h3>Único propietario</h3><p>Nacionales y con historial transparente.</p></div>
+    </li>
+    <li data-aparece>
+      <svg class="ico ico--l" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7z"/><circle cx="7" cy="18" r="1.8"/><circle cx="17" cy="18" r="1.8"/></svg>
+      <div><h3>Envío a toda España</h3><p>Con todos los trámites hechos.</p></div>
+    </li>
+  </ul>
+</section>
+
 <section class="seccion" id="revision" data-seo-title="Revisión antes de la entrega · Huertas Premium Cars" aria-labelledby="revision-titulo">
   <div class="contenedor dos">
     <figure class="foto-marco" data-aparece>
@@ -1059,7 +1079,7 @@
   </div>
 </section>
 
-<section class="seccion seccion--gris" id="financiacion" data-seo-title="Financiación a medida · Huertas Premium Cars" aria-labelledby="fin-titulo">
+<section class="seccion seccion--oscura" id="financiacion" data-seo-title="Financiación a medida · Huertas Premium Cars" aria-labelledby="fin-titulo">
   <div class="contenedor dos dos--centro">
     <div>
       <p class="antetitulo">Financiación a medida</p>
@@ -1391,6 +1411,7 @@
 <script src="js/financiacion.js" defer></script>
 <script src="js/stock.js" defer></script>
 <script src="js/formularios.js" defer></script>
+<script src="js/test.js" defer></script>
 <script src="js/app.js" defer></script>
 </body>
 </html>

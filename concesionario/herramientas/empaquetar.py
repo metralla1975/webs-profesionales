@@ -44,14 +44,14 @@ app = leer("js/app.js")
 js = "\n;\n".join([
     "window.__DATOS = " + json.dumps(datos, ensure_ascii=False) + ";\nwindow.__IMG = " + json.dumps(imgs)
     + r';window.__r = (p) => window.__IMG[p.replace(/(\d\d)\.webp$/, "$1-s.webp")] || p;',
-    leer("js/financiacion.js"), stock, leer("js/formularios.js"), app,
+    leer("js/financiacion.js"), stock, leer("js/formularios.js"), leer("js/test.js"), app,
 ])
 
 # quitar enlaces a archivos externos y meterlo todo dentro
 html = re.sub(r'<link rel="(preload|stylesheet)"[^>]*>\n?', "", html)
 html = re.sub(r'<script src="[^"]+" defer></script>\n?', "", html)
 for f in ("img/marca/logo-claro.webp", "img/marca/escudo-oscuro.webp", "img/favicon.png", "img/apple-touch-icon.png",
-          "img/escenas/portada.webp", "img/escenas/revision.webp", "img/escenas/nosotros.webp"):
+          "img/escenas/hero-portada.webp", "img/escenas/hero-portada-movil.webp", "img/marca/escudo.webp", "img/escenas/revision.webp", "img/escenas/nosotros.webp"):
     html = html.replace(f'"{f}"', f'"{datos_uri(R / f)}"')
 html = html.replace("</head>", f"<style>\n{css}\n</style>\n</head>", 1)
 js = js.replace("</script", "<\\/script")
