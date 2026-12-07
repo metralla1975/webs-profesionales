@@ -34,10 +34,9 @@ python3 herramientas/empaquetar.py   # → dist/huertas-demo.html (≈7 MB, foto
 | Test (`#test`) | "¿Qué coche te encaja?": 4 preguntas (uso, plazas, cambio, prioridad). Puntúa cada coche del stock y enseña los 3 con más afinidad; desde ahí se ve el stock filtrado o se pasa al formulario de cita con la búsqueda ya escrita en el mensaje. | `js/test.js` |
 | Stock (`#coches`) | Los 26 vehículos reales. Filtros en columna fija (en móvil, panel a pantalla completa con "Ver N vehículos"): búsqueda, marca, tipo, cambio, combustible, etiqueta DGT, año, precio y km, con el número de coches de cada opción. Orden. Se muestran 6 y "Mostrar más". | `data/coches.json`, `js/stock.js`, `img/coches/` |
 | Ficha (`#coche/<id>`) | Página propia de cada coche, enlazable y compatible con "atrás": galería en mosaico + visor a pantalla completa (teclado y deslizar), datos, resumen, equipamiento, historial, garantía, caja fija con precio/cuota, WhatsApp con el coche ya escrito, "Pedir cita" (llega al formulario con el coche elegido), compartir y coches parecidos. | `js/stock.js`, `js/app.js` |
-| Revisión (`#revision`) | Lo que se revisa antes de entregar (motor, frenos, neumáticos, batería, documentación). | `index.html` |
+| Revisión (`#revision`) | Sección fija en pantalla: un SUV dibujado con 5 puntos rojos (motor, frenos, neumáticos, electrónica, documentación). Cada tramo de scroll activa un punto, acerca el dibujo a esa zona y cambia el paso (01 / 05); las ruedas giran con el scroll. Al final, sello "Revisado y con garantía" y botón al stock. Sin movimiento o sin JS se ven los 5 pasos seguidos. | `index.html`, `js/app.js` |
 | Financiación (`#financiacion`) | Barras de precio, entrada y plazo; cuota orientativa y ejemplo representativo con TIN, TAE (con la comisión de apertura), importe total adeudado y precio total a plazos. | `js/financiacion.js` |
 | Tasación (`#tasacion`) | 4 pasos: matrícula o marca/modelo → año y km → estado (+ fotos opcionales) → contacto. Validación con avisos claros y resumen final. | `js/formularios.js` |
-| Quiénes somos (`#nosotros`) | Historia desde 1978, foto de la fachada y contadores. | `index.html` |
 | Opiniones (`#opiniones`) | Tres opiniones **de ejemplo, marcadas como "Ejemplo"**. | `index.html` |
 | Contacto (`#contacto`) | Dirección, teléfonos, WhatsApp, email, horario, mapa (abre OpenStreetMap) y formulario de cita. Botón flotante de WhatsApp. | `index.html`, `js/formularios.js` |
 | Legal | `aviso-legal.html`, `privacidad.html`, `cookies.html` (borradores). Casilla de privacidad obligatoria. Los formularios **no envían nada** en la demo y lo dicen en una línea pequeña. | |
@@ -47,8 +46,7 @@ solo en botones y detalles. Logotipos en `img/marca/` (`escudo-oscuro.webp` para
 `logo-claro.webp` para el pie oscuro), favicon y `img/og.jpg`.
 
 Movimiento con el scroll (sin librerías, en `js/app.js`): el hero se queda fijo y el resto sube como una
-cortina (solo en pantallas grandes); la revisión enciende sus 5 puntos uno a uno con una barra roja y la foto
-tiene parallax; "Quiénes somos" acerca la foto y cuenta las cifras despacio; los títulos grandes entran palabra
+cortina (solo en pantallas grandes); la revisión es una sección fija donde cada scroll activa una zona del coche; los títulos grandes entran palabra
 a palabra; las tarjetas del stock entran de una en una. Sin cursor propio ni botones magnéticos. Con "reducir
 movimiento" todo aparece sin animar.
 

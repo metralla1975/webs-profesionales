@@ -137,29 +137,41 @@
     titulos.forEach((h) => (h.classList.contains("hero__titulo") ? setTimeout(() => h.classList.add("visto"), 250) : iot.observe(h)));
   } else titulos.forEach((h) => h.classList.add("visto"));
 
-  /* ------------------------------------------------------------ scroll: cortina del hero, revisión, zoom de "quiénes somos" */
-  const hero = $(".hero"), revision = $("#revision"), nosotros = $("#nosotros");
-  const puntos = $$("#revision .revision__puntos li"), barra = $("#revision .revision__barra span");
+  /* ------------------------------------------------------------ scroll: cortina del hero y revisión por pasos */
+  const hero = $(".hero"), rev = $("#revision");
+  const pasos = $$("#rev-pasos .rev__paso"), pts = $$("#revision .hp");
+  const lienzo = $("#revision .rev__lienzo"), barra = $("#rev-barra"), num = $("#rev-num");
   const lim = (v) => Math.max(0, Math.min(1, v));
-  let esperando = false;
+  let esperando = false, paso = -1;
+  function irAPaso(i, p) {
+    if (i !== paso) {
+      paso = i;
+      pasos.forEach((el, k) => el.classList.toggle("activo", k === i));
+      pts.forEach((el, k) => {
+        el.classList.toggle("activo", k === i);
+        el.classList.toggle("hecho", k < i || i === pasos.length - 1);
+      });
+      num.textContent = "0" + Math.min(i + 1, 5);
+      const hp = pts[i];
+      lienzo.style.setProperty("--z", hp ? "1.4" : "1");
+      lienzo.style.setProperty("--ox", hp ? hp.dataset.ox : "50%");
+      lienzo.style.setProperty("--oy", hp ? hp.dataset.oy : "50%");
+    }
+    barra.style.transform = `scaleX(${p.toFixed(3)})`;
+    rev.style.setProperty("--rp", p.toFixed(3));
+  }
   function movimiento() {
     esperando = false;
     if (inicio.hidden) return;
-    const vh = window.innerHeight, y = window.scrollY;
+    const y = window.scrollY;
     if (hero) hero.style.setProperty("--hp", lim(y / (hero.offsetHeight * 0.85)).toFixed(3));
-    if (revision) {
-      const r = revision.getBoundingClientRect();
-      if (r.bottom > -vh && r.top < vh * 2) {
-        revision.style.setProperty("--py", ((r.top + r.height / 2 - vh / 2) * -0.14).toFixed(1) + "px");
-        const lista = $(".revision__puntos", revision).getBoundingClientRect();
-        const p = lim((vh * 0.8 - lista.top) / (vh * 0.45 + lista.height * 0.5));
-        barra.style.transform = `scaleX(${p.toFixed(3)})`;
-        puntos.forEach((li, i) => li.classList.toggle("on", p > (i + 0.35) / puntos.length));
+    if (rev) {
+      const r = $(".rev__pista", rev).getBoundingClientRect();
+      const alto = r.height - $(".rev__fijo", rev).offsetHeight;
+      if (r.top < window.innerHeight && r.bottom > 0 && alto > 0) {
+        const p = lim(-r.top / alto);
+        irAPaso(Math.min(pasos.length - 1, Math.floor(p * pasos.length)), p);
       }
-    }
-    if (nosotros) {
-      const r = nosotros.getBoundingClientRect();
-      if (r.bottom > 0 && r.top < vh) nosotros.style.setProperty("--zs", lim((vh - r.top) / (vh + r.height)).toFixed(3));
     }
   }
   if (!reducido) {
@@ -167,7 +179,7 @@
     window.addEventListener("scroll", pedir, { passive: true });
     window.addEventListener("resize", pedir);
     movimiento();
-  } else puntos.forEach((li) => li.classList.add("on"));
+  } else rev && rev.classList.add("sin-pin");
 
   const ioc = new IntersectionObserver((ents) => {
     ents.forEach((en) => {
