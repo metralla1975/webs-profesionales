@@ -793,23 +793,6 @@ input[type=range]::-moz-range-thumb { width: 18px; height: 18px; border-radius: 
 .revision::before { background: linear-gradient(90deg, rgba(8, 9, 11, .95), rgba(8, 9, 11, .7) 55%, rgba(8, 9, 11, .45)), linear-gradient(0deg, rgba(8, 9, 11, .9), rgba(8, 9, 11, 0) 55%); }
 .nosotros::before { background: linear-gradient(90deg, rgba(8, 9, 11, .92), rgba(8, 9, 11, .55) 65%, rgba(8, 9, 11, .3)), linear-gradient(0deg, rgba(8, 9, 11, .95), rgba(8, 9, 11, 0) 60%); }
 
-/* vídeo del hero: se reproduce una vez y se queda en el último fotograma */
-.hero__video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 60% 50%; opacity: 0; transition: opacity .9s ease; }
-.hero__video.listo { opacity: 1; }
-.hero__fondo::after {
-  background:
-    linear-gradient(90deg, rgba(8, 9, 11, .88) 0%, rgba(8, 9, 11, .55) 28%, rgba(8, 9, 11, 0) 52%),
-    linear-gradient(0deg, rgba(8, 9, 11, .9) 0%, rgba(8, 9, 11, 0) 28%),
-    linear-gradient(180deg, rgba(8, 9, 11, .5) 0%, rgba(8, 9, 11, 0) 20%);
-}
-@media (max-width: 640px) {
-  .hero__video { display: none; }
-  .hero__fondo img { object-position: 50% 30%; animation: none; }
-  .hero__fondo::after {
-    background: linear-gradient(0deg, rgba(8, 9, 11, .97) 0%, rgba(8, 9, 11, .85) 38%, rgba(8, 9, 11, 0) 68%), linear-gradient(180deg, rgba(8, 9, 11, .5) 0%, rgba(8, 9, 11, 0) 20%);
-  }
-}
-
 /* ================================================================ v6: animaciones con el scroll */
 /* 1 · el hero se queda quieto y el resto de la página sube por encima como una cortina
  * (solo en pantallas grandes: en móvil el hero es más alto que la pantalla y quedaría tapado) */
@@ -853,4 +836,17 @@ input[type=range]::-moz-range-thumb { width: 18px; height: 18px; border-radius: 
 }
 @media (max-width: 640px) {
   .revision__foto { transform: translate3d(0, calc(var(--py, 0px) * .5), 0) scale(1.12); }
+}
+
+.hero__fondo::after {
+  background:
+    linear-gradient(90deg, rgba(8, 9, 11, .88) 0%, rgba(8, 9, 11, .55) 28%, rgba(8, 9, 11, 0) 52%),
+    linear-gradient(0deg, rgba(8, 9, 11, .9) 0%, rgba(8, 9, 11, 0) 28%),
+    linear-gradient(180deg, rgba(8, 9, 11, .5) 0%, rgba(8, 9, 11, 0) 20%);
+}
+@media (max-width: 640px) {
+  .hero__fondo img { object-position: 50% 30%; animation: none; }
+  .hero__fondo::after {
+    background: linear-gradient(0deg, rgba(8, 9, 11, .97) 0%, rgba(8, 9, 11, .85) 38%, rgba(8, 9, 11, 0) 68%), linear-gradient(180deg, rgba(8, 9, 11, .5) 0%, rgba(8, 9, 11, 0) 20%);
+  }
 }
