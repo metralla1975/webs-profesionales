@@ -30,7 +30,7 @@ python3 herramientas/empaquetar.py   # → dist/huertas-demo.html (≈19 MB: fot
 
 | Sección | Qué hace | Archivos |
 |---------|----------|----------|
-| Portada (`#inicio`) | Foto a pantalla completa con el texto a la izquierda (mayúsculas finas + cursiva Instrument Serif), cabecera transparente que pasa a blanca al bajar, botones "Encontrar mi coche" y "Hacer el test", y barra inferior con "Descubre", cifras y "Ver el stock". Fondo: foto a pantalla completa (`img/escenas/hero-portada.webp`, 16:9) y versión vertical para móvil (`hero-portada-movil.webp`, 4:5). **Son provisionales**; sustituir por las imágenes de IA (prompts en `PROMPTS_IA.md`). | `index.html`, `img/escenas/` |
+| Portada (`#inicio`) | Foto a pantalla completa con el texto a la izquierda (mayúsculas finas + cursiva Instrument Serif), cabecera transparente que pasa a blanca al bajar, botones "Encontrar mi coche" y "Hacer el test", y barra inferior con "Descubre", cifras y "Ver el stock". Fondo: una sola imagen (`img/escenas/hero-portada.webp`, 2560×1430): un escaparate oscuro con un SUV rojo. En escritorio va a pantalla completa con el texto sobre la pared oscura; en tableta y móvil queda arriba (solo la ventana del coche) y el texto empieza debajo. Ver "Imagen de la portada". | `index.html`, `img/escenas/` |
 | Test (`#test`) | "¿Qué coche te encaja?": 4 preguntas (uso, plazas, cambio, prioridad). Puntúa cada coche del stock y enseña los 3 con más afinidad; desde ahí se ve el stock filtrado o se pasa al formulario de cita con la búsqueda ya escrita en el mensaje. | `js/test.js` |
 | Stock (`#coches`) | Los 26 vehículos reales en dos vistas (pestañas **Escaparate** / **Lista y filtros**). **Escaparate**: un coche grande (hoy recortado de su foto real; cuando lleguen, imagen de IA de perfil marcada como "Imagen ilustrativa"), con el modelo en gigante detrás; se elige con flechas, teclado, deslizando el dedo o con la tira de miniaturas, y con chips por tipo. Al cambiar de coche, el coche y el nombre entran y salen por lados contrarios y el fondo toma el tono del coche. Debajo: datos, precio (o "Precio a consultar"), "Ver ficha" y "Pedir cita". **Lista**: filtros en columna fija (en móvil, panel a pantalla completa): búsqueda, marca, tipo, cambio, combustible, etiqueta DGT, año, precio y km, con el número de coches de cada opción; orden; se muestran 6 y "Mostrar más". Las dos vistas comparten los filtros. | `data/coches.json`, `data/escaparate.json`, `js/stock.js`, `js/escaparate.js`, `img/coches/`, `img/escaparate/` |
 | Ficha (`#coche/<id>`) | Página propia de cada coche, enlazable y compatible con "atrás": galería en mosaico + visor a pantalla completa (teclado y deslizar), datos, resumen, equipamiento, historial, garantía, caja fija con precio/cuota, WhatsApp con el coche ya escrito, "Pedir cita" (llega al formulario con el coche elegido), compartir y coches parecidos. | `js/stock.js`, `js/app.js` |
@@ -82,6 +82,28 @@ python3 herramientas/kit_ia.py                 # dist/kit-imagenes-ia.zip: una c
 El kit da a la IA siempre lo mismo (imagen de referencia de estilo + las 2 fotos exteriores del coche + un único prompt) para que salgan idénticas en cámara,
 luz y fondo. `--origen` recorta cada imagen (o usa su transparencia si la trae), la marca como `"origen": "ia"` y deja como estaban los coches sin imagen. El color
 y los rasgos de cada coche están en `herramientas/kit_ia_rasgos.json`.
+
+## Imagen de la portada
+
+La portada usa **una sola imagen**, `img/escenas/hero-portada.webp`, que sale de `herramientas/fuentes/hero-showroom.jpg` (1024×572, generada con IA: escaparate oscuro,
+SUV rojo a la derecha y pared oscura a la izquierda para el texto):
+
+```bash
+python3 -m venv /tmp/sr && /tmp/sr/bin/pip install numpy pillow onnx onnxruntime          # una vez
+/tmp/sr/bin/python herramientas/hero_desde_imagen.py herramientas/fuentes/hero-showroom.jpg
+```
+
+Como el hero ocupa toda la pantalla y la imagen es pequeña, `hero_desde_imagen.py` la sube ×4 con Real-ESRGAN (`herramientas/subir_resolucion.py`: sin PyTorch ni
+tarjeta gráfica, unos 7 s; los pesos, 5 MB, se bajan solos a `/tmp/huertas-sr/` y no se suben al repositorio), la mezcla con una ampliación normal para que los brillos
+no queden "dibujados", le añade un grano muy fino (en un fondo casi negro el degradado limpio se comprime en bandas) y la guarda en WebP calidad 90 (≈ 130 KB; por debajo de 85
+se ven bloques en lo oscuro). Para cambiarla basta ejecutar lo mismo con otra imagen: el coche tiene que quedar entre el 49 % y el 94 % del ancho.
+
+Cómo se coloca (bloque "v9" del hero en `css/estilos.css`):
+
+- **Escritorio:** a pantalla completa. Un degradado apaga el borde de la pared y las franjas de luz que pasan por detrás del menú y del titular, y el titular baja de tamaño en
+  pantallas anchas para no pisar el coche. En ventanas casi cuadradas (iPad en horizontal) la foto se desplaza y se recorta algo la parte trasera del coche.
+- **Tableta y móvil (hasta 960 px):** la foto ocupa la parte de arriba, enseña solo la ventana del coche (`object-position`) y se funde con el negro; el texto empieza debajo.
+- **Aviso:** el coche de esta imagen parece un modelo concreto (se ve el emblema en la parrilla) y no es del stock. Para una imagen sin marca, el prompt A de `PROMPTS_IA.md` pide un coche genérico sin emblemas.
 
 ## Stock: de su web a `data/coches.json`
 

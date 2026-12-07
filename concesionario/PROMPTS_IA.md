@@ -2,10 +2,11 @@
 
 ## 0 · Imagen del hero (la que se ve al abrir la web)
 
-Dos archivos, en `img/escenas/`: `hero-portada.webp` (escritorio, **16:9**, mínimo 2560×1440) y
-`hero-portada-movil.webp` (móvil, **4:5**, 1080×1350). El texto va a la izquierda, así que el coche tiene que
-estar en la mitad derecha y la izquierda tiene que quedar oscura y limpia. Es una imagen ilustrativa de
-ambiente: no debe parecer un coche concreto del stock ni llevar marca.
+Un solo archivo, `img/escenas/hero-portada.webp` (**16:9**). Hoy es la imagen del showroom oscuro con el SUV rojo
+(`herramientas/fuentes/hero-showroom.jpg`, 1024×572). El texto va a la izquierda, así que el coche tiene que
+estar en la mitad derecha (entre el 49 % y el 94 % del ancho) y la izquierda tiene que quedar oscura y limpia. En
+móvil y tableta no hace falta otra versión: el CSS enseña solo la ventana donde está el coche. Es una imagen
+ilustrativa de ambiente: no debe parecer un coche concreto del stock ni llevar marca.
 
 **A · Showroom de noche (recomendado)**
 
@@ -34,17 +35,14 @@ Completely unbadged generic car design: no brand logos, no emblems, no text, no 
 characters, no watermarks.
 ```
 
-**Versión móvil (4:5):** el mismo prompt cambiando "ultra-wide 16:9" por "vertical 4:5 portrait" y la frase
-del espacio libre por: *"The car is in the lower half of the frame, centered; the upper half is dark and empty
-for text."*
-
-Consejos: genera 4–6 y elige la de reflejos más limpios; si sale algún logotipo o letras, bórralos con la
-herramienta de borrado del propio generador. Exporta en WebP (calidad 80): `cwebp -q 80 hero.png -o
-hero-portada.webp`. Si haces vídeo (Flow/Veo), el mismo prompt con "slow dolly-in, the car's headlights
-turn on, 8 seconds, seamless loop" sirve de fondo animado.
+**Para sustituir la imagen:** genera 4–6 y elige la de reflejos más limpios; si sale algún logotipo o letras, bórralos
+con la herramienta de borrado del propio generador. Después, `herramientas/hero_desde_imagen.py imagen.png` la
+amplía ×4 si es pequeña (los generadores suelen dar 1024–1344 px), le añade grano fino y la deja en
+`img/escenas/hero-portada.webp` (README, "Imagen de la portada"). Si haces vídeo (Flow/Veo), el mismo prompt con
+"slow dolly-in, the car's headlights turn on, 8 seconds, seamless loop" sirve de fondo animado.
 
 
-> **Diseño actual (claro):** ya no hay escenas al scroll; la portada usa una foto real. Estos vídeos son
+> **Diseño actual (claro):** ya no hay escenas al scroll; la portada usa una sola imagen (el showroom oscuro). Estos vídeos son
 > opcionales: el del hero puede ir de fondo, en bucle y sin sonido, en la foto de la portada. Lo de abajo
 > (fotogramas, `data-fotogramas`, `puntos.json`) es de la versión anterior y se deja como referencia.
 

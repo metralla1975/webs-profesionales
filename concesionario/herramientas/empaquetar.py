@@ -60,7 +60,7 @@ js = "\n;\n".join([
 html = re.sub(r'<link rel="(preload|stylesheet)"[^>]*>\n?', "", html)
 html = re.sub(r'<script src="[^"]+" defer></script>\n?', "", html)
 for f in ("img/marca/logo-claro.webp", "img/marca/escudo-oscuro.webp", "img/favicon.png", "img/apple-touch-icon.png",
-          "img/escenas/hero-portada.webp", "img/escenas/hero-portada-movil.webp", "img/marca/escudo.webp",
+          "img/escenas/hero-portada.webp", "img/marca/escudo.webp",
           "img/coches/kia-xceed-2024-4712/01.webp"):
     html = html.replace(f'"{f}"', f'"{datos_uri(R / f)}"')
 html = html.replace("</head>", f"<style>\n{css}\n</style>\n</head>", 1)
