@@ -1,9 +1,9 @@
 # Huertas Premium Cars · propuesta de web
 
 Propuesta de diseño para enseñar a **Huertas Premium Cars** (compraventa de coches de ocasión en Cañete de
-las Torres, Córdoba). HTML, CSS y JS sin compilación. El stock, las fotos y el logotipo se han tomado de su
-web actual (huertaspremiumcars.com); las escenas del principio se reproducen como secuencias de fotogramas
-controladas por el scroll.
+las Torres, Córdoba). HTML, CSS y JS sin compilación ni librerías. El stock, las fotos y el logotipo se
+han tomado de su web actual (huertaspremiumcars.com). Diseño claro y sobrio, al estilo de los portales de
+coches profesionales: fondo blanco, rojo solo en botones y detalles, una sola familia tipográfica.
 
 > **Aviso visible en la demo:** "Propuesta de diseño · No es la web oficial de Huertas Premium Cars"
 > (barra superior y pie). Quitarlo solo cuando el cliente apruebe la web. No publicar en abierto hasta
@@ -17,29 +17,37 @@ python3 -m http.server 8080
 # abrir http://localhost:8080
 ```
 
-No hace falta instalar nada: GSAP 3 + ScrollTrigger y Lenis están en `vendor/`, y las tipografías
-(Unbounded, Manrope e Instrument Serif, licencia OFL) en `fonts/`. La web no carga nada de terceros ni usa cookies.
+No hace falta instalar nada: las tipografías (Inter Tight para titulares e Inter para texto, licencia
+OFL) están en `fonts/`. La web no carga nada de terceros ni usa cookies.
+
+Para enseñarla sin servidor (un solo archivo que se abre con doble clic o se manda por correo):
+
+```bash
+python3 herramientas/empaquetar.py   # → dist/huertas-demo.html (≈7 MB, fotos a 540 px incrustadas)
+```
 
 ## Qué hay en cada sección
 
-| # | Sección | Qué hace | Archivos |
-|---|---------|----------|----------|
-| — | Carga | Logotipo y barra de progreso; abre la web cuando la primera escena lleva un 35 % (o a los 7 s). | `js/app.js` |
-| 1 | Hero (`#inicio`) | Escena fijada al scroll con título animado por palabras y botones "Ver coches" / "Tasar mi coche", y dos mensajes que entran y salen. **Ahora:** foto real de su fachada con un acercamiento lento. **Con el vídeo de IA:** secuencia de 160 fotogramas. | `img/escenas/hero.webp`, `frames/hero/` |
-| 2 | Revisado de verdad (`#revision`) | Etiquetas Motor, Frenos, Neumáticos, Batería y Electrónica que aparecen y se marcan con check, contador 0→150 y cierre "Revisión de 150 puntos". **Ahora:** foto real de un salpicadero y etiquetas en columna. **Con vídeo:** las etiquetas siguen al coche (`puntos.json`). | `img/escenas/revision.webp`, `frames/revision/` |
-| 3 | Stock (`#coches`) | Los 26 vehículos reales. Filtros (marca, año, km, tipo, cambio, etiqueta DGT; el de precio y combustible se ocultan solos si no aportan) y orden. Tarjetas con foto, "Consultar precio" o precio y cuota, y chips. Ficha con galería (flechas, miniaturas, deslizar en móvil), resumen, equipamiento, historial, garantía, WhatsApp con el coche ya escrito y "Reservar visita". El giro 360° aparece solo en los coches que lo tengan. | `data/coches.json`, `js/stock.js`, `img/coches/` |
-| 4 | Financiación (`#financiacion`) | Barras de precio, entrada y plazo; cuota orientativa y ejemplo representativo con TIN, TAE (con la comisión de apertura), importe total adeudado y precio total a plazos. | `js/financiacion.js` |
-| 5 | Tasación (`#tasacion`) | 4 pasos con barra de progreso: matrícula o marca/modelo → año y km → estado (+ fotos opcionales) → contacto. Validación con avisos claros, resumen final y "te llamamos en 24 h". | `js/formularios.js` |
-| 6 | Garantía y confianza (`#garantia`) | Lo que ya dicen en su web: 12 meses de garantía, kilometraje certificado, envío a toda España, único propietario. Contadores (47 años, nº de coches en stock, 150 puntos, 12 meses) y opiniones **de ejemplo marcadas como "Ejemplo"**. | `index.html` |
-| 7 | Contacto (`#contacto`) | Mapa (ilustración que abre OpenStreetMap), horario, dos teléfonos, WhatsApp, email y formulario de cita. Botón flotante de WhatsApp en móvil. | `index.html`, `js/formularios.js` |
-| — | Legal | `aviso-legal.html`, `privacidad.html`, `cookies.html` (borradores). Casilla de privacidad obligatoria. Los formularios **no envían nada** en la demo y lo dicen en una línea pequeña. | |
+| Sección | Qué hace | Archivos |
+|---------|----------|----------|
+| Portada (`#inicio`) | Titular, buscador (marca, tipo, año; el botón dice cuántos coches hay: "Ver 11 coches"), datos clave y foto real de su exposición. Debajo, franja de confianza: 12 meses de garantía, km certificado, único propietario, envío a toda España. | `index.html`, `img/escenas/portada.webp` |
+| Tipos (`#tipos`) | Turismos, SUV y 4×4, Todoterrenos y Furgonetas con su número de coches; cada uno filtra el stock. | `js/stock.js` |
+| Stock (`#coches`) | Los 26 vehículos reales. Filtros en columna fija (en móvil, panel a pantalla completa con "Ver N vehículos"): búsqueda, marca, tipo, cambio, combustible, etiqueta DGT, año, precio y km, con el número de coches de cada opción. Orden. Se muestran 9 y "Mostrar más". | `data/coches.json`, `js/stock.js`, `img/coches/` |
+| Ficha (`#coche/<id>`) | Página propia de cada coche, enlazable y compatible con "atrás": galería en mosaico + visor a pantalla completa (teclado y deslizar), datos, resumen, equipamiento, historial, garantía, caja fija con precio/cuota, WhatsApp con el coche ya escrito, "Pedir cita" (llega al formulario con el coche elegido), compartir y coches parecidos. | `js/stock.js`, `js/app.js` |
+| Revisión (`#revision`) | Lo que se revisa antes de entregar (motor, frenos, neumáticos, batería, documentación). | `index.html` |
+| Financiación (`#financiacion`) | Barras de precio, entrada y plazo; cuota orientativa y ejemplo representativo con TIN, TAE (con la comisión de apertura), importe total adeudado y precio total a plazos. | `js/financiacion.js` |
+| Tasación (`#tasacion`) | 4 pasos: matrícula o marca/modelo → año y km → estado (+ fotos opcionales) → contacto. Validación con avisos claros y resumen final. | `js/formularios.js` |
+| Quiénes somos (`#nosotros`) | Historia desde 1978, foto de la fachada y contadores. | `index.html` |
+| Opiniones (`#opiniones`) | Tres opiniones **de ejemplo, marcadas como "Ejemplo"**. | `index.html` |
+| Contacto (`#contacto`) | Dirección, teléfonos, WhatsApp, email, horario, mapa (abre OpenStreetMap) y formulario de cita. Botón flotante de WhatsApp. | `index.html`, `js/formularios.js` |
+| Legal | `aviso-legal.html`, `privacidad.html`, `cookies.html` (borradores). Casilla de privacidad obligatoria. Los formularios **no envían nada** en la demo y lo dicen en una línea pequeña. | |
 
-Identidad: grafito #0E0F12 + rojo del logotipo #E31E25 (para texto sobre oscuro, #FF5A5F, que cumple
-contraste AA). Logotipos en `img/marca/` (`logo-claro.webp` es su logo con las letras pasadas a blanco
-para fondo oscuro; `logo-oscuro.webp` el original; `escudo.webp` el emblema), favicon y `img/og.jpg`.
+Identidad: blanco y gris piedra (#F5F5F2), texto casi negro (#121315) y el rojo del logotipo (#D71920)
+solo en botones y detalles. Logotipos en `img/marca/` (`escudo-oscuro.webp` para la cabecera clara,
+`logo-claro.webp` para el pie oscuro), favicon y `img/og.jpg`.
 
-Detalles: cursor propio solo con ratón, botones magnéticos y subrayados animados. En móvil no hay cursor
-ni efectos magnéticos. Con "reducir movimiento" no hay escenas fijadas y todo sigue funcionando.
+Movimiento: solo apariciones suaves al bajar y contadores; sin cursor propio, botones magnéticos ni
+escenas fijadas al scroll. Con "reducir movimiento" no hay animaciones.
 
 SEO: título y descripción por sección, Open Graph, datos estructurados `AutoDealer` y `Car` generados
 desde `coches.json` (sin `price` cuando el precio es "Consultar").
@@ -74,21 +82,15 @@ Campos de cada coche: `id` (carpeta de fotos), `ref` (id del producto en su web;
 `historial{}`, `garantia_meses`, `fotos`, `giro360`, `origen_url`. Opcional: `alta` ("AAAA-MM-DD", pone
 "Recién llegado" 7 días). Las condiciones de la cuota están en `"financiacion"`.
 
-## Hero y revisión con vídeo de IA
+## Vídeo de IA (opcional)
 
-Prompts en `PROMPTS_IA.md`. Con el vídeo hecho:
-
-```bash
-bash herramientas/video_a_fotogramas.sh hero.mp4 frames/hero          # 160 fotogramas 001…160.webp
-bash herramientas/video_a_fotogramas.sh revision.mp4 frames/revision
-```
-
-y en `index.html` añadir `data-fotogramas` al `<canvas id="canvas-hero">` (o `canvas-revision`). Sin
-ese atributo la escena usa la foto fija y no pide fotogramas. Para la revisión con vídeo hace falta
-`frames/revision/puntos.json` con la posición de cada etiqueta (lo genera `revision.py` en Blender; con un
-vídeo de IA se marca a mano).
+Prompts en `PROMPTS_IA.md`. El diseño actual no lo necesita: la portada usa una foto real. Si se hace el
+vídeo, puede ir de fondo en la foto de la portada (`<video muted autoplay loop playsinline>` con la foto
+como `poster`). `herramientas/video_a_fotogramas.sh` sigue disponible para sacar fotogramas WebP.
 
 ## Alternativa: renderizar el 3D con Blender
+
+(De la versión anterior con escenas al scroll; el diseño actual no usa los fotogramas.)
 
 La vía principal para el hero y la revisión es el vídeo de IA (arriba). Los scripts de Blender siguen
 sirviendo de alternativa; el rótulo de la nave ya dice "HUERTAS PREMIUM CARS" y el acento es el rojo de la
@@ -156,9 +158,7 @@ de Poly Haven (`blender/ph/`) no se suben a git; sí los scripts y los WebP.
 | Logotipos, fotos de los vehículos y textos de los anuncios | huertaspremiumcars.com (del cliente) | Del cliente; usados solo para esta propuesta |
 | Escenas 3D (alternativa) | Modeladas por código en `blender/` | Del proyecto |
 | HDRI, texturas y modelos de Poly Haven (solo para el 3D) | Poly Haven | CC0 |
-| Tipografías Unbounded (titulares), Manrope (texto) e Instrument Serif cursiva (palabras destacadas) | Fontsource (Google Fonts) | SIL OFL 1.1 (`fonts/OFL-*.txt`) |
-| GSAP 3 + ScrollTrigger | gsap.com | Licencia estándar de GSAP, uso gratuito |
-| Lenis | darkroom.engineering | MIT |
+| Tipografías Inter Tight (titulares) e Inter (texto) | Fontsource (Google Fonts) | SIL OFL 1.1 (`fonts/OFL-*.txt`) |
 
 ## Pendiente de confirmar con el cliente
 
@@ -167,7 +167,7 @@ de Poly Haven (`blender/ph/`) no se suben a git; sí los scripts y los WebP.
 - **Precios:** todos los anuncios dicen "Consultar" (salvo el Discovery Sport). ¿Quieren publicarlos?
   La web ya está preparada para enseñar precio y cuota.
 - **Etiqueta DGT** de cada coche (ahora estimada).
-- "Revisión de 150 puntos": su web habla de "exhaustiva revisión mecánica", no de un número de puntos.
+- Revisión: su web habla de "exhaustiva revisión mecánica"; la demo no da un número de puntos.
 - Tasación en 24 h y "puedes dejarlo como parte del pago": confirmar que lo ofrecen.
 - Condiciones de financiación (TIN 7,99 %, comisión 3 %, 84 meses): son de ejemplo.
 - Horario de fin de semana (su web dice "con cita concertada" para sábado y domingo).
@@ -176,7 +176,7 @@ de Poly Haven (`blender/ph/`) no se suben a git; sí los scripts y los WebP.
 
 ## Pendiente para la versión final
 
-- [ ] Vídeos de IA del hero y la revisión (o fotos/vídeo propios de la nave y del taller).
+- [ ] Fotos propias sin marca de agua (exposición, taller) y, si se quiere, vídeo de fondo en la portada.
 - [ ] Opiniones reales y verificadas (por ejemplo, de Google), con permiso, y quitar las de ejemplo.
 - [ ] Conectar los formularios a su email o a un servicio de envío, con antispam, y quitar la línea
       "Demo: este formulario no envía ningún dato".

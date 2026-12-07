@@ -2,10 +2,9 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Huertas Premium Cars · Coches de ocasión revisados en Cañete de las Torres (Córdoba)</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Huertas Premium Cars · Coches de ocasión revisados en Córdoba</title>
 <meta name="description" content="Compraventa de coches de ocasión desde 1978 en Cañete de las Torres (Córdoba): vehículos revisados, kilómetros certificados, 12 meses de garantía y financiación a medida.">
-<meta name="theme-color" content="#0E0F12">
 <link rel="canonical" href="https://huertaspremiumcars.com/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_ES">
@@ -18,13 +17,11 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="img/favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
-<meta name="theme-color" content="#0e0f12">
-<link rel="preload" href="fonts/unbounded-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/manrope-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/instrument-serif-italic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="img/escenas/hero.webp" as="image">
-<link rel="stylesheet" href="vendor/lenis.css">
+<meta name="theme-color" content="#ffffff">
+<link rel="preload" href="fonts/inter-tight-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/estilos.css">
+<script>document.documentElement.classList.add("js")</script>
 <!-- Datos estructurados: concesionario -->
 <script type="application/ld+json" id="ld-concesionario">
 {
@@ -884,231 +881,235 @@
 ]
 </script>
 </head>
-<body class="cargando">
+<body>
 <a class="saltar" href="#principal">Saltar al contenido</a>
 
-<!-- Pantalla de carga -->
-<div class="carga" id="carga" role="status" aria-live="polite">
-  <div class="carga__marca">
-    <img class="carga__logo" src="img/marca/logo-claro.webp" alt="Huertas Premium Cars" width="640" height="515">
-  </div>
-  <div class="carga__barra"><span id="carga-progreso"></span></div>
-  <p class="carga__texto"><span id="carga-pct">0</span>&nbsp;% · Preparando la exposición</p>
-</div>
-
-<!-- Aviso de propuesta -->
 <div class="propuesta" role="note">Propuesta de diseño · No es la web oficial de Huertas Premium Cars</div>
 
 <header class="cabecera" id="cabecera">
-  <a class="marca" href="#inicio" data-offset="0" aria-label="Huertas Premium Cars, ir al inicio">
-    <img class="marca__escudo" src="img/marca/escudo.webp" alt="" width="266" height="309">
-    <span class="marca__texto">Huertas <b>Premium Cars</b></span>
-  </a>
-  <nav class="nav" id="nav" aria-label="Principal">
-    <ul>
-      <li><a class="enlace" href="#coches" data-offset="72">Coches</a></li>
-      <li><a class="enlace" href="#revision" data-offset="0">Revisión</a></li>
-      <li><a class="enlace" href="#financiacion" data-offset="72">Financiación</a></li>
-      <li><a class="enlace" href="#tasacion" data-offset="72">Tasación</a></li>
-      <li><a class="enlace" href="#garantia" data-offset="72">Garantía</a></li>
-      <li><a class="enlace" href="#contacto" data-offset="72">Contacto</a></li>
-    </ul>
-  </nav>
-  <a class="cabecera__tel magnetico" href="tel:+34608174961"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg><span>608 174 961</span></a>
-  <button class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="nav" aria-label="Abrir menú"><span></span><span></span></button>
+  <div class="cabecera__in">
+    <a class="marca" href="#inicio" aria-label="Huertas Premium Cars, ir al inicio">
+      <img class="marca__escudo" src="img/marca/escudo-oscuro.webp" alt="" width="266" height="309">
+      <span class="marca__texto">Huertas<small>Premium Cars</small></span>
+    </a>
+    <nav class="nav" id="nav" aria-label="Principal">
+      <ul>
+        <li><a href="#coches">Coches</a></li>
+        <li><a href="#financiacion">Financiación</a></li>
+        <li><a href="#tasacion">Tasación</a></li>
+        <li><a href="#nosotros">Quiénes somos</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+      </ul>
+    </nav>
+    <div class="cabecera__acciones">
+      <a class="cabecera__tel" href="tel:+34608174961"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h3l2 5-2.5 1.5a11 11 0 0 0 6 6L15 14l5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><span>608 174 961</span></a>
+      <a class="btn btn--negro btn--peq" href="#contacto">Pedir cita</a>
+      <button class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="nav" aria-label="Abrir menú"><span></span><span></span></button>
+    </div>
+  </div>
 </header>
 
 <main id="principal">
 
-<!-- 1 · HERO -->
-<section class="escena escena--hero" id="inicio" data-seo-title="Huertas Premium Cars · Coches de ocasión revisados en Cañete de las Torres (Córdoba)" data-seo-desc="Compraventa de coches de ocasión desde 1978: revisados, con kilómetros certificados, 12 meses de garantía y financiación a medida.">
-  <div class="escena__fija">
-    <canvas class="escena__canvas" id="canvas-hero" aria-hidden="true"></canvas>
-    <div class="escena__velo"></div>
-    <div class="hero__texto capa" data-capa="titulo">
-      <p class="kicker">Coches de ocasión · Córdoba</p>
-      <h1 class="titulo-xl palabras">Coches de segunda mano que salen <span class="acento">como el primer día.</span></h1>
-      <p class="hero__sub">Revisados a fondo, con kilómetros certificados, 12 meses de garantía y financiación a medida.</p>
-      <div class="botones">
-        <a class="btn btn--primario magnetico" href="#coches" data-offset="72">Ver coches</a>
-        <a class="btn btn--secundario magnetico" href="#tasacion" data-offset="72">Tasar mi coche</a>
-      </div>
+<!-- ================================================================ INICIO -->
+<div class="vista" id="vista-inicio">
+
+<section class="portada" id="inicio" data-seo-title="Huertas Premium Cars · Coches de ocasión revisados en Córdoba">
+  <div class="contenedor portada__grid">
+    <div class="portada__texto">
+      <p class="antetitulo">Compraventa de vehículos de ocasión desde 1978</p>
+      <h1 class="titulo-1">Coches de ocasión revisados, con 12 meses de garantía.</h1>
+      <p class="portada__sub">Turismos, SUV, 4x4 y furgonetas en Cañete de las Torres (Córdoba). Kilómetros certificados, financiación a medida y envío a toda España.</p>
+      <form class="buscador" id="buscador" role="search" aria-label="Buscar coches">
+        <label class="buscador__campo">Marca
+          <select id="b-marca"><option value="">Todas las marcas</option></select>
+        </label>
+        <label class="buscador__campo">Tipo
+          <select id="b-tipo"><option value="">Todos los tipos</option></select>
+        </label>
+        <label class="buscador__campo">Año desde
+          <select id="b-anio"><option value="">Cualquiera</option></select>
+        </label>
+        <button class="btn btn--rojo buscador__btn" type="submit" id="b-ir">Ver coches</button>
+      </form>
+      <ul class="portada__datos">
+        <li><b>47</b> años de experiencia</li>
+        <li><b id="dato-stock">26</b> vehículos en stock</li>
+        <li><b>12</b> meses de garantía</li>
+      </ul>
     </div>
-    <div class="hero__dato capa" data-capa="dato1" aria-hidden="true">
-      <p class="titulo-l">Desde 1978<br><span class="acento">vendiendo coches</span> de confianza.</p>
-    </div>
-    <div class="hero__dato hero__dato--der capa" data-capa="dato2" aria-hidden="true">
-      <p class="titulo-l">Único propietario, nacionales<br>y <span class="acento">listos para entregar.</span></p>
-    </div>
-    <div class="hero__fin capa" data-capa="fin">
-      <p class="kicker">Te atendemos con cita, también en fin de semana</p>
-      <a class="btn btn--primario magnetico" href="#coches" data-offset="72">Ver el stock disponible</a>
-    </div>
-    <div class="desliza" aria-hidden="true"><span></span>Desliza</div>
+    <figure class="portada__foto">
+      <img src="img/escenas/portada.webp" alt="Exposición de Huertas Premium Cars en Cañete de las Torres" width="1080" height="1080" fetchpriority="high">
+      <figcaption class="portada__nota"><span class="punto-verde" aria-hidden="true"></span>Atendemos con cita, también en fin de semana</figcaption>
+    </figure>
   </div>
 </section>
 
-<!-- 2 · REVISIÓN -->
-<section class="escena escena--revision" id="revision" data-seo-title="Revisión antes de la entrega · Huertas Premium Cars" data-seo-desc="Todos los vehículos pasan una revisión mecánica exhaustiva antes de la entrega: motor, frenos, neumáticos, batería y electrónica.">
-  <div class="escena__fija">
-    <canvas class="escena__canvas" id="canvas-revision" aria-hidden="true"></canvas>
-    <div class="escena__velo escena__velo--izq"></div>
-    <div class="rev__intro capa" data-capa="intro">
-      <p class="kicker">Revisado de verdad</p>
-      <h2 class="titulo-l">Antes de entregarlo, lo revisamos <span class="acento">a fondo.</span></h2>
-      <p>Nada de “revisado” en un cartel. Lo miramos por dentro, pieza a pieza.</p>
-    </div>
-    <div class="rev__rayos capa" data-capa="rayos" aria-hidden="true">
-      <p class="titulo-m">Punto por punto:<br><span class="cian">cada sistema, uno a uno.</span></p>
-    </div>
-    <ol class="rev__etiquetas" id="rev-etiquetas" aria-label="Sistemas revisados"></ol>
-    <div class="rev__contador capa" data-capa="contador" aria-hidden="true">
-      <span class="rev__num" id="rev-num">0</span><span class="rev__de">/150 puntos</span>
-    </div>
-    <div class="rev__fin capa" data-capa="fin">
-      <h2 class="titulo-xl">Revisión de <span class="acento">150 puntos</span></h2>
-      <p>Exhaustiva revisión mecánica antes de la entrega.</p>
-    </div>
-  </div>
+<section class="confianza" aria-label="Por qué comprar aquí">
+  <ul class="contenedor confianza__lista">
+    <li data-aparece>
+      <svg class="ico ico--l" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 5 6v5c0 4.5 3 8.3 7 10 4-1.7 7-5.5 7-10V6z"/><path d="m9 12 2 2 4-4"/></svg>
+      <div><h3>12 meses de garantía</h3><p>Incluida en todos nuestros vehículos.</p></div>
+    </li>
+    <li data-aparece>
+      <svg class="ico ico--l" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17a8 8 0 1 1 16 0"/><path d="m12 17 4-5"/></svg>
+      <div><h3>Kilometraje certificado</h3><p>Garantizado y verificado en cada coche.</p></div>
+    </li>
+    <li data-aparece>
+      <svg class="ico ico--l" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
+      <div><h3>Único propietario</h3><p>Nacionales y con historial transparente.</p></div>
+    </li>
+    <li data-aparece>
+      <svg class="ico ico--l" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7z"/><circle cx="7" cy="18" r="1.8"/><circle cx="17" cy="18" r="1.8"/></svg>
+      <div><h3>Envío a toda España</h3><p>Con todos los trámites hechos.</p></div>
+    </li>
+  </ul>
 </section>
 
-<!-- 3 · STOCK -->
-<section class="seccion" id="coches" data-seo-title="Coches de ocasión en stock · Huertas Premium Cars" data-seo-desc="Turismos, SUV, 4x4 y furgonetas de ocasión. Filtra por marca, tipo, kilómetros, año, cambio y etiqueta DGT. Todos con 12 meses de garantía.">
+<section class="seccion" id="tipos" aria-labelledby="tipos-titulo">
   <div class="contenedor">
-    <header class="seccion__cab">
-      <p class="kicker">Stock disponible</p>
-      <h2 class="titulo-l">Elige el <span class="acento">tuyo.</span></h2>
-      <p class="seccion__intro">Turismos, SUV, 4x4 y furgonetas. Todos revisados, con 12 meses de garantía y envío a toda España.</p>
+    <header class="seccion__cab seccion__cab--fila">
+      <div>
+        <p class="antetitulo">Explora el stock</p>
+        <h2 class="titulo-2" id="tipos-titulo">¿Qué tipo de vehículo buscas?</h2>
+      </div>
+      <a class="enlace-flecha" href="#coches">Ver todo el stock</a>
     </header>
-    <form class="filtros" id="filtros" aria-label="Filtros del stock" onsubmit="return false">
-      <div class="filtros__fila">
-        <label class="campo campo--mini">Marca
-          <select id="f-marca" name="marca"><option value="">Todas</option></select>
-        </label>
-        <label class="campo campo--mini">Año desde
-          <select id="f-anio" name="anio"><option value="">Cualquiera</option></select>
-        </label>
-        <label class="campo campo--rango" id="f-precio-campo">Precio hasta <output id="o-precio" for="f-precio">—</output>
-          <input type="range" id="f-precio" name="precio" min="0" max="0" step="500">
-        </label>
-        <label class="campo campo--rango">Kilómetros hasta <output id="o-km" for="f-km">—</output>
-          <input type="range" id="f-km" name="km" min="0" max="0" step="5000">
-        </label>
-        <label class="campo campo--mini">Ordenar por
-          <select id="f-orden" name="orden">
-            <option value="novedad">Novedad</option>
-            <option value="precio-asc">Precio: de menor a mayor</option>
-            <option value="precio-desc">Precio: de mayor a menor</option>
-            <option value="km-asc">Kilómetros: menos primero</option>
-          </select>
-        </label>
-      </div>
-      <div class="filtros__fila filtros__fila--chips">
-        <fieldset class="chips" id="f-categoria"><legend>Tipo</legend></fieldset>
-        <fieldset class="chips" id="f-combustible"><legend>Combustible</legend></fieldset>
-        <fieldset class="chips" id="f-cambio"><legend>Cambio</legend></fieldset>
-        <fieldset class="chips" id="f-etiqueta"><legend>Etiqueta DGT <small>(estimada)</small></legend></fieldset>
-        <button type="button" class="btn btn--texto" id="f-limpiar">Limpiar filtros</button>
-      </div>
-    </form>
-    <p class="stock__resumen" id="stock-resumen" aria-live="polite"></p>
-    <ul class="rejilla" id="rejilla"></ul>
-    <p class="nota">Vehículos y fotos de huertaspremiumcars.com. Precio: consultar, salvo que se indique. Cuota orientativa con entrada 0 € a 84 meses; consulta el <a href="#financiacion" data-offset="72">ejemplo representativo</a>. La etiqueta DGT se estima por combustible y año: confírmala con nosotros.</p>
+    <ul class="tipos" id="tipos-lista"></ul>
   </div>
 </section>
 
-<!-- Ficha de coche -->
-<dialog class="ficha" id="ficha" aria-labelledby="ficha-titulo">
-  <div class="ficha__caja">
-    <button class="ficha__cerrar" id="ficha-cerrar" aria-label="Cerrar ficha">×</button>
-    <div class="ficha__media">
-      <div class="ficha__modos" id="ficha-modos" role="tablist" aria-label="Tipo de vista">
-        <button role="tab" aria-selected="true" data-modo="galeria" id="tab-galeria">Fotos</button>
-        <button role="tab" aria-selected="false" data-modo="giro" id="tab-giro">360°</button>
+<section class="seccion seccion--gris" id="coches" data-seo-title="Coches de ocasión en stock · Huertas Premium Cars" aria-labelledby="coches-titulo">
+  <div class="contenedor">
+    <header class="seccion__cab seccion__cab--fila">
+      <div>
+        <p class="antetitulo">Stock disponible</p>
+        <h2 class="titulo-2" id="coches-titulo">Nuestros coches</h2>
       </div>
-      <div class="ficha__galeria" id="ficha-galeria">
-        <img id="ficha-foto" alt="" width="1080" height="1080">
-        <button class="ficha__flecha ficha__flecha--izq" id="foto-ant" aria-label="Foto anterior">‹</button>
-        <button class="ficha__flecha ficha__flecha--der" id="foto-sig" aria-label="Foto siguiente">›</button>
-        <ul class="ficha__miniaturas" id="ficha-minis"></ul>
-      </div>
-      <div class="ficha__giro" id="ficha-giro" hidden>
-        <div class="giro" id="giro" tabindex="0" role="img" aria-label="Vista 360°: arrastra o usa las flechas para girar el coche" data-cursor="Arrastra">
-          <img id="giro-img" alt="" draggable="false" width="1000" height="667">
-          <p class="giro__ayuda"><span aria-hidden="true">⟲</span> Arrastra para girar</p>
-          <div class="giro__carga" id="giro-carga"><span></span></div>
+    </header>
+    <div class="stock">
+      <aside class="filtros" id="filtros-panel" aria-label="Filtros">
+        <div class="filtros__cab">
+          <h3>Filtros</h3>
+          <button type="button" class="enlace-boton" id="f-limpiar">Limpiar</button>
+          <button type="button" class="filtros__cerrar" id="f-cerrar" aria-label="Cerrar filtros">×</button>
         </div>
+        <form id="filtros" onsubmit="return false">
+          <label class="campo">Buscar
+            <input type="search" id="f-texto" placeholder="Modelo, versión…" autocomplete="off">
+          </label>
+          <label class="campo">Marca
+            <select id="f-marca"><option value="">Todas</option></select>
+          </label>
+          <fieldset class="grupo" id="f-categoria"><legend>Tipo</legend></fieldset>
+          <label class="campo">Año desde
+            <select id="f-anio"><option value="">Cualquiera</option></select>
+          </label>
+          <label class="campo campo--rango" id="f-precio-campo">Precio hasta <output id="o-precio"></output>
+            <input type="range" id="f-precio" min="0" max="0" step="500">
+          </label>
+          <label class="campo campo--rango">Kilómetros hasta <output id="o-km"></output>
+            <input type="range" id="f-km" min="0" max="0" step="5000">
+          </label>
+          <fieldset class="grupo" id="f-cambio"><legend>Cambio</legend></fieldset>
+          <fieldset class="grupo" id="f-combustible"><legend>Combustible</legend></fieldset>
+          <fieldset class="grupo" id="f-etiqueta"><legend>Etiqueta DGT <small>(estimada)</small></legend></fieldset>
+        </form>
+        <button type="button" class="btn btn--negro filtros__ver" id="f-ver">Ver coches</button>
+      </aside>
+      <div class="stock__res">
+        <div class="stock__barra">
+          <p class="stock__resumen" id="stock-resumen" aria-live="polite"></p>
+          <button type="button" class="btn btn--borde btn--peq stock__filtrar" id="f-abrir"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg>Filtros</button>
+          <label class="ordenar"><span class="ordenar__txt">Ordenar</span>
+            <select id="f-orden">
+              <option value="novedad">Más recientes</option>
+              <option value="precio-asc">Precio: menor primero</option>
+              <option value="precio-desc">Precio: mayor primero</option>
+              <option value="km-asc">Menos kilómetros</option>
+              <option value="anio-desc">Más nuevos</option>
+            </select>
+          </label>
+        </div>
+        <ul class="rejilla" id="rejilla"></ul>
+        <div class="stock__mas" id="stock-mas" hidden><button type="button" class="btn btn--borde" id="f-mas"></button></div>
+        <p class="nota">Vehículos y fotos de huertaspremiumcars.com. Precio a consultar salvo que se indique. La etiqueta DGT se estima por combustible y año.</p>
       </div>
-    </div>
-    <div class="ficha__info">
-      <p class="kicker" id="ficha-kicker"></p>
-      <h2 class="titulo-m" id="ficha-titulo"></h2>
-      <p class="ficha__version" id="ficha-version"></p>
-      <div class="ficha__precios">
-        <p><span class="precio" id="ficha-precio"></span><small id="ficha-precio-nota">al contado</small></p>
-        <p id="ficha-cuota-caja"><span class="cuota" id="ficha-cuota"></span><small>financiado*</small></p>
-      </div>
-      <ul class="chips-info" id="ficha-chips"></ul>
-      <div class="ficha__acciones">
-        <a class="btn btn--whatsapp magnetico" id="ficha-wa" target="_blank" rel="noopener">WhatsApp</a>
-        <a class="btn btn--primario magnetico" id="ficha-visita" href="#contacto" data-offset="72">Reservar visita</a>
-      </div>
-      <p class="ficha__resumen" id="ficha-resumen"></p>
-      <details open><summary>Equipamiento destacado</summary><ul class="lista-check" id="ficha-equipo"></ul></details>
-      <details><summary>Historial</summary><dl class="datos" id="ficha-historial"></dl></details>
-      <details><summary>Garantía</summary><p id="ficha-garantia"></p></details>
-      <p class="nota">*Cuota orientativa: entrada 0 €, 84 meses. Ver ejemplo representativo en Financiación.</p>
     </div>
   </div>
-</dialog>
+</section>
 
-<!-- 4 · FINANCIACIÓN -->
-<section class="seccion seccion--clara" id="financiacion" data-seo-title="Financiación a medida · Huertas Premium Cars" data-seo-desc="Calcula la cuota orientativa de tu coche de ocasión. Financiación flexible y con aprobación rápida.">
-  <div class="contenedor dos-col">
-    <header class="seccion__cab">
-      <p class="kicker">Financiación a medida</p>
-      <h2 class="titulo-l">Calcula tu cuota en <span class="acento">diez segundos.</span></h2>
-      <p class="seccion__intro">Mueve las barras. Si te encaja, la tramitamos con la entidad financiera: condiciones flexibles y aprobación rápida.</p>
-    </header>
-    <form class="calc" id="calc" aria-label="Calculadora de financiación" onsubmit="return false">
-      <label class="campo campo--rango">Precio del coche <output id="c-o-precio" for="c-precio"></output>
+<section class="seccion" id="revision" data-seo-title="Revisión antes de la entrega · Huertas Premium Cars" aria-labelledby="revision-titulo">
+  <div class="contenedor dos">
+    <figure class="foto-marco" data-aparece>
+      <img src="img/escenas/revision.webp" alt="Salpicadero de un vehículo revisado" loading="lazy" width="1080" height="1080">
+    </figure>
+    <div>
+      <p class="antetitulo">Revisado de verdad</p>
+      <h2 class="titulo-2" id="revision-titulo">Antes de entregarlo, lo revisamos a fondo.</h2>
+      <p class="parrafo">Cada vehículo pasa una revisión mecánica completa antes de la entrega. Si algo no está como debe, se arregla antes de que te lo lleves.</p>
+      <ol class="puntos">
+        <li data-aparece><span>01</span><div><h3>Motor y transmisión</h3><p>Fugas, niveles, embrague y caja de cambios.</p></div></li>
+        <li data-aparece><span>02</span><div><h3>Frenos y suspensión</h3><p>Discos, pastillas, amortiguadores y dirección.</p></div></li>
+        <li data-aparece><span>03</span><div><h3>Neumáticos</h3><p>Dibujo, desgaste uniforme y fecha de fabricación.</p></div></li>
+        <li data-aparece><span>04</span><div><h3>Batería y electrónica</h3><p>Diagnosis, luces, climatización y multimedia.</p></div></li>
+        <li data-aparece><span>05</span><div><h3>Documentación</h3><p>ITV, libro de mantenimiento y kilometraje certificado.</p></div></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="seccion seccion--gris" id="financiacion" data-seo-title="Financiación a medida · Huertas Premium Cars" aria-labelledby="fin-titulo">
+  <div class="contenedor dos dos--centro">
+    <div>
+      <p class="antetitulo">Financiación a medida</p>
+      <h2 class="titulo-2" id="fin-titulo">Calcula tu cuota antes de venir.</h2>
+      <p class="parrafo">Elige precio, entrada y plazo. Si te encaja, la tramitamos con la entidad financiera: condiciones flexibles y aprobación rápida.</p>
+      <ul class="lista-check">
+        <li>Sin entrada, si lo prefieres</li>
+        <li>De 12 a 96 meses</li>
+        <li>Respuesta rápida, sin papeleos innecesarios</li>
+      </ul>
+    </div>
+    <form class="tarjeta calc" id="calc" aria-label="Calculadora de financiación" onsubmit="return false">
+      <label class="campo campo--rango">Precio del coche <output id="c-o-precio"></output>
         <input type="range" id="c-precio" min="6000" max="40000" step="100" value="19900">
       </label>
-      <label class="campo campo--rango">Entrada <output id="c-o-entrada" for="c-entrada"></output>
+      <label class="campo campo--rango">Entrada <output id="c-o-entrada"></output>
         <input type="range" id="c-entrada" min="0" max="20000" step="100" value="3000">
       </label>
-      <label class="campo campo--rango">Plazo <output id="c-o-meses" for="c-meses"></output>
+      <label class="campo campo--rango">Plazo <output id="c-o-meses"></output>
         <input type="range" id="c-meses" min="12" max="96" step="12" value="72">
       </label>
       <div class="calc__resultado" aria-live="polite">
         <p class="calc__etiqueta">Cuota orientativa</p>
-        <p class="calc__cuota"><span id="c-cuota">0</span><small> €/mes</small></p>
+        <p class="calc__cuota"><span id="c-cuota">0</span> <small>€/mes</small></p>
         <p class="calc__detalle" id="c-detalle"></p>
-        <a class="btn btn--primario magnetico" href="#contacto" data-offset="72" id="c-solicitar">Quiero esta financiación</a>
       </div>
+      <a class="btn btn--rojo btn--ancho" href="#contacto" id="c-solicitar">Quiero esta financiación</a>
       <p class="letra-pequena" id="c-legal"></p>
     </form>
   </div>
 </section>
 
-<!-- 5 · TASACIÓN -->
-<section class="seccion" id="tasacion" data-seo-title="Tasación de tu coche en 24 h · Huertas Premium Cars" data-seo-desc="Tasa tu coche en 4 pasos y te llamamos en 24 h con una oferta. Puedes usarlo como entrada.">
-  <div class="contenedor dos-col dos-col--tasacion">
-    <header class="seccion__cab">
-      <p class="kicker">Tasación de tu coche</p>
-      <h2 class="titulo-l">Tu coche vale <span class="acento">más de lo que crees.</span></h2>
-      <p class="seccion__intro">Cuatro pasos, dos minutos. Te llamamos en 24 h con una oferta y puedes usarla como entrada.</p>
+<section class="seccion" id="tasacion" data-seo-title="Tasación de tu coche · Huertas Premium Cars" aria-labelledby="tas-titulo">
+  <div class="contenedor dos dos--centro">
+    <div>
+      <p class="antetitulo">Vende o cambia tu coche</p>
+      <h2 class="titulo-2" id="tas-titulo">Tasamos tu coche en 24 horas.</h2>
+      <p class="parrafo">Cuéntanos qué coche tienes y te llamamos con una oferta. Puedes venderlo o dejarlo como parte del pago de otro.</p>
       <ul class="lista-check">
         <li>Tasación gratuita y sin compromiso</li>
         <li>Puedes dejarlo como parte del pago</li>
         <li>Gestionamos todos los trámites</li>
       </ul>
-    </header>
-    <form class="pasos" id="tasacion-form" novalidate aria-describedby="tas-demo">
-      <div class="pasos__progreso" aria-hidden="true"><span id="tas-barra"></span></div>
-      <p class="pasos__indicador" id="tas-indicador" aria-live="polite">Paso 1 de 4 · Tu coche</p>
+    </div>
+    <form class="tarjeta pasos" id="tasacion-form" novalidate aria-describedby="tas-demo">
+      <div class="pasos__cab">
+        <p class="pasos__indicador" id="tas-indicador" aria-live="polite">Paso 1 de 4 · Tu coche</p>
+        <div class="pasos__progreso" aria-hidden="true"><span id="tas-barra"></span></div>
+      </div>
       <div class="pasos__aviso" id="tas-aviso" role="alert" hidden></div>
-
       <fieldset class="paso" data-paso="1">
         <legend>¿Qué coche tienes?</legend>
         <label class="campo">Matrícula
@@ -1192,100 +1193,74 @@
 
       <div class="pasos__nav">
         <button type="button" class="btn btn--secundario" id="tas-atras" hidden>Atrás</button>
-        <button type="submit" class="btn btn--primario magnetico" id="tas-siguiente">Siguiente</button>
+        <button type="submit" class="btn btn--primario" id="tas-siguiente">Siguiente</button>
       </div>
       <p class="demo-nota" id="tas-demo">Demo: este formulario no envía ningún dato.</p>
     </form>
   </div>
 </section>
 
-<!-- 6 · GARANTÍA Y CONFIANZA -->
-<section class="seccion seccion--grafito" id="garantia" data-seo-title="Garantía y confianza · Huertas Premium Cars" data-seo-desc="12 meses de garantía en todos los vehículos, kilómetros certificados y más de 45 años de experiencia.">
-  <div class="contenedor">
-    <header class="seccion__cab">
-      <p class="kicker">Garantía y confianza</p>
-      <h2 class="titulo-l">Compra tranquilo. <span class="acento">Lo dejamos por escrito.</span></h2>
-    </header>
-    <ul class="ventajas">
-      <li class="ventaja">
-        <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4 8 10v12c0 10 7 18 16 22 9-4 16-12 16-22V10z"/><path d="m16 24 6 6 11-12"/></svg>
-        <h3>12 meses de garantía</h3>
-        <p>Todos nuestros vehículos incluyen 12 meses de garantía para tu total tranquilidad.</p>
-      </li>
-      <li class="ventaja">
-        <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M7 34a17 17 0 1 1 34 0"/><path d="m24 34 9-11"/><path d="M12 34h3M33 34h3M24 17v3M14 22l2 2M34 22l-2 2"/></svg>
-        <h3>Kilometraje certificado</h3>
-        <p>Kilometraje garantizado y verificado en todos nuestros vehículos.</p>
-      </li>
-      <li class="ventaja">
-        <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 30h4l4-10h20l4 10h4v8H6z"/><circle cx="14" cy="38" r="4"/><circle cx="34" cy="38" r="4"/></svg>
-        <h3>Envío a toda España</h3>
-        <p>¿No eres de Córdoba? Te lo enviamos, con todos los trámites hechos.</p>
-      </li>
-      <li class="ventaja">
-        <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="8" y="6" width="32" height="38" rx="3"/><path d="M16 16h16M16 24h16M16 32h10"/></svg>
-        <h3>Único propietario</h3>
-        <p>Vehículos de único propietario y con libro de mantenimiento al día, con historial transparente.</p>
-      </li>
-    </ul>
-    <ul class="contadores" aria-label="Huertas Premium Cars en cifras">
-      <li><span class="contador" data-hasta="47">47</span><span>años en el sector</span></li>
-      <li><span class="contador" data-hasta="26" id="contador-stock">26</span><span>vehículos en stock</span></li>
-      <li><span class="contador" data-hasta="150">150</span><span>puntos de revisión</span></li>
-      <li><span class="contador" data-hasta="12">12</span><span>meses de garantía</span></li>
-    </ul>
-    <div class="opiniones">
-      <h3 class="titulo-m">Lo que dicen los clientes</h3>
-      <p class="opiniones__aviso">Opiniones de <strong>ejemplo</strong> para la demo. En la web final se mostrarán reseñas reales y verificadas.</p>
-      <ul class="opiniones__lista">
-        <li class="opinion"><span class="etiqueta-ejemplo">Ejemplo</span><p>“Texto de ejemplo: aquí irá la reseña real de un cliente sobre la compra de su coche.”</p><p class="opinion__autor">Nombre del cliente · Compra de un SUV</p></li>
-        <li class="opinion"><span class="etiqueta-ejemplo">Ejemplo</span><p>“Texto de ejemplo: aquí irá una reseña real sobre la financiación y la entrega.”</p><p class="opinion__autor">Nombre del cliente · Financiación</p></li>
-        <li class="opinion"><span class="etiqueta-ejemplo">Ejemplo</span><p>“Texto de ejemplo: aquí irá una reseña real sobre la tasación de su coche anterior.”</p><p class="opinion__autor">Nombre del cliente · Tasación</p></li>
+<section class="seccion seccion--gris" id="nosotros" data-seo-title="Quiénes somos · Huertas Premium Cars" aria-labelledby="nos-titulo">
+  <div class="contenedor dos dos--centro">
+    <div>
+      <p class="antetitulo">Quiénes somos</p>
+      <h2 class="titulo-2" id="nos-titulo">Desde 1978 vendiendo coches de confianza en Cañete de las Torres.</h2>
+      <p class="parrafo">Somos una empresa familiar dedicada a la compraventa de vehículos de ocasión. En más de cuatro décadas hemos construido relaciones duraderas con particulares y empresas basadas en la confianza, la transparencia y un trato cercano. Te acompañamos en todo el proceso y nos encargamos de los trámites.</p>
+      <ul class="cifras">
+        <li data-aparece><span class="contador" data-hasta="47">47</span><span>años en el sector</span></li>
+        <li data-aparece><span class="contador" data-hasta="26" id="contador-stock">26</span><span>vehículos en stock</span></li>
+        <li data-aparece><span class="contador" data-hasta="12">12</span><span>meses de garantía</span></li>
       </ul>
     </div>
+    <figure class="foto-marco" data-aparece>
+      <img src="img/escenas/nosotros.webp" alt="Fachada de Huertas Premium Cars" loading="lazy" width="1080" height="1080">
+    </figure>
   </div>
 </section>
 
-<!-- 7 · CONTACTO -->
-<section class="seccion" id="contacto" data-seo-title="Contacto y horario · Huertas Premium Cars, Cañete de las Torres" data-seo-desc="Calle Molino 35, 14660 Cañete de las Torres (Córdoba). Llámanos al 608 174 961, escríbenos por WhatsApp o reserva tu cita.">
-  <div class="contenedor dos-col dos-col--contacto">
+<section class="seccion" id="opiniones" aria-labelledby="op-titulo">
+  <div class="contenedor">
+    <header class="seccion__cab">
+      <p class="antetitulo">Opiniones</p>
+      <h2 class="titulo-2" id="op-titulo">Lo que dicen nuestros clientes</h2>
+      <p class="aviso-ejemplo">Opiniones de <strong>ejemplo</strong> para la demo. En la web final irán reseñas reales y verificadas.</p>
+    </header>
+    <ul class="opiniones">
+      <li class="tarjeta opinion" data-aparece><span class="etiqueta-ejemplo">Ejemplo</span><p class="estrellas" aria-hidden="true">★★★★★</p><p>“Texto de ejemplo: aquí irá la reseña real de un cliente sobre la compra de su coche.”</p><p class="opinion__autor">Nombre del cliente · Compra de un SUV</p></li>
+      <li class="tarjeta opinion" data-aparece><span class="etiqueta-ejemplo">Ejemplo</span><p class="estrellas" aria-hidden="true">★★★★★</p><p>“Texto de ejemplo: aquí irá una reseña real sobre la financiación y la entrega.”</p><p class="opinion__autor">Nombre del cliente · Financiación</p></li>
+      <li class="tarjeta opinion" data-aparece><span class="etiqueta-ejemplo">Ejemplo</span><p class="estrellas" aria-hidden="true">★★★★★</p><p>“Texto de ejemplo: aquí irá una reseña real sobre la tasación de su coche anterior.”</p><p class="opinion__autor">Nombre del cliente · Tasación</p></li>
+    </ul>
+  </div>
+</section>
+
+<section class="seccion seccion--gris" id="contacto" data-seo-title="Contacto y horario · Huertas Premium Cars, Cañete de las Torres" aria-labelledby="contacto-h">
+  <div class="contenedor dos">
     <div>
-      <header class="seccion__cab">
-        <p class="kicker">Contacto</p>
-        <h2 class="titulo-l">Ven a verlo. Te lo enseñamos <span class="acento">sin prisas.</span></h2>
-      </header>
+      <p class="antetitulo">Contacto</p>
+      <h2 class="titulo-2" id="contacto-h">Ven a verlo. Te lo enseñamos sin prisas.</h2>
+      <dl class="contacto__datos">
+        <div><dt>Dirección</dt><dd>Calle Molino, 35<br>14660 Cañete de las Torres (Córdoba)</dd></div>
+        <div><dt>Teléfono</dt><dd><a href="tel:+34608174961">608 174 961</a><br><a href="tel:+34627940716">627 940 716</a></dd></div>
+        <div><dt>Horario</dt><dd>Lunes a viernes: 9:00–14:00 y 16:00–20:00<br>Sábados y domingos: con cita</dd></div>
+        <div><dt>Escríbenos</dt><dd><a href="https://wa.me/34608174961" target="_blank" rel="noopener">WhatsApp</a><br><a href="mailto:huertaspremiumcars@gmail.com">huertaspremiumcars@gmail.com</a></dd></div>
+      </dl>
       <a class="mapa" href="https://www.openstreetmap.org/search?query=Calle%20Molino%2035%2C%20Ca%C3%B1ete%20de%20las%20Torres" target="_blank" rel="noopener" aria-label="Abrir la ubicación en OpenStreetMap (nueva pestaña)">
-        <svg viewBox="0 0 600 340" aria-hidden="true" class="mapa__svg">
-          <rect width="600" height="340" fill="#15171c"/>
-          <path d="M-10 250 C120 230 200 260 320 210 S520 120 610 140" stroke="#2a3a4a" stroke-width="26" fill="none"/>
-          <g stroke="#262931" stroke-width="10" fill="none">
-            <path d="M0 80h600M0 170h600M0 300h600M90 0v340M210 0v340M380 0v340M500 0v340"/>
-          </g>
-          <path d="M40 340 L300 120 L600 30" stroke="#3a3d46" stroke-width="16" fill="none"/>
-          <g stroke="#1d2026" stroke-width="5" fill="none"><path d="M0 40h600M0 125h600M0 220h600M150 0v340M300 0v340M440 0v340"/></g>
-          <text x="318" y="112" fill="#8a8f99" font-size="13" font-family="sans-serif">Calle Molino</text>
-          <text x="40" y="262" fill="#4f6b85" font-size="12" font-family="sans-serif">Cañete de las Torres</text>
-          <circle cx="300" cy="150" r="34" fill="rgba(227,30,37,.18)"/>
-          <path d="M300 168c-14-16-20-24-20-33a20 20 0 0 1 40 0c0 9-6 17-20 33z" fill="#E31E25"/>
-          <circle cx="300" cy="135" r="7" fill="#0E0F12"/>
+        <svg viewBox="0 0 600 260" aria-hidden="true">
+          <rect width="600" height="260" fill="#eceae4"/>
+          <g stroke="#fff" stroke-width="12" fill="none"><path d="M0 70h600M0 160h600M0 235h600M110 0v260M250 0v260M420 0v260M530 0v260"/></g>
+          <g stroke="#f7f6f2" stroke-width="5" fill="none"><path d="M0 30h600M0 115h600M0 200h600M180 0v260M340 0v260M480 0v260"/></g>
+          <path d="M-10 250 L300 110 L610 20" stroke="#d9d5cb" stroke-width="18" fill="none"/>
+          <text x="318" y="100" fill="#8a8780" font-size="13" font-family="sans-serif">Calle Molino</text>
+          <circle cx="300" cy="130" r="30" fill="rgba(215,25,32,.14)"/>
+          <path d="M300 148c-14-16-20-24-20-33a20 20 0 0 1 40 0c0 9-6 17-20 33z" fill="#d71920"/>
+          <circle cx="300" cy="115" r="7" fill="#fff"/>
         </svg>
-        <span class="mapa__pie">Calle Molino, 35 · 14660 Cañete de las Torres (Córdoba) <span class="mapa__abrir">Abrir mapa ↗</span></span>
+        <span class="mapa__pie">Cómo llegar <span aria-hidden="true">↗</span></span>
       </a>
-      <div class="contacto__datos">
-        <div>
-          <h3>Horario</h3>
-          <p>Lunes a viernes: 9:00–14:00 y 16:00–20:00<br>Sábados y domingos: con cita concertada</p>
-        </div>
-        <div>
-          <h3>Habla con nosotros</h3>
-          <p><a class="enlace" href="tel:+34608174961">608 174 961</a> · <a class="enlace" href="tel:+34627940716">627 940 716</a><br>
-          <a class="enlace" href="https://wa.me/34608174961" target="_blank" rel="noopener">WhatsApp 608 174 961</a><br>
-          <a class="enlace" href="mailto:huertaspremiumcars@gmail.com">huertaspremiumcars@gmail.com</a></p>
-        </div>
-      </div>
     </div>
-    <form class="form-rapido" id="contacto-form" novalidate aria-labelledby="contacto-titulo" aria-describedby="contacto-demo">
-      <h3 class="titulo-m" id="contacto-titulo">Reserva tu cita</h3>
+    <form class="tarjeta form-rapido" id="contacto-form" novalidate aria-labelledby="contacto-titulo" aria-describedby="contacto-demo">
+      <h3 class="titulo-3" id="contacto-titulo">Pide cita</h3>
+      <p class="parrafo parrafo--peq">Te llamamos para confirmar el día y la hora.</p>
       <div class="pasos__aviso" id="contacto-aviso" role="alert" hidden></div>
       <label class="campo">Nombre
         <input id="k-nombre" name="nombre" autocomplete="name" required aria-describedby="k-nombre-error">
@@ -1306,45 +1281,113 @@
         <span>He leído y acepto la <a href="privacidad.html" target="_blank">política de privacidad</a>.</span>
       </label>
       <span class="error" id="k-privacidad-error"></span>
-      <button type="submit" class="btn btn--primario magnetico">Enviar</button>
+      <button type="submit" class="btn btn--rojo btn--ancho">Enviar</button>
       <p class="demo-nota" id="contacto-demo">Demo: este formulario no envía ningún dato.</p>
       <div class="form-ok" id="contacto-ok" hidden tabindex="-1">
         <div class="ok-icono" aria-hidden="true">✓</div>
-        <p><b>¡Gracias!</b> Te llamamos hoy mismo para confirmar la visita.</p>
+        <p><b>¡Gracias!</b> Te llamamos hoy mismo para confirmar la cita.</p>
       </div>
     </form>
   </div>
 </section>
 
+</div>
+
+<!-- ================================================================ FICHA DE UN COCHE (#coche/<id>) -->
+<div class="vista" id="vista-ficha" hidden>
+  <article class="ficha contenedor" id="ficha" aria-labelledby="ficha-titulo">
+    <nav class="migas" aria-label="Estás en"><a href="#coches">Stock</a><span aria-hidden="true">/</span><span id="ficha-miga"></span></nav>
+    <header class="ficha__cab">
+      <div>
+        <p class="antetitulo" id="ficha-kicker"></p>
+        <h1 class="titulo-2" id="ficha-titulo"></h1>
+        <p class="ficha__version" id="ficha-version"></p>
+      </div>
+      <button type="button" class="btn btn--borde btn--peq" id="ficha-compartir"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="m8.2 10.8 7.6-4.6M8.2 13.2l7.6 4.6"/></svg><span>Compartir</span></button>
+    </header>
+    <div class="galeria" id="ficha-galeria"></div>
+    <div class="ficha__cuerpo">
+      <div class="ficha__info">
+        <ul class="specs" id="ficha-specs"></ul>
+        <p class="ficha__resumen" id="ficha-resumen"></p>
+        <section class="bloque">
+          <h2 class="titulo-3">Equipamiento destacado</h2>
+          <ul class="lista-check lista-check--2" id="ficha-equipo"></ul>
+        </section>
+        <section class="bloque">
+          <h2 class="titulo-3">Historial</h2>
+          <dl class="tabla" id="ficha-historial"></dl>
+        </section>
+        <section class="bloque">
+          <h2 class="titulo-3">Garantía</h2>
+          <p class="parrafo" id="ficha-garantia"></p>
+        </section>
+      </div>
+      <aside class="caja-compra" aria-label="Precio y contacto">
+        <p class="caja-compra__precio" id="ficha-precio"></p>
+        <p class="caja-compra__nota" id="ficha-precio-nota"></p>
+        <p class="caja-compra__cuota" id="ficha-cuota-caja"><span id="ficha-cuota"></span> financiado*</p>
+        <a class="btn btn--whatsapp btn--ancho" id="ficha-wa" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3z" fill="currentColor" stroke="none"/></svg>Preguntar por WhatsApp</a>
+        <a class="btn btn--negro btn--ancho" id="ficha-visita" href="#contacto">Pedir cita para verlo</a>
+        <a class="btn btn--borde btn--ancho" href="tel:+34608174961">Llamar · 608 174 961</a>
+        <ul class="caja-compra__ventajas">
+          <li>12 meses de garantía</li>
+          <li>Revisado antes de la entrega</li>
+          <li>Envío a toda España</li>
+        </ul>
+        <p class="letra-pequena" id="ficha-cuota-nota">*Cuota orientativa: entrada 0 €, 84 meses. Ver ejemplo representativo en Financiación.</p>
+      </aside>
+    </div>
+    <section class="bloque bloque--similares">
+      <h2 class="titulo-3">Otros coches que te pueden interesar</h2>
+      <ul class="rejilla rejilla--3" id="ficha-similares"></ul>
+    </section>
+  </article>
+</div>
+
 </main>
+
+<dialog class="visor" id="visor" aria-label="Fotos del vehículo">
+  <button class="visor__cerrar" id="visor-cerrar" aria-label="Cerrar">×</button>
+  <img id="visor-img" alt="">
+  <button class="visor__flecha visor__flecha--izq" id="visor-ant" aria-label="Foto anterior">‹</button>
+  <button class="visor__flecha visor__flecha--der" id="visor-sig" aria-label="Foto siguiente">›</button>
+  <p class="visor__cuenta" id="visor-cuenta"></p>
+</dialog>
 
 <footer class="pie">
   <div class="contenedor pie__grid">
-    <div>
-      <a class="marca marca--pie" href="#inicio" data-offset="0" aria-label="Huertas Premium Cars, ir al inicio"><img src="img/marca/logo-claro.webp" alt="" width="640" height="515"></a>
+    <div class="pie__marca">
+      <img src="img/marca/logo-claro.webp" alt="Huertas Premium Cars" width="640" height="515" loading="lazy">
       <p>Compraventa de vehículos de ocasión en Cañete de las Torres (Córdoba) desde 1978.</p>
     </div>
-    <nav aria-label="Legal">
+    <div>
+      <h3>Contacto</h3>
+      <p>Calle Molino, 35<br>14660 Cañete de las Torres<br><a href="tel:+34608174961">608 174 961</a> · <a href="tel:+34627940716">627 940 716</a><br><a href="mailto:huertaspremiumcars@gmail.com">huertaspremiumcars@gmail.com</a></p>
+    </div>
+    <div>
+      <h3>Horario</h3>
+      <p>Lunes a viernes<br>9:00–14:00 y 16:00–20:00<br>Fines de semana con cita</p>
+    </div>
+    <div>
+      <h3>La web</h3>
       <ul>
-        <li><a class="enlace" href="aviso-legal.html">Aviso legal</a></li>
-        <li><a class="enlace" href="privacidad.html">Privacidad</a></li>
-        <li><a class="enlace" href="cookies.html">Cookies</a></li>
+        <li><a href="#coches">Coches en stock</a></li>
+        <li><a href="#financiacion">Financiación</a></li>
+        <li><a href="#tasacion">Tasación</a></li>
+        <li><a href="aviso-legal.html">Aviso legal</a></li>
+        <li><a href="privacidad.html">Privacidad</a></li>
+        <li><a href="cookies.html">Cookies</a></li>
       </ul>
-    </nav>
-    <p class="pie__nota">Propuesta de diseño, no es la web oficial de Huertas Premium Cars. Vehículos, fotos y logotipo tomados de huertaspremiumcars.com para la demo; opiniones de ejemplo. Esta web no usa cookies.</p>
+    </div>
   </div>
+  <p class="contenedor pie__nota">Propuesta de diseño, no es la web oficial de Huertas Premium Cars. Vehículos, fotos y logotipo tomados de huertaspremiumcars.com para la demo; opiniones de ejemplo. Esta web no usa cookies.</p>
 </footer>
 
 <a class="wa-flotante" href="https://wa.me/34608174961" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp">
   <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6a10.6 10.6 0 0 1-5.4-1.5l-.4-.2-3.9 1 1-3.8-.2-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5.9-1.7a.6.6 0 0 0 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.7 3.7 0 0 0-1.1 2.7 6.5 6.5 0 0 0 1.4 3.4 14.6 14.6 0 0 0 5.6 5c2.1.9 2.9 1 3.9.8a3.4 3.4 0 0 0 2.2-1.6 2.8 2.8 0 0 0 .2-1.6c-.1-.1-.3-.2-.6-.4z"/></svg>
 </a>
 
-<div class="cursor" id="cursor" aria-hidden="true"><span id="cursor-texto"></span></div>
-
-<script src="vendor/gsap.min.js" defer></script>
-<script src="vendor/ScrollTrigger.min.js" defer></script>
-<script src="vendor/lenis.min.js" defer></script>
-<script src="js/seq.js" defer></script>
 <script src="js/financiacion.js" defer></script>
 <script src="js/stock.js" defer></script>
 <script src="js/formularios.js" defer></script>

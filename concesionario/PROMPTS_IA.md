@@ -1,7 +1,10 @@
 # Vídeos e imágenes con IA para la demo
 
-La web reproduce las escenas como secuencias de fotogramas sincronizadas con el scroll. Da igual de dónde
-salgan: Blender o un vídeo de IA. Con un vídeo basta con convertirlo:
+> **Diseño actual (claro):** ya no hay escenas al scroll; la portada usa una foto real. Estos vídeos son
+> opcionales: el del hero puede ir de fondo, en bucle y sin sonido, en la foto de la portada. Lo de abajo
+> (fotogramas, `data-fotogramas`, `puntos.json`) es de la versión anterior y se deja como referencia.
+
+Para sacar fotogramas de un vídeo:
 
 ```bash
 bash herramientas/video_a_fotogramas.sh hero.mp4 frames/hero            # 160 fotogramas
