@@ -85,6 +85,20 @@
     solida();
   });
 
+  /* ------------------------------------------------------------ vídeo del hero */
+  // solo en pantallas anchas, sin "reducir movimiento" ni ahorro de datos; si falla, queda la foto
+  (function () {
+    const v = $("#hero-video");
+    if (!v) return;
+    const conexion = navigator.connection || {};
+    if (reducido || conexion.saveData || matchMedia("(max-width: 640px)").matches) return;
+    v.addEventListener("canplay", () => {
+      v.classList.add("listo");
+      v.play().catch(() => v.classList.remove("listo"));
+    }, { once: true });
+    v.src = v.dataset.src;
+  })();
+
   /* ------------------------------------------------------------ aparición suave y contadores */
   const io = "IntersectionObserver" in window && !reducido ? new IntersectionObserver((ents) => {
     ents.forEach((en) => {
