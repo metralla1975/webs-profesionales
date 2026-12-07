@@ -108,11 +108,80 @@
     });
   }, { rootMargin: "0px 0px -8% 0px" }) : null;
   function observar() {
+    let k = 0;
     $$("[data-aparece]:not(.visto)").forEach((el, i) => {
-      el.style.transitionDelay = (i % 4) * 70 + "ms";
+      // las tarjetas del stock entran de una en una, por columnas; el resto, en grupos de cuatro
+      el.style.transitionDelay = (el.closest("#rejilla") ? (k++ % 3) * 110 : (i % 4) * 70) + "ms";
       io ? io.observe(el) : el.classList.add("visto");
     });
   }
+  const rejilla = $("#rejilla");
+  if (rejilla) new MutationObserver(observar).observe(rejilla, { childList: true });
+
+  /* ------------------------------------------------------------ títulos grandes, palabra a palabra */
+  function partirTitulo(h) {
+    let n = 0;
+    const recorrer = (nodo, enfasis) => {
+      [...nodo.childNodes].forEach((c) => {
+        if (c.nodeType === 3) {
+          const f = document.createDocumentFragment();
+          c.textContent.split(/(\s+)/).forEach((t) => {
+            if (!t) return;
+            if (/^\s+$/.test(t)) return f.append(" ");
+            const w = document.createElement("span");
+            w.className = "pal";
+            w.style.setProperty("--i", n++ + (enfasis ? 2 : 0)); // la parte en cursiva entra un poco después
+            w.textContent = t;
+            f.append(w);
+          });
+          c.replaceWith(f);
+        } else if (c.nodeType === 1) recorrer(c, enfasis || c.tagName === "EM");
+      });
+    };
+    recorrer(h, false);
+  }
+  const titulos = $$(".titulo-grande, .hero__titulo");
+  if (!reducido) {
+    titulos.forEach(partirTitulo);
+    const iot = new IntersectionObserver((ents) => ents.forEach((en) => {
+      if (!en.isIntersecting) return;
+      iot.unobserve(en.target);
+      en.target.classList.add("visto");
+    }), { rootMargin: "0px 0px -12% 0px" });
+    titulos.forEach((h) => (h.classList.contains("hero__titulo") ? setTimeout(() => h.classList.add("visto"), 250) : iot.observe(h)));
+  } else titulos.forEach((h) => h.classList.add("visto"));
+
+  /* ------------------------------------------------------------ scroll: cortina del hero, revisión, zoom de "quiénes somos" */
+  const hero = $(".hero"), revision = $("#revision"), nosotros = $("#nosotros");
+  const puntos = $$("#revision .revision__puntos li"), barra = $("#revision .revision__barra span");
+  const lim = (v) => Math.max(0, Math.min(1, v));
+  let esperando = false;
+  function movimiento() {
+    esperando = false;
+    if (inicio.hidden) return;
+    const vh = window.innerHeight, y = window.scrollY;
+    if (hero) hero.style.setProperty("--hp", lim(y / (hero.offsetHeight * 0.85)).toFixed(3));
+    if (revision) {
+      const r = revision.getBoundingClientRect();
+      if (r.bottom > -vh && r.top < vh * 2) {
+        revision.style.setProperty("--py", ((r.top + r.height / 2 - vh / 2) * -0.14).toFixed(1) + "px");
+        const lista = $(".revision__puntos", revision).getBoundingClientRect();
+        const p = lim((vh * 0.8 - lista.top) / (vh * 0.45 + lista.height * 0.5));
+        barra.style.transform = `scaleX(${p.toFixed(3)})`;
+        puntos.forEach((li, i) => li.classList.toggle("on", p > (i + 0.35) / puntos.length));
+      }
+    }
+    if (nosotros) {
+      const r = nosotros.getBoundingClientRect();
+      if (r.bottom > 0 && r.top < vh) nosotros.style.setProperty("--zs", lim((vh - r.top) / (vh + r.height)).toFixed(3));
+    }
+  }
+  if (!reducido) {
+    const pedir = () => !esperando && ((esperando = true), requestAnimationFrame(movimiento));
+    window.addEventListener("scroll", pedir, { passive: true });
+    window.addEventListener("resize", pedir);
+    movimiento();
+  } else puntos.forEach((li) => li.classList.add("on"));
 
   const ioc = new IntersectionObserver((ents) => {
     ents.forEach((en) => {
@@ -120,7 +189,7 @@
       ioc.unobserve(en.target);
       const el = en.target, hasta = +el.dataset.hasta;
       if (reducido) return (el.textContent = hasta);
-      const t0 = performance.now(), dur = 1400;
+      const t0 = performance.now(), dur = el.closest(".cifras--grandes") ? 2600 : 1400;
       const paso = (t) => {
         const p = Math.min(1, (t - t0) / dur);
         el.textContent = Math.round(hasta * (1 - Math.pow(1 - p, 3)));

@@ -21,7 +21,7 @@
   };
 
   const PAGINA = 6; // coches por tanda; "Mostrar más" carga la siguiente
-  const st = { coches: [], conf: {}, listo: false, limite: PAGINA };
+  const st = { coches: [], conf: {}, listo: false, limite: PAGINA, vistos: new Set() };
   const ruta = (c, n, peque) => `img/coches/${c.id}/${String(n).padStart(2, "0")}${peque ? "-s" : ""}.webp`;
   const nombre = (c) => `${c.marca} ${c.modelo}`;
   const conPrecio = (c) => typeof c.precio === "number" && c.precio > 0;
@@ -225,17 +225,19 @@
     const n = lista.length;
     $("stock-resumen").innerHTML = n ? `<b>${n}</b> ${n === 1 ? "vehículo" : "vehículos"} disponibles` : "Ningún vehículo coincide con los filtros";
     $("f-ver").textContent = n ? `Ver ${n} ${n === 1 ? "vehículo" : "vehículos"}` : "Sin resultados";
+    const mostrados = lista.slice(0, st.limite);
     const resto = n - st.limite;
     $("stock-mas").hidden = resto <= 0;
     $("f-mas").textContent = `Mostrar ${Math.min(resto, PAGINA)} más (${resto} restantes)`;
     $("rejilla").innerHTML = n
-      ? lista.slice(0, st.limite).map(tarjeta).join("")
+      ? lista.slice(0, st.limite).map((c) => tarjeta(c, !st.vistos.has(c.id))).join("")
       : `<li class="vacio">Ahora mismo no tenemos un coche con esos filtros.<br>Cuéntanos qué buscas y te avisamos cuando entre: <a href="#contacto">contacto</a>.</li>`;
+    st.vistos = new Set(mostrados.map((c) => c.id));
   }
 
-  function tarjeta(c) {
+  function tarjeta(c, anima) {
     const dgt = `<span class="pastilla pastilla--dgt" style="--c:${ETIQUETAS[c.etiqueta]}" title="Etiqueta DGT ${esc(etqTxt(c))}${c.etiqueta_estimada ? " (estimada)" : ""}">${esc(c.etiqueta === "Sin etiqueta" ? "–" : c.etiqueta)}</span>`;
-    return `<li><a class="coche" href="#coche/${esc(c.id)}" aria-label="${esc(nombre(c))} ${esc(c.version)}, ${c.anio}, ${esc(km(c.km))}, ${esc(precioTxt(c))}">
+    return `<li${anima === true ? " data-aparece" : ""}><a class="coche" href="#coche/${esc(c.id)}" aria-label="${esc(nombre(c))} ${esc(c.version)}, ${c.anio}, ${esc(km(c.km))}, ${esc(precioTxt(c))}">
       <div class="coche__foto">
         <img src="${ruta(c, 1, true)}" alt="" loading="lazy" width="540" height="540">
         <div class="coche__etiquetas"><span class="pastilla">${esc(c.categoria || "")}</span>${dgt}</div>
@@ -291,7 +293,7 @@
     $("ficha-wa").href = `https://wa.me/${WA}?text=${encodeURIComponent(txt)}`;
     // similares: misma categoría, luego el resto
     const otros = st.coches.filter((x) => x !== c).sort((a, b) => (b.categoria === c.categoria) - (a.categoria === c.categoria) || Math.abs(a.anio - c.anio) - Math.abs(b.anio - c.anio)).slice(0, 3);
-    $("ficha-similares").innerHTML = otros.map(tarjeta).join("");
+    $("ficha-similares").innerHTML = otros.map((c) => tarjeta(c)).join("");
     return true;
   }
 

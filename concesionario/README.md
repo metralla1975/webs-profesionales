@@ -46,8 +46,11 @@ Identidad: alterna secciones oscuras (#0D0E10: portada, elige, financiación, fr
 solo en botones y detalles. Logotipos en `img/marca/` (`escudo-oscuro.webp` para la cabecera clara,
 `logo-claro.webp` para el pie oscuro), favicon y `img/og.jpg`.
 
-Movimiento: solo apariciones suaves al bajar y contadores; sin cursor propio, botones magnéticos ni
-escenas fijadas al scroll. Con "reducir movimiento" no hay animaciones.
+Movimiento con el scroll (sin librerías, en `js/app.js`): el hero se queda fijo y el resto sube como una
+cortina (solo en pantallas grandes); la revisión enciende sus 5 puntos uno a uno con una barra roja y la foto
+tiene parallax; "Quiénes somos" acerca la foto y cuenta las cifras despacio; los títulos grandes entran palabra
+a palabra; las tarjetas del stock entran de una en una. Sin cursor propio ni botones magnéticos. Con "reducir
+movimiento" todo aparece sin animar.
 
 SEO: título y descripción por sección, Open Graph, datos estructurados `AutoDealer` y `Car` generados
 desde `coches.json` (sin `price` cuando el precio es "Consultar").
