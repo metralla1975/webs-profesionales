@@ -1,4 +1,4 @@
-// Vantex · scripts de la web
+// Duax · scripts de la web
 {
   // Paquetes de precios: cambia aquí precios y contenidos
   const planes = [

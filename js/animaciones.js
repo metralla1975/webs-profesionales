@@ -1,4 +1,4 @@
-// Vantex · animaciones al hacer scroll (GSAP + ScrollTrigger)
+// Duax · animaciones al hacer scroll (GSAP + ScrollTrigger)
 // Si el visitante tiene desactivadas las animaciones, o GSAP no carga, la web se ve completa y estática.
 {
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;

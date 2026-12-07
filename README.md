@@ -1,4 +1,4 @@
-# Vantex · web de la agencia
+# Duax · web de la agencia
 
 Web estática (HTML, CSS y JavaScript), sin dependencias. Se puede publicar gratis con GitHub Pages.
 
@@ -11,7 +11,7 @@ Web estática (HTML, CSS y JavaScript), sin dependencias. Se puede publicar grat
 - `js/escena3d.js` — portada en 3D: suelo de rejilla en perspectiva, resplandor y logo de metal (sin WebGL o con animaciones reducidas se ve el logo plano)
 - `js/vendor/` — GSAP 3.12.5 y ScrollTrigger (animación) y Three.js r149 (3D); todas gratuitas también para uso comercial
 - `img/` — capturas del portafolio, secuencia de imágenes de Manzano y favicon
-- `marca/` — logo de Vantex en SVG
+- `marca/` — logo de Duax en SVG
 
 ## Antes de publicar
 1. En `index.html`, cambia `data-email` y `data-whatsapp` en la etiqueta `<body>`.

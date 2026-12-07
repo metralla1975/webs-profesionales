@@ -1,4 +1,4 @@
-// Vantex · portada en 3D: rejilla de plano en perspectiva, resplandor y logo de metal
+// Duax · portada en 3D: rejilla de plano en perspectiva, resplandor y logo de metal
 // Si el navegador no tiene WebGL o el visitante prefiere menos movimiento, se queda el logo plano.
 {
   const cv = document.getElementById('hero3d');
