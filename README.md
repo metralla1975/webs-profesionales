@@ -8,7 +8,8 @@ Web estática (HTML, CSS y JavaScript), sin dependencias. Se puede publicar grat
 - `css/estilos.css` — estilos y colores de marca
 - `js/main.js` — paquetes de precios, menú móvil y formulario
 - `js/animaciones.js` — animaciones al hacer scroll (portada, "Así nace una web", galería de trabajos…)
-- `js/vendor/` — GSAP 3.12.5 y ScrollTrigger (librería de animación, gratuita también para uso comercial)
+- `js/escena3d.js` — portada en 3D: suelo de rejilla en perspectiva, resplandor y logo de metal (sin WebGL o con animaciones reducidas se ve el logo plano)
+- `js/vendor/` — GSAP 3.12.5 y ScrollTrigger (animación) y Three.js r149 (3D); todas gratuitas también para uso comercial
 - `img/` — capturas del portafolio, secuencia de imágenes de Manzano y favicon
 - `marca/` — logo de Vantex en SVG
 

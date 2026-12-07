@@ -45,6 +45,7 @@
 
 <!-- PORTADA -->
 <section class="hero" id="inicio">
+  <canvas id="hero3d" class="hero__3d" aria-hidden="true"></canvas>
   <div class="hero__in">
     <div class="hero__copy">
       <h1 class="split">Webs que hacen crecer tu negocio, <span class="acc">sea del tamaño que sea</span></h1>
@@ -147,12 +148,17 @@
 
       <article class="panel case">
         <div class="case__pic">
-          <div class="shot"><div class="shot__bar"><i></i><i></i><i></i><span>Calderería Manzano</span></div>
-            <div class="seq">
-              <canvas id="seq" width="960" height="540" aria-label="Animación de la web de Calderería Manzano: del olivar a la fábrica"></canvas>
-              <img class="seq__poster" src="img/manzano-secuencia/01.webp" alt="" width="960" height="540">
-              <div class="seq__copy"><span class="d-t1">ACERO PARA</span><span class="d-t2">el oro líquido.</span></div>
+          <div class="laptop">
+            <div class="laptop__lid">
+              <div class="shot"><div class="shot__bar"><i></i><i></i><i></i><span>Calderería Manzano</span></div>
+                <div class="seq">
+                  <canvas id="seq" width="960" height="540" aria-label="Animación de la web de Calderería Manzano: del olivar a la fábrica"></canvas>
+                  <img class="seq__poster" src="img/manzano-secuencia/01.webp" alt="" width="960" height="540">
+                  <div class="seq__copy"><span class="d-t1">ACERO PARA</span><span class="d-t2">el oro líquido.</span></div>
+                </div>
+              </div>
             </div>
+            <div class="laptop__base" aria-hidden="true"></div>
           </div>
         </div>
         <div class="case__txt">
@@ -170,6 +176,7 @@
           <div class="shot"><div class="shot__bar"><i></i><i></i><i></i><span>Lumière · clínica de estética</span></div>
             <div class="zoom"><img id="lumImg" src="img/lumiere-portada.webp" alt="Portada de la web de Lumière: retrato de una mujer y el título El arte de realzar tu belleza natural" width="1440" height="900" loading="lazy"></div>
           </div>
+          <div class="phone" id="lumPhone"><img src="img/lumiere-movil.webp" alt="La web de Lumière vista en el móvil" width="540" height="1169" loading="lazy"></div>
         </div>
         <div class="case__txt">
           <p class="tag">Estética · Pequeño negocio</p>
@@ -329,5 +336,7 @@
 <script src="js/vendor/ScrollTrigger.min.js"></script>
 <script src="js/main.js"></script>
 <script src="js/animaciones.js"></script>
+<script src="js/vendor/three.min.js"></script>
+<script src="js/escena3d.js"></script>
 </body>
 </html>

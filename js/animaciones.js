@@ -155,6 +155,11 @@
           onUpdate: s => alFrame(s.progress) });
         gsap.fromTo(lumImg, { scale: 1.18 }, { scale: 1, ease: 'none',
           scrollTrigger: { trigger: caseLumiere, containerAnimation: h, start: 'left right', end: 'center center', scrub: true } });
+        // El portátil se abre al entrar Manzano; el móvil de Lumière gira con el scroll
+        gsap.fromTo('.laptop__lid', { rotateX: -82, filter: 'brightness(.35)' }, { rotateX: 0, filter: 'brightness(1)', ease: 'power2.out',
+          scrollTrigger: { trigger: '.work', start: 'top 75%', end: 'top top', scrub: true } });
+        gsap.fromTo('#lumPhone', { rotateY: -55, rotateZ: 8, xPercent: 60, yPercent: 10, opacity: 0 }, { rotateY: -12, rotateZ: 2, xPercent: 0, yPercent: 0, opacity: 1, ease: 'none',
+          scrollTrigger: { trigger: caseLumiere, containerAnimation: h, start: 'left 80%', end: 'center 45%', scrub: true } });
         gsap.from('.panel .case__txt > *', { y: 30, opacity: 0, stagger: 0.06, ease: 'none',
           scrollTrigger: { trigger: caseManzano, containerAnimation: h, start: 'left 90%', end: 'left 40%', scrub: true } });
       } else {
@@ -162,6 +167,10 @@
           onUpdate: s => alFrame(s.progress) });
         gsap.fromTo(lumImg, { scale: 1.18 }, { scale: 1, ease: 'none',
           scrollTrigger: { trigger: caseLumiere, start: 'top bottom', end: 'center center', scrub: true } });
+        gsap.fromTo('.laptop__lid', { rotateX: -82, filter: 'brightness(.35)' }, { rotateX: 0, filter: 'brightness(1)', ease: 'power2.out',
+          scrollTrigger: { trigger: caseManzano, start: 'top 90%', end: 'top 35%', scrub: true } });
+        gsap.fromTo('#lumPhone', { rotateY: -55, rotateZ: 8, xPercent: 40, opacity: 0 }, { rotateY: -12, rotateZ: 2, xPercent: 0, opacity: 1, ease: 'none',
+          scrollTrigger: { trigger: caseLumiere, start: 'top 85%', end: 'top 30%', scrub: true } });
       }
     });
 

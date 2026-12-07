@@ -311,6 +311,23 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--acc);box
 .zoom{overflow:hidden}
 .zoom img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top;transform-origin:70% 30%}
 
+/* Portada en 3D: rejilla, resplandor y logo de metal (si hay WebGL) */
+.hero__3d{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:0;pointer-events:none}
+.hero__in,.hero__cue{position:relative;z-index:1}
+.hero--3d .hero__logo svg,.hero--3d .hero__ring{visibility:hidden}
+.hero--3d::after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:linear-gradient(90deg,rgba(15,15,19,.75),rgba(15,15,19,.25) 45%,transparent 65%)}
+
+/* Dispositivos en 3D de Trabajos */
+.case__pic{perspective:1600px;position:relative}
+.laptop{transform-style:preserve-3d}
+.laptop__lid{transform-origin:50% 100%;transform-style:preserve-3d;padding:10px 10px 12px;background:#26262d;border-radius:16px 16px 4px 4px;border:1px solid #3a3a44;box-shadow:inset 0 0 0 4px #141418}
+.laptop__lid .shot{border-radius:6px;border:0;box-shadow:none}
+.laptop__base{height:14px;margin:0 -6%;background:linear-gradient(#4a4a54,#2a2a31 60%,#1b1b20);border-radius:2px 2px 14px 14px;position:relative;box-shadow:0 30px 50px -24px rgba(0,0,0,.9)}
+.laptop__base::before{content:"";position:absolute;left:50%;top:0;width:16%;height:6px;margin-left:-8%;background:#1d1d22;border-radius:0 0 8px 8px}
+.phone{position:absolute;right:-4%;bottom:-12%;width:24%;aspect-ratio:540/1169;padding:2.2%;background:#18181d;border-radius:14% / 6.5%;border:1px solid #3d3d47;box-shadow:0 40px 60px -20px rgba(0,0,0,.85),inset 0 0 0 2px #0c0c0f;transform:rotateY(-18deg) rotateZ(3deg)}
+.phone img{width:100%;height:100%;object-fit:cover;object-position:top;border-radius:11% / 5%;display:block}
+.phone::before{content:"";position:absolute;top:3.5%;left:50%;width:28%;height:2.6%;margin-left:-14%;background:#0c0c0f;border-radius:20px;z-index:1}
+
 /* Proceso: línea que se dibuja */
 .steps-wrap{position:relative}
 .steps__line{position:absolute;top:21px;left:22px;right:calc(25% - 22px);height:2px;background:var(--line-d)}
@@ -333,6 +350,8 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--acc);box
   .panel,.panel--intro,.panel--cta{width:100%}
   .panel__hint{display:none}
   .case{grid-template-columns:1fr}
+  .phone{right:-2%;width:28%}
+  .hero--3d::after{background:linear-gradient(180deg,transparent 30%,rgba(15,15,19,.55) 60%)}
 }
 @media(max-width:560px){
   .hero__logo{max-width:200px}
