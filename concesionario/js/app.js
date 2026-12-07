@@ -37,10 +37,18 @@
   const inicio = $("#vista-inicio"), ficha = $("#vista-ficha");
   let volver = null; // posición del scroll al entrar en una ficha, para volver al mismo sitio
 
+  // el CSS tiene scroll-behavior: smooth; para entrar y salir de una ficha el salto tiene que ser inmediato
+  function saltar(mover) {
+    const h = document.documentElement, antes = h.style.scrollBehavior;
+    h.style.scrollBehavior = "auto";
+    mover();
+    h.style.scrollBehavior = antes;
+  }
   function irA(id, suave) {
     const el = id && document.getElementById(id);
     if (!el) return;
-    el.scrollIntoView({ behavior: suave && !reducido ? "smooth" : "auto" });
+    if (suave && !reducido) el.scrollIntoView({ behavior: "smooth" });
+    else saltar(() => el.scrollIntoView());
   }
 
   function ruta() {
@@ -50,7 +58,7 @@
       if (!window.Stock.mostrarFicha(h.slice(6))) return history.replaceState(null, "", "#coches"), ruta();
       inicio.hidden = true;
       ficha.hidden = false;
-      window.scrollTo(0, 0);
+      saltar(() => window.scrollTo(0, 0));
       $("#ficha-titulo").setAttribute("tabindex", "-1");
       $("#ficha-titulo").focus({ preventScroll: true });
       $$(".nav a").forEach((a) => a.setAttribute("aria-current", a.getAttribute("href") === "#coches" ? "true" : "false"));
@@ -62,7 +70,7 @@
     inicio.hidden = false;
     if (veniaDeFicha) {
       document.title = TITULO;
-      if (volver != null && (!h || h === "coches")) window.scrollTo(0, volver);
+      if (volver != null && (!h || h === "coches")) saltar(() => window.scrollTo(0, volver));
       else irA(h);
       volver = null;
     } else if (h) irA(h, true);

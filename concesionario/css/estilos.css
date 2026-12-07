@@ -881,3 +881,117 @@ input[type=range]::-moz-range-thumb { width: 18px; height: 18px; border-radius: 
 }
 
 .stock { scroll-margin-top: 16px; }
+
+/* ================================================================ v8: escaparate de coches */
+@property --th { syntax: "<number>"; inherits: true; initial-value: 0; }
+@property --ts { syntax: "<number>"; inherits: true; initial-value: 0; }
+
+/* pestañas Escaparate / Lista y filtros */
+.vistas { display: inline-flex; padding: 4px; gap: 2px; background: #fff; border: 1px solid var(--linea); border-radius: 999px; flex: none; }
+.vistas__b { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 18px; border: 0; border-radius: 999px; background: none; color: var(--texto-2); font: 600 14px/1 var(--f-texto); cursor: pointer; transition: background .25s var(--ease), color .25s; }
+.vistas__b:hover { color: var(--texto); }
+.vistas__b[aria-selected="true"] { background: var(--negro); color: #fff; }
+.vistas__b .ico { width: 17px; height: 17px; }
+
+/* el escenario: un coche grande y su modelo en gigante detrás */
+.esc__marco { --th: 0; --ts: 0; position: relative; overflow: hidden; isolation: isolate; border-radius: 28px; background: linear-gradient(180deg, #ecece8, #dfdfdb 76%, #d5d5d0); border: 1px solid rgba(18, 19, 21, .06); box-shadow: var(--sombra-2); transition: --th .9s ease, --ts .9s ease; }
+.esc__halo { position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: radial-gradient(54% 62% at 50% 58%, hsl(var(--th) calc(var(--ts) * 1%) calc(93% - var(--ts) * .2%) / .95), transparent 74%), radial-gradient(120% 55% at 50% 100%, rgba(255, 255, 255, .6), transparent 70%); }
+.esc__tipos { position: relative; z-index: 3; display: flex; align-items: center; gap: 8px; padding: 20px 24px 0; overflow-x: auto; scrollbar-width: none; }
+.esc__tipos::-webkit-scrollbar { display: none; }
+.esc__tipo { flex: none; display: inline-flex; align-items: center; gap: 8px; min-height: 38px; padding: 0 16px; border-radius: 999px; border: 1px solid rgba(18, 19, 21, .14); background: rgba(255, 255, 255, .6); color: var(--texto); font: 600 14px/1 var(--f-texto); cursor: pointer; backdrop-filter: blur(6px); transition: background .25s, color .25s, border-color .25s; }
+.esc__tipo small { font: 600 12px/1 var(--f-texto); color: var(--texto-3); font-variant-numeric: tabular-nums; }
+.esc__tipo:hover:not(:disabled) { border-color: var(--texto); }
+.esc__tipo[aria-pressed="true"] { background: var(--negro); border-color: var(--negro); color: #fff; }
+.esc__tipo[aria-pressed="true"] small { color: rgba(255, 255, 255, .7); }
+.esc__tipo:disabled { opacity: .4; cursor: default; }
+.esc__otros { flex: none; margin-left: auto; padding-left: 12px; font-size: 13px; color: var(--texto-2); white-space: nowrap; }
+.esc__otros button { background: none; border: 0; padding: 0; font: inherit; font-weight: 600; color: var(--rojo); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+
+.esc__escena { --h: clamp(300px, min(31vw, calc(100svh - 440px)), 450px); position: relative; height: var(--h); margin-top: 4px; touch-action: pan-y; user-select: none; -webkit-user-select: none; cursor: grab; }
+.esc__marco.arrastra .esc__escena { cursor: grabbing; }
+.esc__capa { position: absolute; inset: 0; pointer-events: none; }
+.esc__capa a { pointer-events: auto; }
+.esc__n, .esc__c { position: absolute; inset: 0; }
+.esc__np, .esc__cp { position: absolute; inset: 0; transition: transform .6s var(--ease); }
+.esc__marco.arrastra .esc__np, .esc__marco.arrastra .esc__cp { transition: none; }
+.esc__np { transform: translate3d(calc(var(--mx, 0) * -22px + var(--dx, 0) * .25px), calc(var(--my, 0) * -5px), 0); }
+.esc__cp { transform: translate3d(calc(var(--mx, 0) * 12px + var(--dx, 0) * .9px), calc(var(--my, 0) * 4px), 0); }
+.esc__marca { position: absolute; left: 0; right: 0; top: calc(var(--h) * .045); margin: 0; text-align: center; font: 700 clamp(13px, 1.3vw, 18px)/1 var(--f-titulo); letter-spacing: .5em; text-indent: .5em; text-transform: uppercase; color: rgba(18, 19, 21, .55); }
+.esc__nombre, .esc__medir { font: 800 120px/1 var(--f-titulo); letter-spacing: -.035em; text-transform: uppercase; white-space: nowrap; }
+.esc__nombre { position: absolute; left: 0; right: 0; top: calc(var(--h) * .09); margin: 0; text-align: center;
+  background: linear-gradient(180deg, rgba(18, 19, 21, .24) 8%, rgba(18, 19, 21, .07) 88%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.esc__medir { position: absolute; left: -9999px; top: 0; visibility: hidden; font-size: 100px; }
+/* el coche mide, como mucho, el 72% del ancho y el 70% del alto del escenario (js/escaparate.js usa las mismas cifras para colocar el nombre) */
+.esc__c { --suelo: calc(var(--h) * .1); --ancho: min(72%, calc(var(--h) * .7 * var(--ar))); }
+.esc__coche { position: absolute; left: 50%; bottom: var(--suelo); width: var(--ancho); transform: translateX(-50%); display: block; -webkit-tap-highlight-color: transparent; }
+.esc__coche img { display: block; width: 100%; height: auto; filter: drop-shadow(0 6px 10px rgba(18, 19, 21, .16)); pointer-events: none; }
+.esc__sombra { position: absolute; left: 50%; bottom: calc(var(--suelo) - var(--h) * .035); width: calc(var(--ancho) * .98); height: calc(var(--h) * .07); transform: translateX(-50%); background: radial-gradient(closest-side, rgba(18, 19, 21, .5), rgba(18, 19, 21, .18) 58%, transparent); filter: blur(6px); }
+.esc__coche--foto { --ancho: min(58%, calc(var(--h) * .8)); bottom: calc(var(--suelo) - 3%); border-radius: 22px; overflow: hidden; box-shadow: var(--sombra-2); }
+.esc__coche--foto img { filter: none; }
+.esc__flecha { position: absolute; z-index: 4; top: 50%; width: 54px; height: 54px; margin-top: -27px; display: grid; place-items: center; border-radius: 50%; border: 1px solid rgba(18, 19, 21, .16); background: rgba(255, 255, 255, .72); color: var(--texto); cursor: pointer; backdrop-filter: blur(8px); transition: background .25s, color .25s, border-color .25s, transform .25s var(--ease); }
+.esc__flecha:hover { background: var(--negro); border-color: var(--negro); color: #fff; }
+.esc__flecha:active { transform: scale(.94); }
+.esc__flecha--ant { left: clamp(10px, 2.4vw, 32px); }
+.esc__flecha--sig { right: clamp(10px, 2.4vw, 32px); }
+.esc__flecha .ico { width: 22px; height: 22px; stroke-width: 2; }
+.esc__ilus { position: absolute; z-index: 2; left: 0; right: 0; bottom: 6px; margin: 0; text-align: center; font: 600 10.5px/1 var(--f-texto); letter-spacing: .12em; text-transform: uppercase; color: var(--texto-3); pointer-events: none; }
+.esc__marco.sin-coches .esc__flecha { display: none; }
+.esc__vacio { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 16px; padding: 0 24px; text-align: center; color: var(--texto-2); font-size: 17px; }
+.esc__vacio p { margin: 0; }
+
+/* datos, precio y botones */
+.esc__info { position: relative; z-index: 3; display: grid; justify-items: center; gap: 10px; padding: 4px 24px 4px; text-align: center; min-height: 136px; align-content: start; }
+.esc__version { margin: 0; font: 500 15px/1.3 var(--f-texto); color: var(--texto-2); }
+.esc__datos { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.esc__datos li { display: inline-flex; align-items: center; gap: 7px; min-height: 34px; padding: 0 13px; border-radius: 999px; background: rgba(255, 255, 255, .62); border: 1px solid rgba(18, 19, 21, .08); font: 600 13.5px/1 var(--f-texto); color: var(--texto); }
+.esc__datos .ico { width: 16px; height: 16px; color: var(--texto-2); }
+.esc__dgt span { display: grid; place-items: center; min-width: 20px; height: 20px; padding: 0 5px; border-radius: 6px; background: var(--c); color: #fff; font-size: 11.5px; font-weight: 700; }
+.esc__accion { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px 14px; margin-top: 6px; }
+.esc__precio { margin: 0 10px 0 0; display: grid; justify-items: end; line-height: 1.15; text-align: right; }
+.esc__precio b { font: 700 28px/1 var(--f-titulo); letter-spacing: -.02em; }
+.esc__precio span { font-size: 13px; color: var(--texto-2); }
+.esc__precio--c { font: 600 15px/1 var(--f-texto); color: var(--texto-2); }
+
+/* tira de miniaturas y contador */
+.esc__pie { position: relative; z-index: 3; display: flex; align-items: center; gap: 18px; padding: 6px 24px 16px; }
+.esc__tira { position: relative; flex: 1; min-width: 0; display: flex; gap: 8px; overflow-x: auto; padding: 10px 4px 8px; scrollbar-width: none; scroll-snap-type: x proximity;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 22px, #000 calc(100% - 22px), transparent); mask-image: linear-gradient(90deg, transparent, #000 22px, #000 calc(100% - 22px), transparent); }
+.esc__tira::-webkit-scrollbar { display: none; }
+.esc__mini { flex: none; scroll-snap-align: center; width: 108px; display: grid; justify-items: center; gap: 5px; padding: 8px 6px 7px; border: 1px solid transparent; border-radius: 14px; background: none; cursor: pointer; font: 600 11.5px/1.1 var(--f-texto); color: var(--texto-2); transition: background .25s, border-color .25s, color .25s, transform .3s var(--ease), box-shadow .3s; }
+.esc__mini img { width: 100%; height: 46px; object-fit: contain; opacity: .7; transition: opacity .25s; }
+.esc__mini:hover img { opacity: 1; }
+.esc__mini.activo { background: #fff; border-color: rgba(18, 19, 21, .1); color: var(--texto); box-shadow: 0 8px 20px -12px rgba(18, 19, 21, .45); transform: translateY(-2px); }
+.esc__mini.activo img { opacity: 1; }
+.esc__cuenta { flex: none; margin: 0; font: 500 13px/1 var(--f-texto); letter-spacing: .14em; color: var(--texto-3); white-space: nowrap; }
+.esc__cuenta b { font: 300 34px/1 var(--f-titulo); letter-spacing: -.02em; color: var(--texto); margin-right: 6px; }
+.esc__vivo { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.esc__nota { margin-top: 14px; }
+
+/* hasta que el escaparate no entra en pantalla, el coche espera fuera de escena */
+.esc__marco.espera .esc__n, .esc__marco.espera .esc__c, .esc__marco.espera .esc__info { opacity: 0; }
+
+@media (max-width: 960px) {
+  .esc__marca { letter-spacing: .4em; }
+}
+@media (max-width: 700px) {
+  .seccion__cab--fila { flex-wrap: wrap; }
+  .vistas { width: 100%; }
+  .vistas__b { flex: 1; justify-content: center; padding: 0 10px; }
+  .esc__marco { border-radius: 22px; }
+  .esc__tipos { padding: 14px 14px 0; }
+  .esc__escena { --h: clamp(230px, 68vw, 300px); }
+  .esc__c { --ancho: min(94%, calc(var(--h) * .7 * var(--ar))); }
+  .esc__flecha { width: 40px; height: 40px; margin-top: 0; top: auto; bottom: 8px; }
+  .esc__info { padding: 2px 14px; min-height: 0; gap: 9px; }
+  .esc__datos li { min-height: 31px; padding: 0 11px; font-size: 12.5px; }
+  .esc__accion .btn { flex: 1 1 140px; }
+  .esc__precio { width: 100%; justify-items: center; margin: 0; text-align: center; }
+  .esc__pie { padding: 10px 10px 16px; }
+  .esc__cuenta { display: none; }
+  .esc__mini { width: 92px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .esc__np, .esc__cp { transform: none; transition: none; }
+  .esc__marco { transition: none; }
+}

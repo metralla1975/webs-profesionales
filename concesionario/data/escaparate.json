@@ -1,0 +1,204 @@
+{
+ "coches": {
+  "kia-xceed-2024-4712": {
+   "foto": 1,
+   "corte": "",
+   "w": 707,
+   "h": 587,
+   "tono": {
+    "h": 330,
+    "s": 0.72
+   }
+  },
+  "volkswagen-golf-2017-4705": {
+   "foto": 1,
+   "w": 1070,
+   "h": 609,
+   "corte": "der",
+   "tono": {
+    "h": 205,
+    "s": 0.59
+   }
+  },
+  "toyota-hilux-2021-4699": {
+   "foto": 1,
+   "w": 1015,
+   "h": 570,
+   "corte": "",
+   "tono": null
+  },
+  "renault-kangoo-2021-4693": {
+   "foto": 1,
+   "w": 1060,
+   "h": 723,
+   "corte": "",
+   "tono": null
+  },
+  "seat-leon-2016-4686": {
+   "foto": 1,
+   "w": 745,
+   "h": 612,
+   "corte": "",
+   "tono": null
+  },
+  "volvo-xc60-2022-4680": {
+   "foto": 1,
+   "w": 693,
+   "h": 566,
+   "corte": "",
+   "tono": null
+  },
+  "skoda-karoq-2023-4673": {
+   "foto": 1,
+   "w": 891,
+   "h": 593,
+   "corte": "",
+   "tono": null
+  },
+  "nissan-qashqai-2019-4667": {
+   "foto": 1,
+   "w": 1037,
+   "h": 593,
+   "corte": "",
+   "tono": null
+  },
+  "bmw-x1-2021-4660": {
+   "foto": 1,
+   "w": 842,
+   "h": 673,
+   "corte": "",
+   "tono": {
+    "h": 218,
+    "s": 0.57
+   }
+  },
+  "nissan-navara-2020-4654": {
+   "foto": 1,
+   "w": 709,
+   "h": 587,
+   "corte": "",
+   "tono": null
+  },
+  "seat-ibiza-2021-4648": {
+   "foto": 1,
+   "corte": "",
+   "w": 936,
+   "h": 514,
+   "tono": {
+    "h": 347,
+    "s": 0.81
+   }
+  },
+  "ford-transit-custom-2022-4642": {
+   "foto": 1,
+   "w": 1043,
+   "h": 680,
+   "corte": "",
+   "tono": null
+  },
+  "toyota-hilux-2020-4636": {
+   "foto": 2,
+   "w": 1080,
+   "h": 916,
+   "corte": "der",
+   "tono": null
+  },
+  "toyota-land-cruiser-2021-4629": {
+   "foto": 2,
+   "w": 1042,
+   "h": 851,
+   "corte": "der",
+   "tono": null
+  },
+  "nissan-qashqai-2020-4616": {
+   "foto": 1,
+   "w": 1075,
+   "h": 684,
+   "corte": "",
+   "tono": null
+  },
+  "hyundai-i30-2022-4607": {
+   "foto": 1,
+   "w": 887,
+   "h": 699,
+   "corte": "",
+   "tono": {
+    "h": 211,
+    "s": 0.6
+   }
+  },
+  "renault-kangoo-2021-4595": {
+   "foto": 1,
+   "w": 1072,
+   "h": 697,
+   "corte": "",
+   "tono": null
+  },
+  "volkswagen-golf-2022-4583": {
+   "foto": 1,
+   "w": 846,
+   "h": 705,
+   "corte": "",
+   "tono": null
+  },
+  "hyundai-tucson-2023-4576": {
+   "foto": 1,
+   "w": 998,
+   "h": 746,
+   "corte": "",
+   "tono": {
+    "h": 214,
+    "s": 0.6
+   }
+  },
+  "renault-clio-2022-4570": {
+   "foto": 1,
+   "w": 968,
+   "h": 633,
+   "corte": "",
+   "tono": null
+  },
+  "volkswagen-golf-2022-4558": {
+   "foto": 2,
+   "w": 1018,
+   "h": 715,
+   "corte": "",
+   "tono": null
+  },
+  "renault-megane-2021-4537": {
+   "foto": 2,
+   "w": 971,
+   "h": 756,
+   "corte": "",
+   "tono": null
+  },
+  "volkswagen-golf-2022-4525": {
+   "foto": 1,
+   "w": 767,
+   "h": 618,
+   "corte": "",
+   "tono": null
+  },
+  "citroen-c3-2021-4513": {
+   "foto": 1,
+   "w": 1032,
+   "h": 549,
+   "corte": "",
+   "tono": null
+  },
+  "volkswagen-t-roc-2022-4494": {
+   "foto": 1,
+   "w": 947,
+   "h": 641,
+   "corte": "",
+   "tono": null
+  },
+  "land-rover-discovery-sport-2018-4387": {
+   "foto": 1,
+   "w": 1054,
+   "h": 633,
+   "corte": "",
+   "tono": null
+  }
+ }
+}

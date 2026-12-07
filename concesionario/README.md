@@ -23,7 +23,7 @@ cursiva para los destacados, licencia OFL) están en `fonts/`. La web no carga n
 Para enseñarla sin servidor (un solo archivo que se abre con doble clic o se manda por correo):
 
 ```bash
-python3 herramientas/empaquetar.py   # → dist/huertas-demo.html (≈7 MB, fotos a 540 px incrustadas)
+python3 herramientas/empaquetar.py   # → dist/huertas-demo.html (≈19 MB: fotos del stock a 540 px, los 135 fotogramas de la revisión y los recortes del escaparate incrustados)
 ```
 
 ## Qué hay en cada sección
@@ -32,7 +32,7 @@ python3 herramientas/empaquetar.py   # → dist/huertas-demo.html (≈7 MB, foto
 |---------|----------|----------|
 | Portada (`#inicio`) | Foto a pantalla completa con el texto a la izquierda (mayúsculas finas + cursiva Instrument Serif), cabecera transparente que pasa a blanca al bajar, botones "Encontrar mi coche" y "Hacer el test", y barra inferior con "Descubre", cifras y "Ver el stock". Fondo: foto a pantalla completa (`img/escenas/hero-portada.webp`, 16:9) y versión vertical para móvil (`hero-portada-movil.webp`, 4:5). **Son provisionales**; sustituir por las imágenes de IA (prompts en `PROMPTS_IA.md`). | `index.html`, `img/escenas/` |
 | Test (`#test`) | "¿Qué coche te encaja?": 4 preguntas (uso, plazas, cambio, prioridad). Puntúa cada coche del stock y enseña los 3 con más afinidad; desde ahí se ve el stock filtrado o se pasa al formulario de cita con la búsqueda ya escrita en el mensaje. | `js/test.js` |
-| Stock (`#coches`) | Los 26 vehículos reales. Filtros en columna fija (en móvil, panel a pantalla completa con "Ver N vehículos"): búsqueda, marca, tipo, cambio, combustible, etiqueta DGT, año, precio y km, con el número de coches de cada opción. Orden. Se muestran 6 y "Mostrar más". | `data/coches.json`, `js/stock.js`, `img/coches/` |
+| Stock (`#coches`) | Los 26 vehículos reales en dos vistas (pestañas **Escaparate** / **Lista y filtros**). **Escaparate**: un coche grande (hoy recortado de su foto real; cuando lleguen, imagen de IA de perfil marcada como "Imagen ilustrativa"), con el modelo en gigante detrás; se elige con flechas, teclado, deslizando el dedo o con la tira de miniaturas, y con chips por tipo. Al cambiar de coche, el coche y el nombre entran y salen por lados contrarios y el fondo toma el tono del coche. Debajo: datos, precio (o "Precio a consultar"), "Ver ficha" y "Pedir cita". **Lista**: filtros en columna fija (en móvil, panel a pantalla completa): búsqueda, marca, tipo, cambio, combustible, etiqueta DGT, año, precio y km, con el número de coches de cada opción; orden; se muestran 6 y "Mostrar más". Las dos vistas comparten los filtros. | `data/coches.json`, `data/escaparate.json`, `js/stock.js`, `js/escaparate.js`, `img/coches/`, `img/escaparate/` |
 | Ficha (`#coche/<id>`) | Página propia de cada coche, enlazable y compatible con "atrás": galería en mosaico + visor a pantalla completa (teclado y deslizar), datos, resumen, equipamiento, historial, garantía, caja fija con precio/cuota, WhatsApp con el coche ya escrito, "Pedir cita" (llega al formulario con el coche elegido), compartir y coches parecidos. | `js/stock.js`, `js/app.js` |
 | Revisión (`#revision`) | Sección fija en pantalla con 5 pasos (motor, frenos, neumáticos, batería, ITV y documentación). Cada paso muestra su pieza en 3D (renderizada con Blender, `img/revision/`) y **el scroll mueve la cámara**: orbita alrededor de la pieza y se acerca, y al llegar al final del tramo aparece el sello "Revisado". El último paso termina con una **foto real** de un coche del stock (zoom y paneo con el scroll) enlazada a su ficha. Sin movimiento o sin JS se ven los 5 pasos seguidos con la foto. | `index.html`, `js/app.js`, `blender/piezas.py` |
 | Financiación (`#financiacion`) | Barras de precio, entrada y plazo; cuota orientativa y ejemplo representativo con TIN, TAE (con la comisión de apertura), importe total adeudado y precio total a plazos. | `js/financiacion.js` |
@@ -52,6 +52,36 @@ movimiento" todo aparece sin animar.
 
 SEO: título y descripción por sección, Open Graph, datos estructurados `AutoDealer` y `Car` generados
 desde `coches.json` (sin `price` cuando el precio es "Consultar").
+
+## Escaparate: coches recortados
+
+El escaparate (`js/escaparate.js`) enseña cada coche grande, con su modelo en gigante detrás. **Hoy usa recortes de las fotos reales** del stock; el plan es
+cambiarlos por **imágenes de IA de perfil, las 26 con el mismo estilo** (kit y prompts en `PROMPTS_IA.md`, sección 3). La web marca esas imágenes como
+"Imagen ilustrativa" y avisa de que las fotos reales están en la ficha, que sigue usando solo fotos reales (el cliente tiene que ver el vehículo que compra).
+Todo se genera con `herramientas/recortar_coches.py`:
+
+```bash
+python3 -m venv /tmp/rb && /tmp/rb/bin/pip install "rembg[cpu]" pillow numpy scipy      # una vez (el modelo, ~220 MB, se baja solo)
+/tmp/rb/bin/python herramientas/recortar_coches.py --hoja /tmp/hoja.jpg --candidatas /tmp/candidatas.jpg
+/tmp/rb/bin/python herramientas/recortar_coches.py --solo kia-xceed-2024-4712 --foto kia-xceed-2024-4712=1   # un coche, forzando la foto
+```
+
+Sin `--origen` prueba las fotos 01 y 02 de cada coche, se queda con la que sale entera (si no, difumina el borde cortado contra el suelo), limpia la máscara,
+quita el halo del borde y calcula el tono dominante (el fondo del escaparate lo toma; los blancos, grises y negros lo dejan neutro). Escribe
+`img/escaparate/<id>.webp` (recorte con transparencia), `<id>-s.webp` (miniatura) y `data/escaparate.json` (foto usada, tamaño, lados cortados, tono y,
+si es de IA, `"origen": "ia"`). Un coche que aún no tenga recorte se enseña con su foto en un marco redondeado, así que añadir coches al stock no rompe
+nada: basta volver a ejecutar el script.
+
+**Imágenes de IA con el mismo estilo para todos los coches:**
+
+```bash
+python3 herramientas/kit_ia.py                 # dist/kit-imagenes-ia.zip: una carpeta por coche (2 fotos + prompt ya rellenado), LEEME.txt y tabla.csv
+/tmp/rb/bin/python herramientas/recortar_coches.py --origen /ruta/a/las/imagenes --hoja /tmp/hoja.jpg    # <id>.png (o .jpg/.webp) por coche
+```
+
+El kit da a la IA siempre lo mismo (imagen de referencia de estilo + las 2 fotos exteriores del coche + un único prompt) para que salgan idénticas en cámara,
+luz y fondo. `--origen` recorta cada imagen (o usa su transparencia si la trae), la marca como `"origen": "ia"` y deja como estaban los coches sin imagen. El color
+y los rasgos de cada coche están en `herramientas/kit_ia_rasgos.json`.
 
 ## Stock: de su web a `data/coches.json`
 

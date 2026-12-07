@@ -112,7 +112,7 @@
   }
 
   // fija los filtros desde fuera (buscador, tipos) y baja al stock
-  function aplicar({ marca = "", categoria = "", anio = "" }) {
+  function aplicar({ marca = "", categoria = "", anio = "" }, ir = true) {
     $("filtros").reset();
     $("f-km").value = $("f-km").max;
     $("f-precio").value = $("f-precio").max;
@@ -121,8 +121,10 @@
     $$('input[name="categoria"]').forEach((i) => (i.checked = i.value === categoria));
     st.limite = PAGINA;
     pintar();
+    if (!ir) return;
     if (location.hash !== "#coches") history.pushState(null, "", "#coches");
-    document.dispatchEvent(new CustomEvent("ir", { detail: "coches" }));
+    // con el escaparate a la vista se baja directamente a él (el coche y sus filtros), no al título de la sección
+    document.dispatchEvent(new CustomEvent("ir", { detail: $("esc-marco") && !$("escaparate").hidden ? "esc-marco" : "coches" }));
   }
 
   /* ------------------------------------------------------------ filtros */
@@ -240,6 +242,11 @@
       ? lista.slice(0, st.limite).map((c) => tarjeta(c, !st.vistos.has(c.id))).join("")
       : `<li class="vacio">Ahora mismo no tenemos un coche con esos filtros.<br>Cuéntanos qué buscas y te avisamos cuando entre: <a href="#contacto">contacto</a>.</li>`;
     st.vistos = new Set(mostrados.map((c) => c.id));
+    // el escaparate (js/escaparate.js) enseña la misma lista; los filtros que no son el tipo los cuenta aparte
+    st.lista = lista;
+    st.otros = [f.texto, f.marca, f.anio, f.km < +$("f-km").max, st.filtroPrecio && f.precio < +$("f-precio").max,
+      f.categoria.length > 1, f.combustible.length, f.cambio.length, f.etiqueta.length].filter(Boolean).length;
+    document.dispatchEvent(new CustomEvent("stock:pintado"));
   }
 
   function tarjeta(c, anima) {
@@ -375,5 +382,18 @@
     montarFicha();
     iniciar();
   });
-  window.Stock = { mostrarFicha, estado: st, aplicar, ruta, nombre, PLURAL };
+  // el tipo se elige desde el escaparate: deja marcada solo esa categoría (o ninguna) y repinta la lista
+  const soloTipo = (cat) => {
+    $$('input[name="categoria"]').forEach((i) => (i.checked = !!cat && i.value === cat));
+    st.limite = PAGINA;
+    pintar();
+  };
+  const tipoActual = () => {
+    const c = $$('input[name="categoria"]:checked').map((i) => i.value);
+    return c.length === 1 ? c[0] : "";
+  };
+  window.Stock = {
+    mostrarFicha, estado: st, aplicar, ruta, nombre, PLURAL, ICO, ETIQUETAS, eur, km, conPrecio, precioTxt, cuotaTarjeta, etqTxt,
+    porCategoria, soloTipo, tipoActual, salvo: (k) => filtrar(leerFiltros(), k),
+  };
 })();

@@ -117,9 +117,108 @@ Blender por `blender/piezas.py`, con la cámara orbitando con el scroll, y el ú
 
 ---
 
-## 3 · Stock
+## 3 · Escaparate del stock: una imagen por coche, todas iguales
 
-Ya no hace falta generar fotos: el stock usa las fotos reales de su web (`herramientas/importar_web_cliente.py`).
+El escaparate de `#coches` enseña cada coche grande, **de perfil y mirando a la izquierda**, con su modelo en gigante detrás.
+Hasta que haya imágenes de IA usa recortes de las fotos reales (`img/escaparate/`). Para que las 26 imágenes de IA salgan
+**idénticas en estilo** (misma cámara, misma luz, mismo fondo y mismo tamaño) a cada coche se le da siempre lo mismo:
+
+1. **La referencia de estilo** (`_REFERENCIA.png`): la primera imagen buena de la serie, no una foto de otro coche. Así copia la cámara,
+   la luz y el encuadre. (Si pones como referencia el coche de otra web, la IA tiende a copiar también su forma.)
+2. **Las fotos 01 (delantera) y 02 (trasera) del coche:** le dicen *qué coche es*. Las demás fotos son interior y maletero.
+3. **Un único prompt** con marca, modelo, año, color y rasgos ya escritos.
+
+Todo en el mismo chat o proyecto del generador, y si se desvía del estilo, se vuelve a adjuntar la referencia y se repite ese coche.
+Mejor si exporta PNG con fondo transparente; si no, el fondo gris liso se recorta solo.
+
+**Kit listo:** `python3 herramientas/kit_ia.py` crea `dist/kit-imagenes-ia.zip` con una carpeta por coche (sus 2 fotos en JPG + su
+`prompt.txt` rellenado), `tabla.csv` y `LEEME.txt`. El color y los rasgos de cada coche están en `herramientas/kit_ia_rasgos.json`.
+
+**Prompt de referencia** (solo el coche 1; no lleva imagen de estilo, la crea):
+
+```
+Professional automotive studio photograph of the car shown in the attached photos (images 1 and 2): a {COLOR} {MARCA MODELO} ({AÑO}), {RASGOS}.
+Reproduce THIS exact car faithfully: same body shape, paint colour, wheels, headlights, grille and trim as in the photos. Do not restyle,
+modernise or invent details; ignore the street, the building and the little logo in the corner of the photos.
+
+Composition (fixed for the whole series of cars): pure side profile, exactly 90 degrees, the car facing LEFT, wheels perfectly horizontal
+and the tyres' contact line at the same height; camera at the car's mid-height with a long 85 mm lens look and no perspective distortion;
+the whole car in frame, centred, filling about 80% of the image width; wide 3:2 landscape image; seamless flat light grey (#E3E3DF) studio
+background with no horizon line, no floor texture and no objects; soft, even, diffused studio light from above and the front with gentle
+highlights along the bodywork and clean reflections of a plain studio (no buildings, trees or sky); a single soft, subtle contact shadow
+directly under the tyres and nothing else on the floor.
+Spotless car, closed doors and windows, steering centred so the wheels look straight. No people, no text, no dealership signs, no watermark,
+no license plate characters (leave the plate area plain), no extra logos: only the car's own badges.
+```
+
+**Prompt del resto de coches** (con `_REFERENCIA.png` como imagen 1 y las 2 fotos del coche como 2 y 3):
+
+```
+Image 1 is the STYLE REFERENCE of this series: copy its exact setup (camera angle and height, lens, framing, size and position of the car in
+the frame, lighting, background colour and contact shadow). Do NOT copy its car.
+The other attached photos (images 2 and 3) show the car to portray: a {COLOR} {MARCA MODELO} ({AÑO}), {RASGOS}. Reproduce THIS exact car
+faithfully: body shape, paint colour, wheels, headlights, grille and trim. Do not restyle, modernise or invent details; ignore the street,
+the building and the little logo in the corner of the photos.
+
+Make a new image with exactly the same setup as image 1 (same composition as the reference prompt: pure side profile facing LEFT, flat light
+grey #E3E3DF studio background, one soft contact shadow under the tyres, car centred at about 80% of the width, 3:2 landscape), but with
+this car. Same lighting and same look as image 1.
+Spotless car, closed doors and windows, steering centred so the wheels look straight. No people, no text, no dealership signs, no watermark,
+no license plate characters (leave the plate area plain), no extra logos: only the car's own badges.
+```
+
+(El prompt de cada carpeta del kit lleva la composición completa escrita, no la abreviatura de arriba.)
+
+**Los 26 coches**, en el orden del kit y con el nombre con el que hay que guardar cada imagen:
+
+| Nº | Coche | Año | Color | Guardar como |
+|---:|---|---:|---|---|
+| 1 | Kia XCeed 1.6 CRDi 136 CV Hybrid | 2024 | metallic red | `kia-xceed-2024-4712.png` |
+| 2 | Volkswagen Golf 1.6 TDI 115 CV | 2017 | dark metallic grey (graphite) | `volkswagen-golf-2017-4705.png` |
+| 3 | Toyota Hilux 2.4 D-4D 150 CV | 2021 | white | `toyota-hilux-2021-4699.png` |
+| 4 | Renault Kangoo 1.5 dCi 95 CV | 2021 | white | `renault-kangoo-2021-4693.png` |
+| 5 | Seat León 1.6 TDI 110 CV | 2016 | white | `seat-leon-2016-4686.png` |
+| 6 | Volvo XC60 2.0 B4 200 CV 4×4 | 2022 | dark metallic grey (almost black) | `volvo-xc60-2022-4680.png` |
+| 7 | Skoda Karoq 2.0 TDI 115 CV | 2023 | black | `skoda-karoq-2023-4673.png` |
+| 8 | Nissan Qashqai 1.7 dCi 150 CV 4×4 | 2019 | pearl white | `nissan-qashqai-2019-4667.png` |
+| 9 | BMW X1 18d 150 CV sDrive | 2021 | dark metallic blue | `bmw-x1-2021-4660.png` |
+| 10 | Nissan Navara 2.3 dCi 160 CV | 2020 | white | `nissan-navara-2020-4654.png` |
+| 11 | Seat Ibiza 1.6 TDI 95 CV | 2021 | red | `seat-ibiza-2021-4648.png` |
+| 12 | Ford Transit Custom 2.0 EcoBlue 130 CV | 2022 | white | `ford-transit-custom-2022-4642.png` |
+| 13 | Toyota Hilux 2.4 D-4D 150 CV Doble Cabina | 2020 | white | `toyota-hilux-2020-4636.png` |
+| 14 | Toyota Land Cruiser 2.8 D-4D 177 CV | 2021 | white | `toyota-land-cruiser-2021-4629.png` |
+| 15 | Nissan Qashqai 1.5 dCi 115 CV | 2020 | pearl white | `nissan-qashqai-2020-4616.png` |
+| 16 | Hyundai i30 1.6 CRDi 116 CV | 2022 | black | `hyundai-i30-2022-4607.png` |
+| 17 | Renault Kangoo 1.5 dCi 80 CV | 2021 | white with a dark grey front bumper | `renault-kangoo-2021-4595.png` |
+| 18 | Volkswagen Golf 2.0 TDI 115 CV | 2022 | white | `volkswagen-golf-2022-4583.png` |
+| 19 | Hyundai Tucson 1.6 CRDi 116 CV 4x2 | 2023 | dark metallic grey (graphite) | `hyundai-tucson-2023-4576.png` |
+| 20 | Renault Clio 1.5 dCi 100 CV | 2022 | white | `renault-clio-2022-4570.png` |
+| 21 | Volkswagen Golf 2.0 TDI 115 CV | 2022 | white | `volkswagen-golf-2022-4558.png` |
+| 22 | Renault Mégane 1.5 Blue dCi 115 CV | 2021 | white | `renault-megane-2021-4537.png` |
+| 23 | Volkswagen Golf 2.0 TDI 115 CV | 2022 | white | `volkswagen-golf-2022-4525.png` |
+| 24 | Citroën C3 1.5 BlueHDi 100 CV | 2021 | white | `citroen-c3-2021-4513.png` |
+| 25 | Volkswagen T-Roc 2.0 TDI 115 CV | 2022 | metallic grey | `volkswagen-t-roc-2022-4494.png` |
+| 26 | Land Rover Discovery Sport 2.0 TD4 150 CV 4×4 | 2018 | white | `land-rover-discovery-sport-2018-4387.png` |
+
+**Qué revisar en cada imagen:** perfil exacto y ruedas en la misma línea que la referencia; es el mismo coche que en las fotos (color, llantas, faros,
+parrilla, barras del techo, cabina de la Hilux...); cuatro ruedas bien hechas; sin texto, sin matrícula con letras y sin logotipos inventados; fondo gris liso.
+
+**Meterlas en la web:**
+
+```bash
+/tmp/rb/bin/python herramientas/recortar_coches.py --origen /ruta/a/las/imagenes --hoja /tmp/hoja.jpg
+```
+
+Recorta cada `<id>.png` (o `.jpg`/`.webp`) con el mismo modelo y el mismo postproceso que los recortes de fotos, escribe `img/escaparate/<id>.webp` y
+marca el coche como `"origen": "ia"` en `data/escaparate.json`; la web entonces añade "Imagen ilustrativa" y el aviso de que las fotos reales están
+en la ficha. Los coches de los que no haya imagen siguen con su recorte de la foto real. Sube a git los `.webp` de `img/escaparate/`, no las imágenes originales.
+
+**Aviso:** una imagen de IA de un coche de segunda mano puede inducir a error al comprador (un golpe que no sale, unas llantas distintas). Por eso la web
+la marca como ilustrativa y la ficha de cada coche solo usa sus fotos reales. No pidas que "mejore" el coche.
+
+## 4 · Stock (fotos reales y giro 360°)
+
+El stock de la ficha y de la lista usa las fotos reales de su web (`herramientas/importar_web_cliente.py`); no se generan con IA.
 
 ### Giro 360° de un coche (opcional)
 

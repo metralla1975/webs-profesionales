@@ -956,15 +956,37 @@
   </div>
 </section>
 
-<section class="seccion seccion--gris" id="coches" data-seo-title="Coches de ocasión en stock · Huertas Premium Cars" aria-labelledby="coches-titulo">
+<section class="seccion seccion--gris seccion--esc" id="coches" data-seo-title="Coches de ocasión en stock · Huertas Premium Cars" aria-labelledby="coches-titulo">
   <div class="contenedor">
     <header class="seccion__cab seccion__cab--fila">
       <div>
         <p class="antetitulo">Stock disponible</p>
         <h2 class="titulo-2" id="coches-titulo">Nuestros coches</h2>
       </div>
+      <div class="vistas" role="tablist" aria-label="Cómo ver el stock">
+        <button type="button" role="tab" class="vistas__b" id="vista-esc" aria-selected="true" aria-controls="escaparate"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="11" rx="2"/><path d="M8 20h8M12 16v4"/></svg>Escaparate</button>
+        <button type="button" role="tab" class="vistas__b" id="vista-lista" aria-selected="false" aria-controls="lista" tabindex="-1"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01"/></svg>Lista y filtros</button>
+      </div>
     </header>
-    <div class="stock">
+    <div class="esc" id="escaparate" role="tabpanel" aria-labelledby="vista-esc">
+      <div class="esc__marco" id="esc-marco" role="group" aria-roledescription="carrusel" aria-label="Coches en stock" tabindex="0">
+        <div class="esc__halo" aria-hidden="true"></div>
+        <div class="esc__tipos" id="esc-tipos" role="group" aria-label="Tipo de coche"></div>
+        <div class="esc__escena" id="esc-escena">
+          <p class="esc__ilus" id="esc-ilus" hidden>Imagen ilustrativa</p>
+          <button type="button" class="esc__flecha esc__flecha--ant" id="esc-ant" aria-label="Coche anterior"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 5-7 7 7 7"/></svg></button>
+          <button type="button" class="esc__flecha esc__flecha--sig" id="esc-sig" aria-label="Coche siguiente"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 5 7 7-7 7"/></svg></button>
+        </div>
+        <div class="esc__info" id="esc-info"></div>
+        <div class="esc__pie">
+          <div class="esc__tira" id="esc-tira" role="group" aria-label="Elegir coche"></div>
+          <p class="esc__cuenta" id="esc-cuenta" aria-hidden="true"></p>
+        </div>
+        <p class="esc__vivo" id="esc-vivo" aria-live="polite"></p>
+      </div>
+      <p class="nota esc__nota">Coches reales del stock, recortados de las fotos de huertaspremiumcars.com. Precio a consultar salvo que se indique.</p>
+    </div>
+    <div class="stock" id="lista" role="tabpanel" aria-labelledby="vista-lista" hidden>
       <aside class="filtros" id="filtros-panel" aria-label="Filtros">
         <div class="filtros__cab">
           <h3>Filtros</h3>
@@ -1368,6 +1390,7 @@
 <script src="js/stock.js" defer></script>
 <script src="js/formularios.js" defer></script>
 <script src="js/test.js" defer></script>
+<script src="js/escaparate.js" defer></script>
 <script src="js/app.js" defer></script>
 </body>
 </html>

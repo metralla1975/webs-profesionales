@@ -38,6 +38,11 @@ for c in datos["coches"]:
 for f in sorted((R / "img/revision").glob("*.webp")):
     imgs[f"img/revision/{f.name}"] = datos_uri(f)
 
+# recortes del escaparate (js/escaparate.js los pide por ruta con window.__IMG y lee window.__ESC)
+for f in sorted((R / "img/escaparate").glob("*.webp")):
+    imgs[f"img/escaparate/{f.name}"] = datos_uri(f)
+escaparate = json.loads(leer("data/escaparate.json"))
+
 stock = leer("js/stock.js")
 stock = stock.replace("const ruta = (c, n, peque) =>", "const ruta_ = (c, n, peque) =>", 1)
 stock = stock.replace("  const nombre = (c) =>", "  const ruta = (c, n, p) => window.__r(ruta_(c, n, p));\n  const nombre = (c) =>", 1)
@@ -46,9 +51,9 @@ assert "ruta_" in stock and "window.__r(ruta_" in stock
 app = leer("js/app.js")
 
 js = "\n;\n".join([
-    "window.__DATOS = " + json.dumps(datos, ensure_ascii=False) + ";\nwindow.__IMG = " + json.dumps(imgs)
+    "window.__DATOS = " + json.dumps(datos, ensure_ascii=False) + ";\nwindow.__ESC = " + json.dumps(escaparate) + ";\nwindow.__IMG = " + json.dumps(imgs)
     + r';window.__r = (p) => window.__IMG[p.replace(/(\d\d)\.webp$/, "$1-s.webp")] || p;',
-    leer("js/financiacion.js"), stock, leer("js/formularios.js"), leer("js/test.js"), app,
+    leer("js/financiacion.js"), stock, leer("js/formularios.js"), leer("js/test.js"), leer("js/escaparate.js"), app,
 ])
 
 # quitar enlaces a archivos externos y meterlo todo dentro
