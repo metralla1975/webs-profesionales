@@ -62,6 +62,7 @@
 
   /* ------------------------------------------------------------ portada: buscador y tipos */
   function montarBuscador() {
+    if (!$("buscador")) return; // la portada ya no lleva buscador
     uniq("marca").sort().forEach((m) => $("b-marca").add(new Option(m, m)));
     porCategoria().forEach((t) => $("b-tipo").add(new Option(PLURAL[t] || t, t)));
     uniq("anio").sort((a, b) => b - a).forEach((a) => $("b-anio").add(new Option(a, a)));
@@ -90,6 +91,7 @@
   const FLECHA = '<span class="tipo__flecha" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>';
 
   function pintarTipos() {
+    if (!$("tipos-lista")) return; // tampoco las tarjetas de tipo
     const n = (k) => `${k} ${k === 1 ? "vehículo" : "vehículos"}`;
     const item = (t, txt, cant) => `<li data-aparece><a class="tipo" href="#coches" data-tipo="${esc(t)}">
         ${silueta(t || "todos")}
