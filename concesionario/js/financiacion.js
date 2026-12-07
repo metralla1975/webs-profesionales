@@ -4,8 +4,11 @@
 
   const CONF = { tin: 7.99, comision: 3.0 }; // se sobrescribe con data/coches.json
 
-  const eur = (v, dec = 0) =>
-    new Intl.NumberFormat("es-ES", { minimumFractionDigits: dec, maximumFractionDigits: dec }).format(v);
+  /* formato español con punto de miles siempre (Intl no agrupa los números de 4 cifras) */
+  const eur = (v, dec = 0) => {
+    const [ent, d] = Math.abs(v).toFixed(dec).split(".");
+    return (v < 0 ? "-" : "") + ent.replace(/\B(?=(\d{3})+(?!\d))/g, ".") + (d ? "," + d : "");
+  };
 
   function cuota(capital, meses, tin = CONF.tin) {
     if (capital <= 0) return 0;

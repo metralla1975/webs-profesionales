@@ -113,7 +113,7 @@
     const filas = [
       ["Coche", v("t-matricula") ? v("t-matricula").toUpperCase() : `${v("t-marca")} ${v("t-modelo")}`],
       ["Año", v("t-anio")],
-      ["Kilómetros", new Intl.NumberFormat("es-ES").format(+v("t-km").replace(/[.\s]/g, "")) + " km"],
+      ["Kilómetros", window.Fin.eur(+v("t-km").replace(/[.\s]/g, "")) + " km"],
       ["Estado", est ? est.value : ""],
       ["Fotos", $("t-fotos").files.length ? `${$("t-fotos").files.length} (no se envían en la demo)` : "Sin fotos"],
       ["Nombre", v("t-nombre")],

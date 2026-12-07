@@ -8,7 +8,7 @@
   const tactil = matchMedia("(hover: none), (pointer: coarse)").matches;
   const estrecho = matchMedia("(max-width: 900px)").matches;
   const FRAMES = 160;
-  const OPC_SEQ = { vertical: { ancho: 1.75, alignY: 0.46 }, paso: estrecho ? 2 : 1 };
+  const OPC_SEQ = { vertical: { ancho: 2.0, alignY: 0.36 }, paso: estrecho ? 2 : 1 };
 
   if (reducido) html.classList.add("estatico");
 
@@ -113,7 +113,12 @@
       num.textContent = Math.round(Math.min(1, Math.max(0, (f - 60) / 66)) * 150);
       if (!puntos) return;
       const W = rev.cw;
+      // en pantallas estrechas solo la etiqueta más reciente lleva texto; las demás quedan como punto con check
+      const estrecha = W < 700;
+      const visibles = puntos.filter((p) => fr >= p.desde && fr < p.hasta);
+      const reciente = visibles.length ? visibles[visibles.length - 1] : null;
       puntos.forEach((p) => {
+        p.el.classList.toggle("compacta", estrecha && p !== reciente);
         const vis = fr >= p.desde && fr < p.hasta;
         const ok = fr >= p.check;
         const [nx, ny] = p.pos[fr - 1];
@@ -208,7 +213,7 @@
   secciones.forEach((s) => io.observe(s));
 
   /* ------------------------------------------------------------ contadores */
-  const fmt = (v, miles) => (miles ? new Intl.NumberFormat("es-ES").format(v) : String(v));
+  const fmt = (v, miles) => (miles ? window.Fin.eur(v) : String(v));
   const ioc = new IntersectionObserver((ents) => {
     ents.forEach((en) => {
       if (!en.isIntersecting) return;

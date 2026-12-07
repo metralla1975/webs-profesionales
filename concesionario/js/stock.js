@@ -6,8 +6,8 @@
   const WA = "34600000412";
   const ETIQUETAS = { "0": "#1d6fd8", "ECO": "#2c9f8e", "C": "#2f9e44", "B": "#e2b100" };
   const $ = (id) => document.getElementById(id);
-  const eur = (v) => new Intl.NumberFormat("es-ES").format(v);
-  const km = (v) => new Intl.NumberFormat("es-ES").format(v) + " km";
+  const eur = (v) => window.Fin.eur(v);
+  const km = (v) => window.Fin.eur(v) + " km";
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
   const st = { coches: [], conf: {}, f: {} };
@@ -17,7 +17,7 @@
     const f = st.conf;
     return Math.round(window.Fin.cuota(c.precio - (f.entrada_tarjeta || 0), f.meses_tarjeta || 84));
   };
-  const esNuevo = (c) => (Date.now() - new Date(c.alta).getTime()) / 864e5 < 10;
+  const esNuevo = (c) => (Date.now() - new Date(c.alta).getTime()) / 864e5 < 7;
 
   async function iniciar() {
     let datos;
