@@ -103,6 +103,7 @@ p{margin:0}
 .tag{color:var(--acc)!important;font-weight:600;font-size:15px}
 .chips{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:8px}
 .chips li{border:1px solid var(--line-d);border-radius:99px;padding:6px 14px;font-size:14px;color:#dedcd6}
+.case__link{justify-self:start;margin-top:4px}
 .note{font-size:14px;color:var(--soft-d)!important}
 
 /* Servicios */
