@@ -152,7 +152,14 @@
     grupo("f-cambio", uniq("cambio"), "cambio");
     grupo("f-combustible", uniq("combustible"), "combustible");
     grupo("f-etiqueta", ["0", "ECO", "C", "B", "Sin etiqueta"].filter((e) => cs.some((c) => c.etiqueta === e)), "etiqueta", (v) => (v === "0" ? "0 emisiones" : v));
-    const repintar = () => ((st.limite = PAGINA), pintar());
+    // al filtrar o reordenar la lista cambia de largo y el navegador te deja más abajo, fuera del catálogo:
+    // si el principio de los resultados ya no se ve, volvemos a él
+    const verResultados = () => requestAnimationFrame(() => {
+      const el = document.querySelector(".stock");
+      if (!el || el.closest("[hidden]")) return;
+      if (el.getBoundingClientRect().top < 96) el.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
+    });
+    const repintar = () => ((st.limite = PAGINA), pintar(), verResultados());
     $("filtros").addEventListener("input", repintar);
     $("filtros").addEventListener("change", repintar);
     $("f-orden").addEventListener("change", repintar);
@@ -175,7 +182,7 @@
     $("f-cerrar").addEventListener("click", () => abrirPanel(false));
     $("f-ver").addEventListener("click", () => {
       abrirPanel(false);
-      $("coches").scrollIntoView({ behavior: "smooth" });
+      verResultados();
     });
     panel.addEventListener("keydown", (e) => e.key === "Escape" && abrirPanel(false));
   }
