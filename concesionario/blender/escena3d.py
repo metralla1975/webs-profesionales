@@ -21,7 +21,7 @@ PH = os.path.join(AQUI, "ph")
 # --------------------------------------------------------------------------------------------
 # Argumentos y render
 # --------------------------------------------------------------------------------------------
-def argumentos(w=1280, h=720, samples=24, frames=160, out=None):
+def argumentos(w=1280, h=720, samples=24, frames=160, out=None, solo=None):
     p = argparse.ArgumentParser()
     p.add_argument("--out", default=out)
     p.add_argument("--w", type=int, default=w)
@@ -31,6 +31,7 @@ def argumentos(w=1280, h=720, samples=24, frames=160, out=None):
     p.add_argument("--only", type=str, default=None,
                    help="fotograma(s) sueltos de prueba, p. ej. 1 o 1,40,80,120")
     p.add_argument("--start", type=int, default=1, help="primer fotograma (para reanudar)")
+    p.add_argument("--solo", default=solo, help="piezas sueltas (piezas.py), p. ej. bateria,motor")
     argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else sys.argv[1:]
     return p.parse_args(argv)
 
