@@ -11,6 +11,9 @@
  *             de la pantalla (zoom < 1 respecto a cover) y se funde con el fondo por arriba y abajo
  *   paso      carga solo 1 de cada `paso` fotogramas (en móvil, para ahorrar datos)
  *   fondo     color con el que se funde en los bordes
+ *   respaldo  { src, alignY, zoom: [de, a] }  foto fija que se usa mientras no existan los fotogramas
+ *             (si falla el primero): se dibuja con un acercamiento lento ligado al scroll
+ *   sinFotogramas  true = ir directamente al respaldo, sin pedir ningún fotograma
  */
 (function () {
   "use strict";
@@ -60,6 +63,10 @@
     }
 
     cargar(alProgresar, soloEstos) {
+      if (this.opc.sinFotogramas && this.opc.respaldo) {
+        this.total = 1;
+        return new Promise((resolver) => (this.fija ? resolver() : this._respaldo(resolver, alProgresar)));
+      }
       const lista = soloEstos || this.orden();
       this.total = lista.length;
       let siguiente = 0;
@@ -80,6 +87,7 @@
             lanzar();
           };
           img.onerror = () => {
+            if (i === lista[0] && this.opc.respaldo && !this.fija) return this._respaldo(resolver, alProgresar);
             this.cargados++;
             alProgresar && alProgresar(this.cargados / this.total, i);
             if (this.cargados >= this.total) resolver();
@@ -89,6 +97,27 @@
         };
         for (let c = 0; c < concurrentes; c++) lanzar();
       });
+    }
+
+    /* sin fotogramas: una sola foto fija */
+    _respaldo(resolver, alProgresar) {
+      const r = this.opc.respaldo;
+      const img = new Image();
+      img.onload = img.onerror = () => {
+        if (img.naturalWidth) {
+          this.fija = img;
+          this.opc.alignY = r.alignY ?? this.opc.alignY;
+          this.opc.vertical = null;
+          this._iw = img.naturalWidth;
+          this._ih = img.naturalHeight;
+          this._rect(this._iw, this._ih);
+          this.dibujar(this.actual, true);
+        }
+        this.cargados = this.total;
+        alProgresar && alProgresar(1, 1);
+        resolver();
+      };
+      img.src = r.src;
     }
 
     progreso() {
@@ -139,6 +168,7 @@
 
     dibujar(f, forzar) {
       this.actual = f;
+      if (this.fija) return this._dibujarFija(f);
       const i = this.cercano(f);
       if (!i) return;
       if (i === this._ultimo && !forzar) return;
@@ -168,6 +198,17 @@
         c.fillStyle = g;
         c.fillRect(0, y + h - fd, this.cw, fd + 1);
       }
+    }
+
+    _dibujarFija(f) {
+      const t = Math.min(1, Math.max(0, (f - 1) / (this.n - 1)));
+      const [z0, z1] = this.opc.respaldo.zoom || [1, 1.18];
+      const z = z0 + (z1 - z0) * t;
+      const { x, y, w, h } = this.rect;
+      const c = this.ctx;
+      c.fillStyle = this.opc.fondo;
+      c.fillRect(0, 0, this.cw, this.ch);
+      c.drawImage(this.fija, x - (w * (z - 1)) / 2, y - (h * (z - 1)) * this.opc.alignY, w * z, h * z);
     }
 
     /* convierte coordenadas normalizadas del render (0..1) a píxeles CSS del lienzo */

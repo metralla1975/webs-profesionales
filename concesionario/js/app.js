@@ -21,8 +21,14 @@
   }
 
   /* ------------------------------------------------------------ carga */
-  const hero = new Seq($("#canvas-hero"), "frames/hero", FRAMES, "cover", OPC_SEQ);
-  const rev = new Seq($("#canvas-revision"), "frames/revision", FRAMES, "cover", OPC_SEQ);
+  // Mientras no estén los fotogramas del vídeo, cada escena usa una foto real fija con acercamiento.
+  // Cuando existan frames/<escena>/001…160.webp, poner data-fotogramas en su <canvas>.
+  const opcEscena = (canvas, src, alignY, zoom) =>
+    Object.assign({ respaldo: { src, alignY, zoom }, sinFotogramas: !canvas.hasAttribute("data-fotogramas") }, OPC_SEQ);
+  const cvHero = $("#canvas-hero"), cvRev = $("#canvas-revision");
+  [cvHero, cvRev].forEach((c) => c.hasAttribute("data-fotogramas") || c.closest(".escena").classList.add("escena--foto"));
+  const hero = new Seq(cvHero, "frames/hero", FRAMES, "cover", opcEscena(cvHero, "img/escenas/hero.webp", 0.3, [1, 1.16]));
+  const rev = new Seq(cvRev, "frames/revision", FRAMES, "cover", opcEscena(cvRev, "img/escenas/revision.webp", 0.5, [1.04, 1.22]));
   let abierta = false;
   const pct = $("#carga-pct"), barra = $("#carga-progreso");
 
@@ -100,7 +106,11 @@
     let puntos = null;
     const ol = $("#rev-etiquetas");
     const num = $("#rev-num");
-    fetch("frames/revision/puntos.json").then((r) => r.json()).then((d) => {
+    const sinVideo = !cvRev.hasAttribute("data-fotogramas");
+    // sin vídeo: las etiquetas van en columna a la derecha, una tras otra
+    const columna = () => ({ puntos: ["Motor", "Frenos", "Neumáticos", "Batería", "Electrónica"].map((t, k) => ({
+      id: t.toLowerCase(), titulo: t, desde: 58 + k * 13, check: 66 + k * 13, hasta: 150, columna: k })) });
+    (sinVideo ? Promise.resolve(columna()) : fetch("frames/revision/puntos.json").then((r) => r.json())).then((d) => {
       puntos = d.puntos;
       ol.innerHTML = puntos.map((p) => `<li class="rev__etiqueta" data-id="${p.id}"><span class="linea"></span><span class="caja"><span class="check" aria-hidden="true">✓</span>${p.titulo}</span></li>`).join("");
       puntos.forEach((p) => (p.el = $(`[data-id="${p.id}"]`, ol)));
@@ -118,14 +128,14 @@
       const visibles = puntos.filter((p) => fr >= p.desde && fr < p.hasta);
       const reciente = visibles.length ? visibles[visibles.length - 1] : null;
       puntos.forEach((p) => {
-        p.el.classList.toggle("compacta", estrecha && p !== reciente);
         const vis = fr >= p.desde && fr < p.hasta;
         const ok = fr >= p.check;
-        const [nx, ny] = p.pos[fr - 1];
-        const [x, y] = rev.punto(nx, ny);
+        const [x, y] = p.pos ? rev.punto(...p.pos[fr - 1])
+          : [W * (W < 700 ? 0.1 : 0.6), rev.ch * (W < 700 ? 0.3 : 0.26) + p.columna * Math.min(64, rev.ch * 0.08)];
         p.el.style.opacity = vis ? 1 : 0;
         p.el.classList.toggle("ok", ok);
-        p.el.classList.toggle("izq", x > W * 0.6);
+        p.el.classList.toggle("izq", !!p.pos && x > W * 0.6);
+        p.el.classList.toggle("compacta", estrecha && p !== reciente && !!p.pos);
         p.el.style.left = x + "px";
         p.el.style.top = y + "px";
         p.el.setAttribute("aria-hidden", vis ? "false" : "true");

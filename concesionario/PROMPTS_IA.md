@@ -27,18 +27,28 @@ no license plate text, no cuts, no camera shake, no people`
 
 ## 1 · Hero: el coche sale de la nave de noche (`frames/hero`)
 
+**Opción recomendada para Huertas Premium Cars: partir de su fachada real.** Usa como imagen inicial
+`img/escenas/hero.webp` (su nave con el rótulo "HUERTAS PREMIUM CARS") y pide:
+> Cinematic automotive commercial, one continuous shot. Starting from this exact photo of a used-car
+> dealership, the scene turns to dusk: the sign "HUERTAS PREMIUM CARS" and the showroom lights switch on,
+> the white pickup turns on its headlights and slowly drives forward out of frame while the camera
+> slowly pushes in and rises toward the lit showroom. Keep the building, the sign and its lettering
+> exactly as in the photo. Realistic, smooth steady camera, 16:9. No people, no cuts, no new text.
+
+Si el rótulo sale deformado (pasa a menudo con texto), usa la versión genérica de abajo, sin rótulo.
+
 **Imagen inicial (opcional, para image-to-video):**
 > Photorealistic night shot of a modern car dealership showroom with a large glass façade, interior
 > lights off, a sleek silver-white modern sedan inside facing the camera with its LED headlights on,
 > wet dark asphalt forecourt in front reflecting the headlights, cinematic low camera angle, 35 mm lens,
-> automotive commercial look, subtle amber accent light strip along the building canopy, no logos,
+> automotive commercial look, subtle red accent light strip along the building canopy, no logos,
 > no badges, no text. 16:9.
 
 **Vídeo:**
 > Cinematic automotive commercial, one continuous shot, night. A sleek silver-white modern sedan with
 > LED headlights on slowly drives out of a dark glass car showroom onto a wet asphalt forecourt. As it
 > rolls out, the showroom ceiling lights switch on one row after another, revealing several other cars
-> on display inside, and a warm amber light line on the building canopy turns on. The camera starts low
+> on display inside, and a red light line on the building canopy turns on. The camera starts low
 > in front of the car and slowly orbits around it to a three-quarter side view, then rises and pulls back
 > to a wide shot of the car parked in front of the fully lit showroom. Realistic reflections on the paint
 > and on the wet ground, shallow depth of field in the close moments, smooth steady camera, 16:9.
@@ -57,61 +67,30 @@ Lo más fiable es generarlo en **dos clips** y unirlos: el paso holograma → ch
 > everything below the line turns into a transparent cyan X-ray hologram that reveals the engine, brake
 > discs, tyres, battery and wiring inside; the engine and brakes briefly glow green as if checked.
 > Slow steady orbit of the camera from front three-quarter to side view, dark workshop with tool cabinets,
-> diagnostic screen on the wall, amber safety lines on the floor. 16:9, no logos, no text, no cuts.
+> diagnostic screen on the wall, red safety lines on the floor. 16:9, no logos, no text, no cuts.
 
 **Clip B (holograma → chapa):** el mismo prompt pidiendo que la línea de escaneo devuelva el coche a
 "chapa limpia y brillante", o simplemente el clip A invertido: `ffmpeg -i a.mp4 -vf reverse b.mp4`.
 
 Unir: `ffmpeg -i a.mp4 -i b.mp4 -filter_complex "[0:v][1:v]concat=n=2:v=1[v]" -map "[v]" revision.mp4`.
 
-Las etiquetas (Motor, Frenos, Neumáticos, Batería, Electrónica) se colocan encima en HTML. Con un vídeo de
+Cuando tengas los fotogramas, añade `data-fotogramas` al `<canvas>` de la escena en `index.html` (sin él
+se usa la foto fija). Las etiquetas (Motor, Frenos, Neumáticos, Batería, Electrónica) se colocan encima en HTML. Con un vídeo de
 IA no hay datos 3D, así que sus posiciones se marcan a mano en `frames/revision/puntos.json` a partir de
 los fotogramas (lo hago yo cuando tenga el vídeo).
 
 ---
 
-## 3 · Fotos del stock (8 coches)
+## 3 · Stock
 
-Las imágenes deben verse como **coches genéricos**, no como el modelo real del listado. Si la
-herramienta dibuja una marca reconocible, se repite. Todas llevan en la web el aviso "Imágenes de
-ejemplo para la demo".
+Ya no hace falta generar fotos: el stock usa las fotos reales de su web (`herramientas/importar_web_cliente.py`).
 
-Plantilla (cambia `{CARROCERÍA}` y `{COLOR}`; el resto, igual para todos para que el stock se vea
-uniforme):
+### Giro 360° de un coche (opcional)
 
-> Professional dealership photo of a generic modern {CARROCERÍA} in {COLOR} metallic paint, {VISTA},
-> parked in a dark grey photo studio with a glossy floor and soft overhead softbox lighting, subtle warm
-> rim light, clean and detailed, realistic reflections, 50 mm lens, sharp focus, 3:2.
-> No logos, no badges, no brand emblems, no text, no license plate text.
-
-`{VISTA}` para las 6 fotos de cada coche (nombre de archivo → vista):
-
-| Archivo | Vista |
-|---------|-------|
-| 01 | front three-quarter view from the left |
-| 02 | full side profile view from the left |
-| 03 | rear three-quarter view from the left |
-| 04 | straight front view |
-| 05 | high rear three-quarter view from the right |
-| 06 | close-up detail of the front wheel and alloy rim |
-
-| id (carpeta) | `{CARROCERÍA}` | `{COLOR}` |
-|---|---|---|
-| seat-leon-fr-2021 | compact hatchback | deep red |
-| volkswagen-golf-tdi-2021 | compact hatchback | dark grey |
-| toyota-chr-125h-2020 | compact crossover SUV | pearl white |
-| kia-sportage-mhev-2022 | mid-size SUV | midnight blue |
-| hyundai-kona-ev-2021 | small electric crossover SUV | dark petrol green |
-| bmw-320d-2019 | executive four-door sedan | black |
-| toyota-corolla-sedan-2021 | compact four-door sedan | graphite grey |
-| skoda-octavia-combi-2020 | estate / station wagon | silver |
-
-Guárdalas como `img/coches/<id>/01.png … 06.png` y las convierto yo (grande y miniatura).
-
-### Giro 360° de cada coche
-
-En vez de 24 fotos, pide **un vídeo** (image-to-video a partir de la foto 01):
+Image-to-video a partir de una foto real del coche (la 01 de `img/coches/<id>/`):
 > The camera slowly orbits a full 360 degrees around the parked car at a constant distance and height,
-> one continuous shot, studio unchanged, no cuts, no camera shake.
+> one continuous shot, same street and building, no cuts, no camera shake, the car does not change.
 
-Después: `bash herramientas/video_a_fotogramas.sh giro.mp4 img/coches/<id>/360 24`.
+Revisa que el coche no cambie de forma ni de detalles durante el giro: si lo hace, no se usa (el cliente
+vende ese coche concreto). Después: `bash herramientas/video_a_fotogramas.sh giro.mp4 img/coches/<id>/360 24`
+y `"giro360": 24` en `coches.json`.

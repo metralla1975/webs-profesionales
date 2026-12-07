@@ -1,4 +1,5 @@
 """estudio.py · Fotos de ejemplo del stock y giro 360° de cada coche de data/coches.json.
+# (estudio.py ya no se usa: el stock lleva las fotos reales del cliente. Requiere un coches.json con "render".)
 
 Para cada coche renderiza en <out>/<id>/:
   01..06.png  fotos de galería (3/4 delantero, lateral, 3/4 trasero, frontal, trasera alta, detalle rueda)

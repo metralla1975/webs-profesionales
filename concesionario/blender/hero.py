@@ -23,7 +23,7 @@ mundo, fondo = E.mundo_hdri("dikhololo_night_2k.hdr", 2.2, rot_z=math.radians(12
 # luz de "luna" grande y suave para que la chapa dibuje su silueta desde el primer fotograma
 E.luz("Luna", "AREA", (6, -6, 14), 900, (0.7, 0.8, 1.0), rot=(math.radians(40), 0, math.radians(45)), tam=12)
 
-AMBAR = (1.0, 0.55, 0.08)
+AMBAR = (0.89, 0.06, 0.07)  # rojo de la marca (Huertas Premium Cars)
 
 # ---------------------------------------------------------------- suelo y entorno
 asfalto = E.mat_pbr("Asfalto", "asphalt_02", escala=0.25, rough_mult=0.55, rough_add=0.02,
@@ -59,7 +59,7 @@ for y in (-9.0, -6.75, -4.5, -2.8, 2.8, 4.5, 6.75, 9.0):
 E.caja("Dintel", (0.14, 2 * Y0, 0.25), loc=(X1, 0, H - 0.12), mat=perfil)
 # rótulo en la fascia, apagado al principio
 rotulo_m = E.mat_emision("Rotulo", AMBAR, 0.0)
-E.texto("Rotulo", "VÉRTICE MOTOR", tam=0.62, loc=(X1 + 1.02, 0, H + 0.33),
+E.texto("Rotulo", "HUERTAS PREMIUM CARS", tam=0.46, loc=(X1 + 1.02, 0, H + 0.33),
         rot=(math.pi / 2, 0, math.pi / 2), mat=rotulo_m, extr=0.02)
 linea_m = E.mat_emision("LineaAmbar", AMBAR, 10.0)
 E.caja("LineaFascia", (0.03, 2 * Y0 + 1.2, 0.035), loc=(X1 + 1.02, 0, H - 0.17), mat=linea_m)

@@ -25,7 +25,7 @@ k = lambda f: max(1, round(f * F / 160))
 E.limpiar()
 sc = E.render_setup(A.w, A.h, A.samples, F, A.out)
 E.mundo_hdri("garage_2k.hdr", 0.35, rot_z=math.radians(60), fondo_hdri=0.08)
-AMBAR = (1.0, 0.55, 0.08)
+AMBAR = (0.89, 0.06, 0.07)  # rojo de la marca (Huertas Premium Cars)
 CIAN = (0.1, 0.85, 1.0)
 
 # ---------------------------------------------------------------- taller
