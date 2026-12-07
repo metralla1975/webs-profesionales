@@ -7,7 +7,9 @@ Web estática (HTML, CSS y JavaScript), sin dependencias. Se puede publicar grat
 - `legal.html` — aviso legal y privacidad (completar los datos marcados)
 - `css/estilos.css` — estilos y colores de marca
 - `js/main.js` — paquetes de precios, menú móvil y formulario
-- `img/` — capturas del portafolio y favicon
+- `js/animaciones.js` — animaciones al hacer scroll (portada, "Así nace una web", galería de trabajos…)
+- `js/vendor/` — GSAP 3.12.5 y ScrollTrigger (librería de animación, gratuita también para uso comercial)
+- `img/` — capturas del portafolio, secuencia de imágenes de Manzano y favicon
 - `marca/` — logo de Vantex en SVG
 
 ## Antes de publicar

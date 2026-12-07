@@ -14,7 +14,7 @@
 <meta property="og:locale" content="es_ES">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600&family=Inter+Tight:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600&family=Inter+Tight:wght@400;500;600;700&family=Archivo:wdth,wght@75..125,800&family=Instrument+Serif:ital@1&display=swap">
 <link rel="stylesheet" href="css/estilos.css">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"ProfessionalService","name":"Vantex","description":"Diseño y desarrollo de páginas web a medida","areaServed":"ES","address":{"@type":"PostalAddress","addressLocality":"Bujalance","addressRegion":"Córdoba","addressCountry":"ES"},"priceRange":"450 € - 3.500 €"}
@@ -25,6 +25,7 @@
 
 <a class="skip" href="#contenido">Saltar al contenido</a>
 
+<div class="progress" aria-hidden="true"><i id="progress"></i></div>
 <header class="nav" id="nav">
   <div class="nav__in">
     <a href="#inicio" class="nav__logo" aria-label="Vantex, inicio"><img src="marca/vantex-logo-transparente-blanco.svg" alt="Vantex" width="150" height="32"></a>
@@ -46,11 +47,11 @@
 <section class="hero" id="inicio">
   <div class="hero__in">
     <div class="hero__copy">
-      <h1>Webs que hacen crecer tu negocio, <span>sea del tamaño que sea</span></h1>
+      <h1 class="split">Webs que hacen crecer tu negocio, <span class="acc">sea del tamaño que sea</span></h1>
       <p class="hero__lead">Diseñamos y programamos páginas web a medida: rápidas, pensadas para el móvil y hechas para que te encuentren y te llamen. Del bar de la esquina a la fábrica con cien años de historia.</p>
-      <div class="ctas">
+      <div class="ctas hero__ctas">
         <a href="#contacto" class="btn btn--acc">Pide presupuesto gratis</a>
-        <a href="#trabajos" class="btn btn--line">Ver trabajos</a>
+        <a href="#como-nace" class="btn btn--line">Mira cómo trabajamos</a>
       </div>
       <ul class="hero__facts">
         <li><b>A medida</b>sin plantillas</li>
@@ -58,16 +59,48 @@
         <li><b>2 a 6 semanas</b>según el proyecto</li>
       </ul>
     </div>
-    <div class="hero__pic" aria-hidden="true">
-      <div class="shot shot--back">
-        <div class="shot__bar"><i></i><i></i><i></i><span>Lumière · clínica de estética</span></div>
-        <img src="img/lumiere-portada.webp" alt="" width="1440" height="900">
-      </div>
-      <div class="shot shot--front">
+    <div class="hero__logo" aria-hidden="true">
+      <div class="hero__ring"></div>
+      <svg viewBox="-10 -10 120 120"><path class="m-a" d="M10 86 L50 34 L90 86"/><path class="m-v" d="M10 14 L50 66 L90 14"/></svg>
+    </div>
+  </div>
+  <a href="#como-nace" class="hero__cue"><span></span>Baja y mira cómo se hace una web</a>
+</section>
+
+<!-- ASÍ NACE UNA WEB -->
+<section class="build" id="como-nace" aria-labelledby="buildTitle">
+  <div class="build__pin">
+    <div class="build__side">
+      <h2 id="buildTitle">Así nace una web</h2>
+      <p class="build__intro">Esto es lo que pasa entre tu primera llamada y el día que tu web sale a internet. Sigue bajando.</p>
+      <ol class="build__steps" id="buildSteps">
+        <li class="on"><b>Boceto</b><span>Ordenamos el contenido y decidimos qué va en cada sitio.</span></li>
+        <li><b>Diseño</b><span>Colores, letras y botones con la personalidad de tu negocio.</span></li>
+        <li><b>Fotos y vida</b><span>Las imágenes entran y la página empieza a contar tu historia.</span></li>
+        <li><b>Publicada</b><span>Lista en el móvil, en Google y con tu dominio.</span></li>
+      </ol>
+      <div class="build__bar"><i id="buildBar"></i></div>
+    </div>
+    <div class="build__stage">
+      <div class="bwin">
         <div class="shot__bar"><i></i><i></i><i></i><span>Calderería Manzano</span></div>
-        <img src="img/manzano-portada.webp" alt="" width="1440" height="900">
+        <div class="cv" id="cv">
+          <div class="cv__grid"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="d d-bg"></div>
+          <img class="d d-img" src="img/manzano-nave.webp" alt="" width="1280" height="720">
+          <div class="d d-shade"></div>
+          <div class="w w-logo"></div><div class="w w-l1"></div><div class="w w-l2"></div><div class="w w-l3"></div><div class="w w-btn"></div>
+          <div class="w w-t1"></div><div class="w w-t2"></div>
+          <div class="w w-p1"></div><div class="w w-p2"></div><div class="w w-p3"></div>
+          <div class="w w-b1"></div><div class="w w-b2"></div>
+          <div class="w w-img"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0 0L100 100M100 0L0 100"/></svg></div>
+          <div class="d d-nav"><span class="d-brand"><img src="img/manzano-m.png" alt="">Calderería <b>Manzano</b></span><span class="d-links"><i>Cómo trabajamos</i><i>Fabricamos</i><i>Proyectos</i></span><span class="d-pill">Pedir presupuesto</span></div>
+          <div class="d d-h1"><span class="d-t1">ACERO PARA</span><span class="d-t2">el oro líquido.</span></div>
+          <p class="d d-p">Depósitos de acero inoxidable, almazaras llave en mano y maquinaria. Diseñamos, fabricamos e instalamos.</p>
+          <div class="d d-btns"><span class="d-pill">Solicitar proyecto</span><span class="d-ghost">Cómo trabajamos</span></div>
+          <div class="d d-badge"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Web publicada</div>
+        </div>
       </div>
-      <svg class="hero__mark" viewBox="0 0 100 100"><path class="m-a" d="M10 86 L50 34 L90 86"/><path class="m-v" d="M10 14 L50 66 L90 14"/></svg>
     </div>
   </div>
 </section>
@@ -76,7 +109,7 @@
 <section class="band paper" id="para-quien">
   <div class="wrap">
     <div class="head">
-      <h2>Una web a la escala de cada cliente</h2>
+      <h2 class="split">Una web a la escala de cada cliente</h2>
       <p>No hacemos la misma web para todos. Empezamos por lo que tu negocio necesita y lo que puedes invertir.</p>
     </div>
     <div class="scale">
@@ -103,38 +136,55 @@
 </section>
 
 <!-- TRABAJOS -->
-<section class="band ink" id="trabajos">
-  <div class="wrap">
-    <div class="head">
-      <h2>Trabajos</h2>
-      <p>Dos proyectos en los dos extremos: un negocio de servicios cercano y una empresa industrial con más de un siglo de historia.</p>
+<section class="work" id="trabajos" aria-labelledby="workTitle">
+  <div class="work__pin">
+    <div class="work__track" id="workTrack">
+      <div class="panel panel--intro">
+        <h2 id="workTitle" class="split">Trabajos</h2>
+        <p>Dos proyectos en los dos extremos: un negocio de servicios cercano y una empresa industrial con más de un siglo de historia.</p>
+        <p class="panel__hint">Sigue bajando <span>→</span></p>
+      </div>
+
+      <article class="panel case">
+        <div class="case__pic">
+          <div class="shot"><div class="shot__bar"><i></i><i></i><i></i><span>Calderería Manzano</span></div>
+            <div class="seq">
+              <canvas id="seq" width="960" height="540" aria-label="Animación de la web de Calderería Manzano: del olivar a la fábrica"></canvas>
+              <img class="seq__poster" src="img/manzano-secuencia/01.webp" alt="" width="960" height="540">
+              <div class="seq__copy"><span class="d-t1">ACERO PARA</span><span class="d-t2">el oro líquido.</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="case__txt">
+          <p class="tag">Industria · Bujalance, Córdoba</p>
+          <h3>Calderería Manzano</h3>
+          <p>Fabricante de depósitos de acero inoxidable para bodegas y almazaras desde 1918. La web cuenta el viaje del olivar a la fábrica mientras bajas por la página, como ves aquí.</p>
+          <ul class="chips"><li>Animación al hacer scroll</li><li>Recorrido interactivo de la nave</li><li>Historia desde 1918</li><li>Proyectos y presupuesto</li></ul>
+          <p class="note">Proyecto de concepto · paquete Premium</p>
+        </div>
+      </article>
+
+      <article class="panel case">
+        <div class="case__pic">
+          <div class="shot"><div class="shot__bar"><i></i><i></i><i></i><span>Lumière · clínica de estética</span></div>
+            <div class="zoom"><img id="lumImg" src="img/lumiere-portada.webp" alt="Portada de la web de Lumière: retrato de una mujer y el título El arte de realzar tu belleza natural" width="1440" height="900" loading="lazy"></div>
+          </div>
+        </div>
+        <div class="case__txt">
+          <p class="tag">Estética · Pequeño negocio</p>
+          <h3>Lumière, clínica de estética</h3>
+          <p>Una web elegante y tranquila que convierte visitas en citas: la clienta hace un test de piel, ve su tratamiento recomendado y reserva sin llamar.</p>
+          <ul class="chips"><li>Test de piel interactivo</li><li>Comparador antes y después</li><li>Reserva de cita online</li><li>Carta de tratamientos</li></ul>
+          <p class="note">Proyecto de concepto · paquete Profesional</p>
+        </div>
+      </article>
+
+      <div class="panel panel--cta">
+        <h3>¿El siguiente es tu negocio?</h3>
+        <p>Cuéntanos qué necesitas y te enviamos un presupuesto cerrado, gratis.</p>
+        <a href="#contacto" class="btn btn--acc">Pide presupuesto</a>
+      </div>
     </div>
-
-    <article class="case">
-      <div class="case__pic">
-        <div class="shot"><div class="shot__bar"><i></i><i></i><i></i><span>Calderería Manzano</span></div><img src="img/manzano-portada.webp" alt="Portada de la web de Calderería Manzano: nave entre olivos y el título Acero para el oro líquido" width="1440" height="900" loading="lazy"></div>
-      </div>
-      <div class="case__txt">
-        <p class="tag">Industria · Bujalance, Córdoba</p>
-        <h3>Calderería Manzano</h3>
-        <p>Fabricante de depósitos de acero inoxidable para bodegas y almazaras desde 1918. La web cuenta el viaje del olivar a la fábrica mientras bajas por la página.</p>
-        <ul class="chips"><li>Animación al hacer scroll</li><li>Recorrido interactivo de la nave</li><li>Historia desde 1918</li><li>Proyectos y presupuesto</li></ul>
-        <p class="note">Proyecto de concepto · paquete Premium</p>
-      </div>
-    </article>
-
-    <article class="case case--rev">
-      <div class="case__pic">
-        <div class="shot"><div class="shot__bar"><i></i><i></i><i></i><span>Lumière · clínica de estética</span></div><img src="img/lumiere-portada.webp" alt="Portada de la web de Lumière: retrato de una mujer y el título El arte de realzar tu belleza natural" width="1440" height="900" loading="lazy"></div>
-      </div>
-      <div class="case__txt">
-        <p class="tag">Estética · Pequeño negocio</p>
-        <h3>Lumière, clínica de estética</h3>
-        <p>Una web elegante y tranquila que convierte visitas en citas: la clienta hace un test de piel, ve su tratamiento recomendado y reserva sin llamar.</p>
-        <ul class="chips"><li>Test de piel interactivo</li><li>Comparador antes y después</li><li>Reserva de cita online</li><li>Carta de tratamientos</li></ul>
-        <p class="note">Proyecto de concepto · paquete Profesional</p>
-      </div>
-    </article>
   </div>
 </section>
 
@@ -142,7 +192,7 @@
 <section class="band paper" id="servicios">
   <div class="wrap">
     <div class="head">
-      <h2>Qué hacemos</h2>
+      <h2 class="split">Qué hacemos</h2>
       <p>Todo lo que necesitas para estar en internet, sin tener que hablar con cinco proveedores distintos.</p>
     </div>
     <div class="svc">
@@ -160,15 +210,16 @@
 <section class="band ink2" id="proceso">
   <div class="wrap">
     <div class="head">
-      <h2>Cómo trabajamos</h2>
+      <h2 class="split">Cómo trabajamos</h2>
       <p>Cuatro pasos claros, sin sorpresas en el precio.</p>
     </div>
-    <ol class="steps">
+    <div class="steps-wrap"><div class="steps__line" aria-hidden="true"><i id="stepsFill"></i></div>
+    <ol class="steps" id="steps">
       <li><b>Hablamos</b><span>Día 1</span><p>Nos cuentas tu negocio y lo que buscas. Te enviamos un presupuesto cerrado y gratis.</p></li>
       <li><b>Diseñamos</b><span>Semana 1–2</span><p>Te enseñamos el diseño antes de programar nada. Lo ajustamos hasta que te guste.</p></li>
       <li><b>Construimos</b><span>Semana 2–5</span><p>Programamos la web, la adaptamos al móvil y la preparamos para Google.</p></li>
       <li><b>Lanzamos</b><span>Entrega</span><p>La publicamos con tu dominio y te enseñamos a usarla. La web es tuya.</p></li>
-    </ol>
+    </ol></div>
   </div>
 </section>
 
@@ -176,7 +227,7 @@
 <section class="band paper" id="precios">
   <div class="wrap">
     <div class="head">
-      <h2>Precios orientativos</h2>
+      <h2 class="split">Precios orientativos</h2>
       <p>Precios de partida sin IVA. Cada proyecto se presupuesta por escrito antes de empezar: 50 % al aceptar y 50 % a la entrega.</p>
     </div>
     <div class="plans" id="plans"></div>
@@ -207,7 +258,7 @@
 <section class="band paper2" id="preguntas">
   <div class="wrap faq">
     <div class="head">
-      <h2>Preguntas frecuentes</h2>
+      <h2 class="split">Preguntas frecuentes</h2>
       <p>Si tienes otra duda, escríbenos por WhatsApp o email.</p>
     </div>
     <div class="faq__list">
@@ -225,7 +276,7 @@
 <section class="band ink" id="contacto">
   <div class="wrap contact">
     <div class="contact__txt">
-      <h2>Cuéntanos tu proyecto</h2>
+      <h2 class="split">Cuéntanos tu proyecto</h2>
       <p>Rellena el formulario y te contestamos con un presupuesto gratis y sin compromiso. Si lo prefieres, escríbenos directamente.</p>
       <ul class="contact__list">
         <li><span>WhatsApp</span><a id="waLink" href="https://wa.me/34600000000">600 000 000</a></li>
@@ -272,6 +323,9 @@
   </div>
 </footer>
 
+<script src="js/vendor/gsap.min.js"></script>
+<script src="js/vendor/ScrollTrigger.min.js"></script>
 <script src="js/main.js"></script>
+<script src="js/animaciones.js"></script>
 </body>
 </html>
