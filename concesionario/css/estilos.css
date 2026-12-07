@@ -806,8 +806,8 @@ input[type=range]::-moz-range-thumb { width: 18px; height: 18px; border-radius: 
  * Tableta y móvil: la foto arriba (solo la ventana donde está el coche) y se funde con el negro; el texto empieza debajo del coche. */
 @media (min-width: 961px) {
   .hero__texto { max-width: min(720px, 46vw); }
-  .hero__titulo { font-size: clamp(38px, 4.4vw, 66px); }
-  .hero__l2 { font-size: clamp(44px, 4.9vw, 72px); }
+  .hero__titulo { font-size: clamp(38px, 4.4vw, 61px); }
+  .hero__l2 { font-size: clamp(44px, 4.9vw, 68px); }
   .hero__sub { max-width: min(500px, 40vw); }
 }
 @media (min-width: 961px) and (max-aspect-ratio: 3 / 2) {
