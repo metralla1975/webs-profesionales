@@ -14,9 +14,14 @@
 
   /* ------------------------------------------------------------ texto en palabras */
   function partirPalabras(el) {
-    const palabras = el.textContent.trim().split(/\s+/);
-    el.setAttribute("aria-label", el.textContent.trim());
-    el.innerHTML = palabras.map((p) => `<span class="palabra" aria-hidden="true"><span>${p}</span></span>`).join(" ");
+    // respeta los <span class="…"> del titular (palabras destacadas)
+    const trozos = [];
+    el.childNodes.forEach((n) => {
+      const cls = n.nodeType === 1 ? ` class="${n.className}"` : "";
+      n.textContent.split(/\s+/).filter(Boolean).forEach((p) => trozos.push(`<span class="palabra" aria-hidden="true"><span${cls}>${p}</span></span>`));
+    });
+    el.setAttribute("aria-label", el.textContent.trim().replace(/\s+/g, " "));
+    el.innerHTML = trozos.join(" ");
     return $$(".palabra > span", el);
   }
 
@@ -29,7 +34,7 @@
   [cvHero, cvRev].forEach((c) => c.hasAttribute("data-fotogramas") || c.closest(".escena").classList.add("escena--foto"));
   const hero = new Seq(cvHero, "frames/hero", FRAMES, "cover", opcEscena(cvHero, "img/escenas/hero.webp", 0.3, [1, 1.16]));
   const rev = new Seq(cvRev, "frames/revision", FRAMES, "cover", opcEscena(cvRev, "img/escenas/revision.webp", 0.5, [1.04, 1.22]));
-  let abierta = false;
+  let abierta = false, domListo = false;
   const pct = $("#carga-pct"), barra = $("#carga-progreso");
 
   function abrir() {
@@ -40,7 +45,8 @@
     $("#carga").classList.add("fuera");
     $("#carga").setAttribute("aria-hidden", "true");
     document.body.classList.remove("cargando");
-    entrada();
+    // si la escena ya está lista antes de que se lea el DOM, la entrada espera (ver "inicio")
+    if (domListo) entrada();
     // la segunda escena se carga después
     if (reducido) rev.cargar(null, [FRAMES]).then(() => rev.dibujar(FRAMES, true));
     else rev.cargar();
@@ -68,7 +74,7 @@
     if (reducido || !window.gsap) return;
     gsap.from(palabrasHero, { yPercent: 110, duration: 1.1, ease: "expo.out", stagger: 0.055, delay: 0.25 });
     gsap.from([".hero__texto .kicker", ".hero__sub", ".hero__texto .botones"], { y: 26, opacity: 0, duration: 1, ease: "expo.out", stagger: 0.12, delay: 0.55 });
-    gsap.from(".cabecera", { y: -20, opacity: 0, duration: 0.9, ease: "expo.out", delay: 0.2 });
+    gsap.fromTo(".cabecera", { y: -20, opacity: 0 }, { y: 0, opacity: 1, duration: 0.9, ease: "expo.out", delay: 0.2, clearProps: "transform,opacity" });
   }
 
   /* ------------------------------------------------------------ escenas fijadas */
@@ -274,6 +280,8 @@
   /* ------------------------------------------------------------ inicio */
   document.addEventListener("DOMContentLoaded", () => {
     palabrasHero = partirPalabras($(".hero__texto .palabras"));
+    domListo = true;
+    if (abierta) entrada();
     if (!reducido && window.gsap && window.ScrollTrigger) {
       escenas();
       scroll();

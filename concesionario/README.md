@@ -18,7 +18,7 @@ python3 -m http.server 8080
 ```
 
 No hace falta instalar nada: GSAP 3 + ScrollTrigger y Lenis están en `vendor/`, y las tipografías
-(Archivo e Inter, licencia OFL) en `fonts/`. La web no carga nada de terceros ni usa cookies.
+(Unbounded, Manrope e Instrument Serif, licencia OFL) en `fonts/`. La web no carga nada de terceros ni usa cookies.
 
 ## Qué hay en cada sección
 
@@ -156,7 +156,7 @@ de Poly Haven (`blender/ph/`) no se suben a git; sí los scripts y los WebP.
 | Logotipos, fotos de los vehículos y textos de los anuncios | huertaspremiumcars.com (del cliente) | Del cliente; usados solo para esta propuesta |
 | Escenas 3D (alternativa) | Modeladas por código en `blender/` | Del proyecto |
 | HDRI, texturas y modelos de Poly Haven (solo para el 3D) | Poly Haven | CC0 |
-| Tipografías Archivo e Inter | Fontsource (Google Fonts) | SIL OFL 1.1 (`fonts/OFL-*.txt`) |
+| Tipografías Unbounded (titulares), Manrope (texto) e Instrument Serif cursiva (palabras destacadas) | Fontsource (Google Fonts) | SIL OFL 1.1 (`fonts/OFL-*.txt`) |
 | GSAP 3 + ScrollTrigger | gsap.com | Licencia estándar de GSAP, uso gratuito |
 | Lenis | darkroom.engineering | MIT |
 

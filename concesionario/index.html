@@ -19,8 +19,9 @@
 <link rel="icon" href="img/favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <meta name="theme-color" content="#0e0f12">
-<link rel="preload" href="fonts/archivo-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/unbounded-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/manrope-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/instrument-serif-italic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="img/escenas/hero.webp" as="image">
 <link rel="stylesheet" href="vendor/lenis.css">
 <link rel="stylesheet" href="css/estilos.css">
@@ -925,8 +926,8 @@
     <canvas class="escena__canvas" id="canvas-hero" aria-hidden="true"></canvas>
     <div class="escena__velo"></div>
     <div class="hero__texto capa" data-capa="titulo">
-      <p class="kicker">Coches de ocasión · Cañete de las Torres, Córdoba</p>
-      <h1 class="titulo-xl palabras">Coches de segunda mano que salen como el primer día.</h1>
+      <p class="kicker">Coches de ocasión · Córdoba</p>
+      <h1 class="titulo-xl palabras">Coches de segunda mano que salen <span class="acento">como el primer día.</span></h1>
       <p class="hero__sub">Revisados a fondo, con kilómetros certificados, 12 meses de garantía y financiación a medida.</p>
       <div class="botones">
         <a class="btn btn--primario magnetico" href="#coches" data-offset="72">Ver coches</a>
@@ -954,7 +955,7 @@
     <div class="escena__velo escena__velo--izq"></div>
     <div class="rev__intro capa" data-capa="intro">
       <p class="kicker">Revisado de verdad</p>
-      <h2 class="titulo-l">Antes de entregarlo, lo revisamos a fondo.</h2>
+      <h2 class="titulo-l">Antes de entregarlo, lo revisamos <span class="acento">a fondo.</span></h2>
       <p>Nada de “revisado” en un cartel. Lo miramos por dentro, pieza a pieza.</p>
     </div>
     <div class="rev__rayos capa" data-capa="rayos" aria-hidden="true">
@@ -976,7 +977,7 @@
   <div class="contenedor">
     <header class="seccion__cab">
       <p class="kicker">Stock disponible</p>
-      <h2 class="titulo-l">Elige el tuyo.</h2>
+      <h2 class="titulo-l">Elige el <span class="acento">tuyo.</span></h2>
       <p class="seccion__intro">Turismos, SUV, 4x4 y furgonetas. Todos revisados, con 12 meses de garantía y envío a toda España.</p>
     </header>
     <form class="filtros" id="filtros" aria-label="Filtros del stock" onsubmit="return false">
@@ -1066,7 +1067,7 @@
   <div class="contenedor dos-col">
     <header class="seccion__cab">
       <p class="kicker">Financiación a medida</p>
-      <h2 class="titulo-l">Calcula tu cuota en diez segundos.</h2>
+      <h2 class="titulo-l">Calcula tu cuota en <span class="acento">diez segundos.</span></h2>
       <p class="seccion__intro">Mueve las barras. Si te encaja, la tramitamos con la entidad financiera: condiciones flexibles y aprobación rápida.</p>
     </header>
     <form class="calc" id="calc" aria-label="Calculadora de financiación" onsubmit="return false">
@@ -1095,7 +1096,7 @@
   <div class="contenedor dos-col dos-col--tasacion">
     <header class="seccion__cab">
       <p class="kicker">Tasación de tu coche</p>
-      <h2 class="titulo-l">Tu coche vale más de lo que crees.</h2>
+      <h2 class="titulo-l">Tu coche vale <span class="acento">más de lo que crees.</span></h2>
       <p class="seccion__intro">Cuatro pasos, dos minutos. Te llamamos en 24 h con una oferta y puedes usarla como entrada.</p>
       <ul class="lista-check">
         <li>Tasación gratuita y sin compromiso</li>
@@ -1203,7 +1204,7 @@
   <div class="contenedor">
     <header class="seccion__cab">
       <p class="kicker">Garantía y confianza</p>
-      <h2 class="titulo-l">Compra tranquilo. Lo dejamos por escrito.</h2>
+      <h2 class="titulo-l">Compra tranquilo. <span class="acento">Lo dejamos por escrito.</span></h2>
     </header>
     <ul class="ventajas">
       <li class="ventaja">
@@ -1251,7 +1252,7 @@
     <div>
       <header class="seccion__cab">
         <p class="kicker">Contacto</p>
-        <h2 class="titulo-l">Ven a verlo. Pide cita y te lo enseñamos sin prisas.</h2>
+        <h2 class="titulo-l">Ven a verlo. Te lo enseñamos <span class="acento">sin prisas.</span></h2>
       </header>
       <a class="mapa" href="https://www.openstreetmap.org/search?query=Calle%20Molino%2035%2C%20Ca%C3%B1ete%20de%20las%20Torres" target="_blank" rel="noopener" aria-label="Abrir la ubicación en OpenStreetMap (nueva pestaña)">
         <svg viewBox="0 0 600 340" aria-hidden="true" class="mapa__svg">
