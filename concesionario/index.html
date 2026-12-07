@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Vértice Motor · Coches de segunda mano revisados en Valladolid</title>
+<meta name="description" content="Coches de ocasión revisados en 150 puntos, con 12 meses de garantía, financiación en el día y tasación de tu coche en 24 h. Concesionario en Valladolid.">
+<meta name="theme-color" content="#0E0F12">
+<link rel="canonical" href="https://www.verticemotor.es/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<meta property="og:site_name" content="Vértice Motor">
+<meta property="og:title" content="Vértice Motor · Coches de ocasión revisados en 150 puntos">
+<meta property="og:description" content="Garantía de 12 meses, financiación en el día y tasación de tu coche en 24 h. Valladolid.">
+<meta property="og:image" content="img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/archivo-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="frames/hero/001.webp" as="image">
+<link rel="stylesheet" href="vendor/lenis.css">
+<link rel="stylesheet" href="css/estilos.css">
+<!-- Datos estructurados: concesionario -->
+<script type="application/ld+json" id="ld-concesionario">
+{
+  "@context": "https://schema.org",
+  "@type": "AutoDealer",
+  "name": "Vértice Motor",
+  "description": "Concesionario de coches de segunda mano revisados en 150 puntos, con garantía de 12 meses.",
+  "url": "https://www.verticemotor.es/",
+  "image": "https://www.verticemotor.es/img/og.jpg",
+  "telephone": "+34983000412",
+  "email": "hola@verticemotor.es",
+  "priceRange": "€€",
+  "address": {"@type": "PostalAddress", "streetAddress": "Av. de Burgos, 42", "addressLocality": "Valladolid", "postalCode": "47009", "addressRegion": "Castilla y León", "addressCountry": "ES"},
+  "geo": {"@type": "GeoCoordinates", "latitude": 41.6655, "longitude": -4.7155},
+  "openingHoursSpecification": [
+    {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday"], "opens": "09:30", "closes": "14:00"},
+    {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday"], "opens": "16:30", "closes": "20:30"},
+    {"@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "10:00", "closes": "14:00"}
+  ]
+}
+</script>
+<!-- Datos estructurados: coches (generados desde data/coches.json con herramientas/generar_seo.py; js/stock.js los actualiza al cargar) -->
+<script type="application/ld+json" id="ld-coches">
+[
+ {
+  "@context": "https://schema.org",
+  "@type": "Car",
+  "name": "Seat León 1.5 TSI 150 CV FR",
+  "brand": {
+   "@type": "Brand",
+   "name": "Seat"
+  },
+  "model": "León",
+  "vehicleConfiguration": "1.5 TSI 150 CV FR",
+  "bodyType": "Compacto",
+  "color": "Rojo Desire",
+  "vehicleModelDate": "2021",
+  "mileageFromOdometer": {
+   "@type": "QuantitativeValue",
+   "value": 38500,
+   "unitCode": "KMT"
+  },
+  "fuelType": "Gasolina",
+  "vehicleTransmission": "Manual",
+  "numberOfDoors": 5,
+  "seatingCapacity": 5,
+  "itemCondition": "https://schema.org/UsedCondition",
+  "image": "https://www.verticemotor.es/img/coches/seat-leon-fr-2021/01.webp",
+  "offers": {
+   "@type": "Offer",
+   "price": 18900,
+   "priceCurrency": "EUR",
+   "availability": "https://schema.org/InStock",
+   "seller": {
+    "@type": "AutoDealer",
+    "name": "Vértice Motor"
+   }
+  }
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "Car",
+  "name": "Toyota C-HR 125H Advance",
+  "brand": {
+   "@type": "Brand",
+   "name": "Toyota"
+  },
+  "model": "C-HR",
+  "vehicleConfiguration": "125H Advance",
+  "bodyType": "SUV",
+  "color": "Blanco perla",
+  "vehicleModelDate": "2020",
+  "mileageFromOdometer": {
+   "@type": "QuantitativeValue",
+   "value": 52000,
+   "unitCode": "KMT"
+  },
+  "fuelType": "Híbrido",
+  "vehicleTransmission": "Automático",
+  "numberOfDoors": 5,
+  "seatingCapacity": 5,
+  "itemCondition": "https://schema.org/UsedCondition",
+  "image": "https://www.verticemotor.es/img/coches/toyota-chr-125h-2020/01.webp",
+  "offers": {
+   "@type": "Offer",
+   "price": 21500,
+   "priceCurrency": "EUR",
+   "availability": "https://schema.org/InStock",
+   "seller": {
+    "@type": "AutoDealer",
+    "name": "Vértice Motor"
+   }
+  }
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "Car",
+  "name": "Volkswagen Golf 2.0 TDI 115 CV Life",
+  "brand": {
+   "@type": "Brand",
+   "name": "Volkswagen"
+  },
+  "model": "Golf",
+  "vehicleConfiguration": "2.0 TDI 115 CV Life",
+  "bodyType": "Compacto",
+  "color": "Gris Luna",
+  "vehicleModelDate": "2021",
+  "mileageFromOdometer": {
+   "@type": "QuantitativeValue",
+   "value": 61000,
+   "unitCode": "KMT"
+  },
+  "fuelType": "Diésel",
+  "vehicleTransmission": "Manual",
+  "numberOfDoors": 5,
+  "seatingCapacity": 5,
+  "itemCondition": "https://schema.org/UsedCondition",
+  "image": "https://www.verticemotor.es/img/coches/volkswagen-golf-tdi-2021/01.webp",
+  "offers": {
+   "@type": "Offer",
+   "price": 19400,
+   "priceCurrency": "EUR",
+   "availability": "https://schema.org/InStock",
+   "seller": {
+    "@type": "AutoDealer",
+    "name": "Vértice Motor"
+   }
+  }
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "Car",
+  "name": "Kia Sportage 1.6 T-GDi MHEV 150 CV Drive",
+  "brand": {
+   "@type": "Brand",
+   "name": "Kia"
+  },
+  "model": "Sportage",
+  "vehicleConfiguration": "1.6 T-GDi MHEV 150 CV Drive",
+  "bodyType": "SUV",
+  "color": "Azul Medianoche",
+  "vehicleModelDate": "2022",
+  "mileageFromOdometer": {
+   "@type": "QuantitativeValue",
+   "value": 29000,
+   "unitCode": "KMT"
+  },
+  "fuelType": "Híbrido ligero",
+  "vehicleTransmission": "Automático",
+  "numberOfDoors": 5,
+  "seatingCapacity": 5,
+  "itemCondition": "https://schema.org/UsedCondition",
+  "image": "https://www.verticemotor.es/img/coches/kia-sportage-mhev-2022/01.webp",
+  "offers": {
+   "@type": "Offer",
+   "price": 26900,
+   "priceCurrency": "EUR",
+   "availability": "https://schema.org/InStock",
+   "seller": {
+    "@type": "AutoDealer",
+    "name": "Vértice Motor"
+   }
+  }
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "Car",
+  "name": "BMW Serie 3 320d 190 CV Auto",
+  "brand": {
+   "@type": "Brand",
+   "name": "BMW"
+  },
+  "model": "Serie 3",
+  "vehicleConfiguration": "320d 190 CV Auto",
+  "bodyType": "Berlina",
+  "color": "Negro zafiro",
+  "vehicleModelDate": "2019",
+  "mileageFromOdometer": {
+   "@type": "QuantitativeValue",
+   "value": 88000,
+   "unitCode": "KMT"
+  },
+  "fuelType": "Diésel",
+  "vehicleTransmission": "Automático",
+  "numberOfDoors": 4,
+  "seatingCapacity": 5,
+  "itemCondition": "https://schema.org/UsedCondition",
+  "image": "https://www.verticemotor.es/img/coches/bmw-320d-2019/01.webp",
+  "offers": {
+   "@type": "Offer",
+   "price": 24700,
+   "priceCurrency": "EUR",
+   "availability": "https://schema.org/InStock",
+   "seller": {
+    "@type": "AutoDealer",
+    "name": "Vértice Motor"
+   }
+  }
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "Car",
+  "name": "Toyota Corolla Sedán 125H Active Tech",
+  "brand": {
+   "@type": "Brand",
+   "name": "Toyota"
+  },
+  "model": "Corolla Sedán",
+  "vehicleConfiguration": "125H Active Tech",
+  "bodyType": "Berlina",
+  "color": "Gris grafito",
+  "vehicleModelDate": "2021",
+  "mileageFromOdometer": {
+   "@type": "QuantitativeValue",
+   "value": 47000,
+   "unitCode": "KMT"
+  },
+  "fuelType": "Híbrido",
+  "vehicleTransmission": "Automático",
+  "numberOfDoors": 4,
+  "seatingCapacity": 5,
+  "itemCondition": "https://schema.org/UsedCondition",
+  "image": "https://www.verticemotor.es/img/coches/toyota-corolla-sedan-2021/01.webp",
+  "offers": {
+   "@type": "Offer",
+   "price": 19900,
+   "priceCurrency": "EUR",
+   "availability": "https://schema.org/InStock",
+   "seller": {
+    "@type": "AutoDealer",
+    "name": "Vértice Motor"
+   }
+  }
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "Car",
+  "name": "Hyundai Kona Eléctrico 64 kWh 204 CV Style",
+  "brand": {
+   "@type": "Brand",
+   "name": "Hyundai"
+  },
+  "model": "Kona Eléctrico",
+  "vehicleConfiguration": "64 kWh 204 CV Style",
+  "bodyType": "SUV",
+  "color": "Verde Petróleo",
+  "vehicleModelDate": "2021",
+  "mileageFromOdometer": {
+   "@type": "QuantitativeValue",
+   "value": 41000,
+   "unitCode": "KMT"
+  },
+  "fuelType": "Eléctrico",
+  "vehicleTransmission": "Automático",
+  "numberOfDoors": 5,
+  "seatingCapacity": 5,
+  "itemCondition": "https://schema.org/UsedCondition",
+  "image": "https://www.verticemotor.es/img/coches/hyundai-kona-ev-2021/01.webp",
+  "offers": {
+   "@type": "Offer",
+   "price": 24900,
+   "priceCurrency": "EUR",
+   "availability": "https://schema.org/InStock",
+   "seller": {
+    "@type": "AutoDealer",
+    "name": "Vértice Motor"
+   }
+  }
+ },
+ {
+  "@context": "https://schema.org",
+  "@type": "Car",
+  "name": "Skoda Octavia Combi 2.0 TDI 150 CV DSG Style",
+  "brand": {
+   "@type": "Brand",
+   "name": "Skoda"
+  },
+  "model": "Octavia Combi",
+  "vehicleConfiguration": "2.0 TDI 150 CV DSG Style",
+  "bodyType": "Familiar",
+  "color": "Plata Brillante",
+  "vehicleModelDate": "2020",
+  "mileageFromOdometer": {
+   "@type": "QuantitativeValue",
+   "value": 74000,
+   "unitCode": "KMT"
+  },
+  "fuelType": "Diésel",
+  "vehicleTransmission": "Automático",
+  "numberOfDoors": 5,
+  "seatingCapacity": 5,
+  "itemCondition": "https://schema.org/UsedCondition",
+  "image": "https://www.verticemotor.es/img/coches/skoda-octavia-combi-2020/01.webp",
+  "offers": {
+   "@type": "Offer",
+   "price": 18200,
+   "priceCurrency": "EUR",
+   "availability": "https://schema.org/InStock",
+   "seller": {
+    "@type": "AutoDealer",
+    "name": "Vértice Motor"
+   }
+  }
+ }
+]
+</script>
+</head>
+<body class="cargando">
+<a class="saltar" href="#principal">Saltar al contenido</a>
+
+<!-- Pantalla de carga -->
+<div class="carga" id="carga" role="status" aria-live="polite">
+  <div class="carga__marca">
+    <svg class="marca__icono" viewBox="0 0 48 48" aria-hidden="true"><path d="M6 10 24 40 42 10" /><path class="marca__pico" d="M17 10h14" /></svg>
+    <span class="carga__nombre">Vértice <b>Motor</b></span>
+  </div>
+  <div class="carga__barra"><span id="carga-progreso"></span></div>
+  <p class="carga__texto"><span id="carga-pct">0</span>&nbsp;% · Preparando la exposición</p>
+</div>
+
+<!-- Aviso de propuesta -->
+<div class="propuesta" role="note">Propuesta de diseño · No es la web oficial de Vértice Motor</div>
+
+<header class="cabecera" id="cabecera">
+  <a class="marca" href="#inicio" data-offset="0" aria-label="Vértice Motor, ir al inicio">
+    <svg class="marca__icono" viewBox="0 0 48 48" aria-hidden="true"><path d="M6 10 24 40 42 10" /><path class="marca__pico" d="M17 10h14" /></svg>
+    <span>Vértice <b>Motor</b></span>
+  </a>
+  <nav class="nav" id="nav" aria-label="Principal">
+    <ul>
+      <li><a class="enlace" href="#coches" data-offset="72">Coches</a></li>
+      <li><a class="enlace" href="#revision" data-offset="0">Revisión</a></li>
+      <li><a class="enlace" href="#financiacion" data-offset="72">Financiación</a></li>
+      <li><a class="enlace" href="#tasacion" data-offset="72">Tasación</a></li>
+      <li><a class="enlace" href="#garantia" data-offset="72">Garantía</a></li>
+      <li><a class="enlace" href="#contacto" data-offset="72">Contacto</a></li>
+    </ul>
+  </nav>
+  <a class="cabecera__tel magnetico" href="tel:+34983000412"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg><span>983 000 412</span></a>
+  <button class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="nav" aria-label="Abrir menú"><span></span><span></span></button>
+</header>
+
+<main id="principal">
+
+<!-- 1 · HERO -->
+<section class="escena escena--hero" id="inicio" data-seo-title="Vértice Motor · Coches de segunda mano revisados en Valladolid" data-seo-desc="Coches de ocasión revisados en 150 puntos, con 12 meses de garantía, financiación en el día y tasación de tu coche en 24 h.">
+  <div class="escena__fija">
+    <canvas class="escena__canvas" id="canvas-hero" aria-hidden="true"></canvas>
+    <div class="escena__velo"></div>
+    <div class="hero__texto capa" data-capa="titulo">
+      <p class="kicker">Coches de ocasión · Valladolid</p>
+      <h1 class="titulo-xl palabras">Coches de segunda mano que salen como el primer día.</h1>
+      <p class="hero__sub">Revisados en 150 puntos, con 12 meses de garantía y financiación en el día.</p>
+      <div class="botones">
+        <a class="btn btn--primario magnetico" href="#coches" data-offset="72">Ver coches</a>
+        <a class="btn btn--secundario magnetico" href="#tasacion" data-offset="72">Tasar mi coche</a>
+      </div>
+    </div>
+    <div class="hero__dato capa" data-capa="dato1" aria-hidden="true">
+      <p class="titulo-l">18 años<br><span class="ambar">6.400 coches</span> entregados.</p>
+    </div>
+    <div class="hero__dato hero__dato--der capa" data-capa="dato2" aria-hidden="true">
+      <p class="titulo-l">Se encienden las luces.<br>Tu próximo coche <span class="ambar">ya está dentro.</span></p>
+    </div>
+    <div class="hero__fin capa" data-capa="fin">
+      <p class="kicker">Exposición abierta de lunes a sábado</p>
+      <a class="btn btn--primario magnetico" href="#coches" data-offset="72">Ver el stock disponible</a>
+    </div>
+    <div class="desliza" aria-hidden="true"><span></span>Desliza</div>
+    <p class="aviso-img">Imágenes de ejemplo para la demo</p>
+  </div>
+</section>
+
+<!-- 2 · REVISIÓN -->
+<section class="escena escena--revision" id="revision" data-seo-title="Revisión de 150 puntos · Vértice Motor" data-seo-desc="Cada coche sube al elevador: motor, frenos, neumáticos, batería y electrónica revisados antes de ponerlo a la venta.">
+  <div class="escena__fija">
+    <canvas class="escena__canvas" id="canvas-revision" aria-hidden="true"></canvas>
+    <div class="escena__velo escena__velo--izq"></div>
+    <div class="rev__intro capa" data-capa="intro">
+      <p class="kicker">Revisado de verdad</p>
+      <h2 class="titulo-l">Antes de venderlo, lo subimos al elevador.</h2>
+      <p>Nada de “revisado” en un cartel. Lo miramos por dentro, pieza a pieza.</p>
+    </div>
+    <div class="rev__rayos capa" data-capa="rayos" aria-hidden="true">
+      <p class="titulo-m">Rayos X:<br><span class="cian">cada sistema, uno a uno.</span></p>
+    </div>
+    <ol class="rev__etiquetas" id="rev-etiquetas" aria-label="Sistemas revisados"></ol>
+    <div class="rev__contador capa" data-capa="contador" aria-hidden="true">
+      <span class="rev__num" id="rev-num">0</span><span class="rev__de">/150 puntos</span>
+    </div>
+    <div class="rev__fin capa" data-capa="fin">
+      <h2 class="titulo-xl">Revisión de <span class="ambar">150 puntos</span></h2>
+      <p>Y te llevas el informe impreso con el coche.</p>
+    </div>
+    <p class="aviso-img">Imágenes de ejemplo para la demo</p>
+  </div>
+</section>
+
+<!-- 3 · STOCK -->
+<section class="seccion" id="coches" data-seo-title="Coches de ocasión en stock · Vértice Motor" data-seo-desc="Filtra por marca, precio, kilómetros, año, combustible, cambio y etiqueta DGT. Todos con garantía y revisión de 150 puntos.">
+  <div class="contenedor">
+    <header class="seccion__cab">
+      <p class="kicker">Stock disponible</p>
+      <h2 class="titulo-l">Elige el tuyo.</h2>
+      <p class="seccion__intro">Todos revisados, con garantía de 12 meses y listos para entregar.</p>
+    </header>
+    <form class="filtros" id="filtros" aria-label="Filtros del stock" onsubmit="return false">
+      <div class="filtros__fila">
+        <label class="campo campo--mini">Marca
+          <select id="f-marca" name="marca"><option value="">Todas</option></select>
+        </label>
+        <label class="campo campo--mini">Año desde
+          <select id="f-anio" name="anio"><option value="">Cualquiera</option></select>
+        </label>
+        <label class="campo campo--rango">Precio hasta <output id="o-precio" for="f-precio">—</output>
+          <input type="range" id="f-precio" name="precio" min="0" max="0" step="500">
+        </label>
+        <label class="campo campo--rango">Kilómetros hasta <output id="o-km" for="f-km">—</output>
+          <input type="range" id="f-km" name="km" min="0" max="0" step="5000">
+        </label>
+        <label class="campo campo--mini">Ordenar por
+          <select id="f-orden" name="orden">
+            <option value="novedad">Novedad</option>
+            <option value="precio-asc">Precio: de menor a mayor</option>
+            <option value="precio-desc">Precio: de mayor a menor</option>
+            <option value="km-asc">Kilómetros: menos primero</option>
+          </select>
+        </label>
+      </div>
+      <div class="filtros__fila filtros__fila--chips">
+        <fieldset class="chips" id="f-combustible"><legend>Combustible</legend></fieldset>
+        <fieldset class="chips" id="f-cambio"><legend>Cambio</legend></fieldset>
+        <fieldset class="chips" id="f-etiqueta"><legend>Etiqueta DGT</legend></fieldset>
+        <button type="button" class="btn btn--texto" id="f-limpiar">Limpiar filtros</button>
+      </div>
+    </form>
+    <p class="stock__resumen" id="stock-resumen" aria-live="polite"></p>
+    <ul class="rejilla" id="rejilla"></ul>
+    <p class="nota">Precios con IVA incluido. Cuota orientativa con entrada 0 € a 84 meses; consulta el <a href="#financiacion" data-offset="72">ejemplo representativo</a>. Imágenes de ejemplo para la demo.</p>
+  </div>
+</section>
+
+<!-- Ficha de coche -->
+<dialog class="ficha" id="ficha" aria-labelledby="ficha-titulo">
+  <div class="ficha__caja">
+    <button class="ficha__cerrar" id="ficha-cerrar" aria-label="Cerrar ficha">×</button>
+    <div class="ficha__media">
+      <div class="ficha__modos" role="tablist" aria-label="Tipo de vista">
+        <button role="tab" aria-selected="true" data-modo="galeria" id="tab-galeria">Fotos</button>
+        <button role="tab" aria-selected="false" data-modo="giro" id="tab-giro">360°</button>
+      </div>
+      <div class="ficha__galeria" id="ficha-galeria">
+        <img id="ficha-foto" alt="" width="1440" height="960">
+        <button class="ficha__flecha ficha__flecha--izq" id="foto-ant" aria-label="Foto anterior">‹</button>
+        <button class="ficha__flecha ficha__flecha--der" id="foto-sig" aria-label="Foto siguiente">›</button>
+        <ul class="ficha__miniaturas" id="ficha-minis"></ul>
+      </div>
+      <div class="ficha__giro" id="ficha-giro" hidden>
+        <div class="giro" id="giro" tabindex="0" role="img" aria-label="Vista 360°: arrastra o usa las flechas para girar el coche" data-cursor="Arrastra">
+          <img id="giro-img" alt="" draggable="false" width="1000" height="667">
+          <p class="giro__ayuda"><span aria-hidden="true">⟲</span> Arrastra para girar</p>
+          <div class="giro__carga" id="giro-carga"><span></span></div>
+        </div>
+      </div>
+      <p class="aviso-img aviso-img--ficha">Imágenes de ejemplo para la demo</p>
+    </div>
+    <div class="ficha__info">
+      <p class="kicker" id="ficha-kicker"></p>
+      <h2 class="titulo-m" id="ficha-titulo"></h2>
+      <p class="ficha__version" id="ficha-version"></p>
+      <div class="ficha__precios">
+        <p><span class="precio" id="ficha-precio"></span><small>al contado</small></p>
+        <p><span class="cuota" id="ficha-cuota"></span><small>financiado*</small></p>
+      </div>
+      <ul class="chips-info" id="ficha-chips"></ul>
+      <div class="ficha__acciones">
+        <a class="btn btn--whatsapp magnetico" id="ficha-wa" target="_blank" rel="noopener">WhatsApp</a>
+        <a class="btn btn--primario magnetico" id="ficha-visita" href="#contacto" data-offset="72">Reservar visita</a>
+      </div>
+      <details open><summary>Equipamiento destacado</summary><ul class="lista-check" id="ficha-equipo"></ul></details>
+      <details><summary>Historial</summary><dl class="datos" id="ficha-historial"></dl></details>
+      <details><summary>Garantía</summary><p id="ficha-garantia"></p></details>
+      <p class="nota">*Cuota orientativa: entrada 0 €, 84 meses. Ver ejemplo representativo en Financiación.</p>
+    </div>
+  </div>
+</dialog>
+
+<!-- 4 · FINANCIACIÓN -->
+<section class="seccion seccion--clara" id="financiacion" data-seo-title="Financiación de coches de ocasión · Vértice Motor" data-seo-desc="Calcula la cuota orientativa de tu coche de segunda mano. Financiación con respuesta en el día.">
+  <div class="contenedor dos-col">
+    <header class="seccion__cab">
+      <p class="kicker">Financiación en el día</p>
+      <h2 class="titulo-l">Calcula tu cuota en diez segundos.</h2>
+      <p class="seccion__intro">Mueve las barras. Si te encaja, la tramitamos con la entidad financiera y te damos respuesta el mismo día.</p>
+    </header>
+    <form class="calc" id="calc" aria-label="Calculadora de financiación" onsubmit="return false">
+      <label class="campo campo--rango">Precio del coche <output id="c-o-precio" for="c-precio"></output>
+        <input type="range" id="c-precio" min="6000" max="40000" step="100" value="19900">
+      </label>
+      <label class="campo campo--rango">Entrada <output id="c-o-entrada" for="c-entrada"></output>
+        <input type="range" id="c-entrada" min="0" max="20000" step="100" value="3000">
+      </label>
+      <label class="campo campo--rango">Plazo <output id="c-o-meses" for="c-meses"></output>
+        <input type="range" id="c-meses" min="12" max="96" step="12" value="72">
+      </label>
+      <div class="calc__resultado" aria-live="polite">
+        <p class="calc__etiqueta">Cuota orientativa</p>
+        <p class="calc__cuota"><span id="c-cuota">0</span><small> €/mes</small></p>
+        <p class="calc__detalle" id="c-detalle"></p>
+        <a class="btn btn--primario magnetico" href="#contacto" data-offset="72" id="c-solicitar">Quiero esta financiación</a>
+      </div>
+      <p class="letra-pequena" id="c-legal"></p>
+    </form>
+  </div>
+</section>
+
+<!-- 5 · TASACIÓN -->
+<section class="seccion" id="tasacion" data-seo-title="Tasación de tu coche en 24 h · Vértice Motor" data-seo-desc="Tasa tu coche en 4 pasos y te llamamos en 24 h con una oferta. Puedes usarlo como entrada.">
+  <div class="contenedor dos-col dos-col--tasacion">
+    <header class="seccion__cab">
+      <p class="kicker">Tasación de tu coche</p>
+      <h2 class="titulo-l">Tu coche vale más de lo que crees.</h2>
+      <p class="seccion__intro">Cuatro pasos, dos minutos. Te llamamos en 24 h con una oferta y puedes usarla como entrada.</p>
+      <ul class="lista-check">
+        <li>Tasación gratuita y sin compromiso</li>
+        <li>Pago en el día por transferencia</li>
+        <li>Nos encargamos del cambio de nombre</li>
+      </ul>
+    </header>
+    <form class="pasos" id="tasacion-form" novalidate aria-describedby="tas-demo">
+      <div class="pasos__progreso" aria-hidden="true"><span id="tas-barra"></span></div>
+      <p class="pasos__indicador" id="tas-indicador" aria-live="polite">Paso 1 de 4 · Tu coche</p>
+      <div class="pasos__aviso" id="tas-aviso" role="alert" hidden></div>
+
+      <fieldset class="paso" data-paso="1">
+        <legend>¿Qué coche tienes?</legend>
+        <label class="campo">Matrícula
+          <input id="t-matricula" name="matricula" autocomplete="off" placeholder="1234 ABC" aria-describedby="t-matricula-ayuda t-matricula-error" maxlength="10">
+          <small id="t-matricula-ayuda">Formato actual: 4 números y 3 letras (sin vocales).</small>
+          <span class="error" id="t-matricula-error"></span>
+        </label>
+        <p class="separador"><span>o si lo prefieres</span></p>
+        <div class="campos-2">
+          <label class="campo">Marca
+            <input id="t-marca" name="marca" autocomplete="off" list="lista-marcas" aria-describedby="t-marca-error">
+            <span class="error" id="t-marca-error"></span>
+          </label>
+          <label class="campo">Modelo
+            <input id="t-modelo" name="modelo" autocomplete="off" aria-describedby="t-modelo-error">
+            <span class="error" id="t-modelo-error"></span>
+          </label>
+        </div>
+        <datalist id="lista-marcas"></datalist>
+      </fieldset>
+
+      <fieldset class="paso" data-paso="2" hidden>
+        <legend>Año y kilómetros</legend>
+        <div class="campos-2">
+          <label class="campo">Año de matriculación
+            <select id="t-anio" name="anio" aria-describedby="t-anio-error" required><option value="">Elige el año</option></select>
+            <span class="error" id="t-anio-error"></span>
+          </label>
+          <label class="campo">Kilómetros
+            <input id="t-km" name="km" inputmode="numeric" placeholder="85.000" aria-describedby="t-km-error" required>
+            <span class="error" id="t-km-error"></span>
+          </label>
+        </div>
+      </fieldset>
+
+      <fieldset class="paso" data-paso="3" hidden>
+        <legend>¿En qué estado está?</legend>
+        <div class="estados" role="radiogroup" aria-describedby="t-estado-error">
+          <label class="estado"><input type="radio" name="estado" value="Como nuevo"><span><b>Como nuevo</b><small>Sin golpes ni arañazos</small></span></label>
+          <label class="estado"><input type="radio" name="estado" value="Bueno"><span><b>Bueno</b><small>Algún detalle estético</small></span></label>
+          <label class="estado"><input type="radio" name="estado" value="Con desperfectos"><span><b>Con desperfectos</b><small>Golpes o reparaciones pendientes</small></span></label>
+        </div>
+        <span class="error" id="t-estado-error"></span>
+        <label class="subir">
+          <input type="file" id="t-fotos" accept="image/*" multiple aria-describedby="t-fotos-ayuda">
+          <span>Añadir fotos <small>(opcional)</small></span>
+          <small id="t-fotos-ayuda">Hasta 6 fotos. En la demo no se envían: solo se previsualizan.</small>
+        </label>
+        <ul class="previas" id="t-previas"></ul>
+      </fieldset>
+
+      <fieldset class="paso" data-paso="4" hidden>
+        <legend>¿Cómo te llamamos?</legend>
+        <label class="campo">Nombre
+          <input id="t-nombre" name="nombre" autocomplete="name" required aria-describedby="t-nombre-error">
+          <span class="error" id="t-nombre-error"></span>
+        </label>
+        <div class="campos-2">
+          <label class="campo">Teléfono
+            <input id="t-telefono" name="telefono" type="tel" autocomplete="tel" inputmode="tel" required aria-describedby="t-telefono-error">
+            <span class="error" id="t-telefono-error"></span>
+          </label>
+          <label class="campo">Email <small>(opcional)</small>
+            <input id="t-email" name="email" type="email" autocomplete="email" aria-describedby="t-email-error">
+            <span class="error" id="t-email-error"></span>
+          </label>
+        </div>
+        <label class="check">
+          <input type="checkbox" id="t-privacidad" required aria-describedby="t-privacidad-error">
+          <span>He leído y acepto la <a href="privacidad.html" target="_blank">política de privacidad</a>.</span>
+        </label>
+        <span class="error" id="t-privacidad-error"></span>
+      </fieldset>
+
+      <div class="paso paso--resumen" data-paso="5" hidden tabindex="-1" id="tas-resumen">
+        <div class="ok-icono" aria-hidden="true">✓</div>
+        <h3 class="titulo-m">¡Listo! Te llamamos en 24 h.</h3>
+        <dl class="datos" id="tas-datos"></dl>
+        <button type="button" class="btn btn--texto" id="tas-otra">Tasar otro coche</button>
+      </div>
+
+      <div class="pasos__nav">
+        <button type="button" class="btn btn--secundario" id="tas-atras" hidden>Atrás</button>
+        <button type="submit" class="btn btn--primario magnetico" id="tas-siguiente">Siguiente</button>
+      </div>
+      <p class="demo-nota" id="tas-demo">Demo: este formulario no envía ningún dato.</p>
+    </form>
+  </div>
+</section>
+
+<!-- 6 · GARANTÍA Y CONFIANZA -->
+<section class="seccion seccion--grafito" id="garantia" data-seo-title="Garantía y devolución · Vértice Motor" data-seo-desc="12 meses de garantía ampliable a 36, devolución en 14 días y más de 6.400 coches entregados.">
+  <div class="contenedor">
+    <header class="seccion__cab">
+      <p class="kicker">Garantía y confianza</p>
+      <h2 class="titulo-l">Compra tranquilo. Lo dejamos por escrito.</h2>
+    </header>
+    <ul class="ventajas">
+      <li class="ventaja">
+        <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4 8 10v12c0 10 7 18 16 22 9-4 16-12 16-22V10z"/><path d="m16 24 6 6 11-12"/></svg>
+        <h3>12 meses de garantía</h3>
+        <p>En todos los coches, ampliable hasta 36 meses. Cubre motor, caja de cambios y electrónica.</p>
+      </li>
+      <li class="ventaja">
+        <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 24a16 16 0 1 0 5-11.6"/><path d="M8 6v8h8"/></svg>
+        <h3>Devolución en 14 días</h3>
+        <p>Si no te convence, lo devuelves en 14 días o 1.000 km y te reembolsamos el importe.</p>
+      </li>
+      <li class="ventaja">
+        <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 30h4l4-10h20l4 10h4v8H6z"/><circle cx="14" cy="38" r="4"/><circle cx="34" cy="38" r="4"/></svg>
+        <h3>Entrega a domicilio</h3>
+        <p>Te lo llevamos a casa en toda la península, con el depósito lleno y la documentación hecha.</p>
+      </li>
+      <li class="ventaja">
+        <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="8" y="6" width="32" height="38" rx="3"/><path d="M16 16h16M16 24h16M16 32h10"/></svg>
+        <h3>Historial verificado</h3>
+        <p>Kilometraje certificado, libro de revisiones e informe de la DGT con cada coche.</p>
+      </li>
+    </ul>
+    <ul class="contadores" aria-label="Vértice Motor en cifras">
+      <li><span class="contador" data-hasta="18">18</span><span>años en el sector</span></li>
+      <li><span class="contador" data-hasta="6400" data-miles="1">6.400</span><span>coches entregados</span></li>
+      <li><span class="contador" data-hasta="150">150</span><span>puntos de revisión</span></li>
+      <li><span class="contador" data-hasta="36">36</span><span>meses de garantía máxima</span></li>
+    </ul>
+    <div class="opiniones">
+      <h3 class="titulo-m">Lo que dicen los clientes</h3>
+      <p class="opiniones__aviso">Opiniones de <strong>ejemplo</strong> para la demo. En la web final se mostrarán reseñas reales y verificadas.</p>
+      <ul class="opiniones__lista">
+        <li class="opinion"><span class="etiqueta-ejemplo">Ejemplo</span><p>“Texto de ejemplo: aquí irá la reseña real de un cliente sobre la compra de su coche.”</p><p class="opinion__autor">Nombre del cliente · Compra de un SUV</p></li>
+        <li class="opinion"><span class="etiqueta-ejemplo">Ejemplo</span><p>“Texto de ejemplo: aquí irá una reseña real sobre la financiación y la entrega.”</p><p class="opinion__autor">Nombre del cliente · Financiación</p></li>
+        <li class="opinion"><span class="etiqueta-ejemplo">Ejemplo</span><p>“Texto de ejemplo: aquí irá una reseña real sobre la tasación de su coche anterior.”</p><p class="opinion__autor">Nombre del cliente · Tasación</p></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 7 · CONTACTO -->
+<section class="seccion" id="contacto" data-seo-title="Contacto y horario · Vértice Motor Valladolid" data-seo-desc="Av. de Burgos 42, Valladolid. Llámanos, escríbenos por WhatsApp o reserva tu visita.">
+  <div class="contenedor dos-col dos-col--contacto">
+    <div>
+      <header class="seccion__cab">
+        <p class="kicker">Contacto</p>
+        <h2 class="titulo-l">Ven a verlo. Te esperamos con el café hecho.</h2>
+      </header>
+      <a class="mapa" href="https://www.openstreetmap.org/?mlat=41.6655&amp;mlon=-4.7155#map=16/41.6655/-4.7155" target="_blank" rel="noopener" aria-label="Abrir la ubicación en OpenStreetMap (nueva pestaña)">
+        <svg viewBox="0 0 600 340" aria-hidden="true" class="mapa__svg">
+          <rect width="600" height="340" fill="#15171c"/>
+          <path d="M-10 250 C120 230 200 260 320 210 S520 120 610 140" stroke="#2a3a4a" stroke-width="26" fill="none"/>
+          <g stroke="#262931" stroke-width="10" fill="none">
+            <path d="M0 80h600M0 170h600M0 300h600M90 0v340M210 0v340M380 0v340M500 0v340"/>
+          </g>
+          <path d="M40 340 L300 120 L600 30" stroke="#3a3d46" stroke-width="16" fill="none"/>
+          <g stroke="#1d2026" stroke-width="5" fill="none"><path d="M0 40h600M0 125h600M0 220h600M150 0v340M300 0v340M440 0v340"/></g>
+          <text x="318" y="112" fill="#8a8f99" font-size="13" font-family="sans-serif">Av. de Burgos</text>
+          <text x="40" y="262" fill="#4f6b85" font-size="12" font-family="sans-serif">Río Pisuerga</text>
+          <circle cx="300" cy="150" r="34" fill="rgba(245,165,36,.15)"/>
+          <path d="M300 168c-14-16-20-24-20-33a20 20 0 0 1 40 0c0 9-6 17-20 33z" fill="#F5A524"/>
+          <circle cx="300" cy="135" r="7" fill="#0E0F12"/>
+        </svg>
+        <span class="mapa__pie">Av. de Burgos, 42 · 47009 Valladolid <span class="mapa__abrir">Abrir mapa ↗</span></span>
+      </a>
+      <div class="contacto__datos">
+        <div>
+          <h3>Horario</h3>
+          <p>Lunes a viernes: 9:30–14:00 y 16:30–20:30<br>Sábados: 10:00–14:00</p>
+        </div>
+        <div>
+          <h3>Habla con nosotros</h3>
+          <p><a class="enlace" href="tel:+34983000412">983 000 412</a><br>
+          <a class="enlace" href="https://wa.me/34600000412" target="_blank" rel="noopener">WhatsApp 600 000 412</a><br>
+          <a class="enlace" href="mailto:hola@verticemotor.es">hola@verticemotor.es</a></p>
+        </div>
+      </div>
+    </div>
+    <form class="form-rapido" id="contacto-form" novalidate aria-labelledby="contacto-titulo" aria-describedby="contacto-demo">
+      <h3 class="titulo-m" id="contacto-titulo">Reserva tu visita</h3>
+      <div class="pasos__aviso" id="contacto-aviso" role="alert" hidden></div>
+      <label class="campo">Nombre
+        <input id="k-nombre" name="nombre" autocomplete="name" required aria-describedby="k-nombre-error">
+        <span class="error" id="k-nombre-error"></span>
+      </label>
+      <label class="campo">Teléfono
+        <input id="k-telefono" name="telefono" type="tel" autocomplete="tel" inputmode="tel" required aria-describedby="k-telefono-error">
+        <span class="error" id="k-telefono-error"></span>
+      </label>
+      <label class="campo">Coche que te interesa <small>(opcional)</small>
+        <select id="k-coche" name="coche"><option value="">Aún no lo sé</option></select>
+      </label>
+      <label class="campo">Mensaje <small>(opcional)</small>
+        <textarea id="k-mensaje" name="mensaje" rows="3" placeholder="Me gustaría verlo el sábado por la mañana…"></textarea>
+      </label>
+      <label class="check">
+        <input type="checkbox" id="k-privacidad" required aria-describedby="k-privacidad-error">
+        <span>He leído y acepto la <a href="privacidad.html" target="_blank">política de privacidad</a>.</span>
+      </label>
+      <span class="error" id="k-privacidad-error"></span>
+      <button type="submit" class="btn btn--primario magnetico">Enviar</button>
+      <p class="demo-nota" id="contacto-demo">Demo: este formulario no envía ningún dato.</p>
+      <div class="form-ok" id="contacto-ok" hidden tabindex="-1">
+        <div class="ok-icono" aria-hidden="true">✓</div>
+        <p><b>¡Gracias!</b> Te llamamos hoy mismo para confirmar la visita.</p>
+      </div>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<footer class="pie">
+  <div class="contenedor pie__grid">
+    <div>
+      <a class="marca" href="#inicio" data-offset="0"><svg class="marca__icono" viewBox="0 0 48 48" aria-hidden="true"><path d="M6 10 24 40 42 10" /><path class="marca__pico" d="M17 10h14" /></svg><span>Vértice <b>Motor</b></span></a>
+      <p>Coches de ocasión revisados en Valladolid desde 2008.</p>
+    </div>
+    <nav aria-label="Legal">
+      <ul>
+        <li><a class="enlace" href="aviso-legal.html">Aviso legal</a></li>
+        <li><a class="enlace" href="privacidad.html">Privacidad</a></li>
+        <li><a class="enlace" href="cookies.html">Cookies</a></li>
+      </ul>
+    </nav>
+    <p class="pie__nota">Propuesta de diseño, no es la web oficial de Vértice Motor. Datos, precios e imágenes de ejemplo para la demo. Esta web no usa cookies.</p>
+  </div>
+</footer>
+
+<a class="wa-flotante" href="https://wa.me/34600000412" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp">
+  <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6a10.6 10.6 0 0 1-5.4-1.5l-.4-.2-3.9 1 1-3.8-.2-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5.9-1.7a.6.6 0 0 0 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.7 3.7 0 0 0-1.1 2.7 6.5 6.5 0 0 0 1.4 3.4 14.6 14.6 0 0 0 5.6 5c2.1.9 2.9 1 3.9.8a3.4 3.4 0 0 0 2.2-1.6 2.8 2.8 0 0 0 .2-1.6c-.1-.1-.3-.2-.6-.4z"/></svg>
+</a>
+
+<div class="cursor" id="cursor" aria-hidden="true"><span id="cursor-texto"></span></div>
+
+<script src="vendor/gsap.min.js" defer></script>
+<script src="vendor/ScrollTrigger.min.js" defer></script>
+<script src="vendor/lenis.min.js" defer></script>
+<script src="js/seq.js" defer></script>
+<script src="js/financiacion.js" defer></script>
+<script src="js/stock.js" defer></script>
+<script src="js/formularios.js" defer></script>
+<script src="js/app.js" defer></script>
+</body>
+</html>

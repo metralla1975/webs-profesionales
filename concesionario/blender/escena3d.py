@@ -634,17 +634,19 @@ def plano(nombre, tam, loc=(0, 0, 0), mat=None, rot=(0, 0, 0), padre=None):
     return o
 
 
-def torno(nombre, perfil, seg=64, mat=None, padre=None, cerrado=True):
-    """Superficie de revolución alrededor del eje Y local. perfil: lista de (radio, y)."""
+def torno(nombre, perfil, seg=64, mat=None, padre=None, cerrado=True, arco=None):
+    """Superficie de revolución alrededor del eje Y local. perfil: lista de (radio, y).
+    arco=(a0, a1) en radianes para una revolución parcial (abierta)."""
     verts, caras = [], []
     n = len(perfil)
-    for i in range(seg):
-        a = 2 * math.pi * i / seg
+    nseg = seg + 1 if arco else seg
+    for i in range(nseg):
+        a = (arco[0] + (arco[1] - arco[0]) * i / seg) if arco else 2 * math.pi * i / seg
         for r, y in perfil:
             verts.append((r * math.cos(a), y, r * math.sin(a)))
     lim = n if cerrado else n - 1
     for i in range(seg):
-        j = (i + 1) % seg
+        j = (i + 1) if arco else (i + 1) % seg
         for k in range(lim):
             k2 = (k + 1) % n
             caras.append((i * n + k, i * n + k2, j * n + k2, j * n + k))
@@ -1115,8 +1117,9 @@ def coche(nombre="Coche", preset="compacto", color=(0.6, 0.02, 0.02), loc=(0, 0,
     # liner de los pasos de rueda (para que no se vea hueco)
     for xw in (xf, xr):
         for sy in (1, -1):
-            torno(f"{nombre}_liner", [(p["R"] + 0.05, -0.17), (p["R"] + 0.05, 0.17)], seg=48, mat=negro,
-                  padre=raiz, cerrado=False).location = (xw, sy * (0.975 - 0.21), p["R"])
+            torno(f"{nombre}_liner", [(p["R"] + 0.04, -0.17), (p["R"] + 0.04, 0.17)], seg=40, mat=negro,
+                  padre=raiz, cerrado=False, arco=(-0.25, math.pi + 0.25)).location = (xw, sy * (0.975 - 0.21),
+                                                                                         p["R"])
 
     # --- ruedas
     giros = []

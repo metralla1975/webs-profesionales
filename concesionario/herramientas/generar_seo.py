@@ -1,0 +1,37 @@
+#!/usr/bin/env python3
+"""Genera los datos estructurados schema.org/Car desde data/coches.json y los escribe en index.html
+(dentro de <script type="application/ld+json" id="ld-coches">). Ejecutar tras editar coches.json:
+
+    python3 herramientas/generar_seo.py https://www.verticemotor.es/
+"""
+import json, os, re, sys
+
+RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+base = sys.argv[1] if len(sys.argv) > 1 else "https://www.verticemotor.es/"
+datos = json.load(open(os.path.join(RAIZ, "data", "coches.json"), encoding="utf-8"))
+items = []
+for c in datos["coches"]:
+    items.append({
+        "@context": "https://schema.org", "@type": "Car",
+        "name": f'{c["marca"]} {c["modelo"]} {c["version"]}',
+        "brand": {"@type": "Brand", "name": c["marca"]}, "model": c["modelo"],
+        "vehicleConfiguration": c["version"], "bodyType": c["carroceria"], "color": c["color"],
+        "vehicleModelDate": str(c["anio"]),
+        "mileageFromOdometer": {"@type": "QuantitativeValue", "value": c["km"], "unitCode": "KMT"},
+        "fuelType": c["combustible"], "vehicleTransmission": c["cambio"],
+        "numberOfDoors": c["puertas"], "seatingCapacity": c["plazas"],
+        "itemCondition": "https://schema.org/UsedCondition",
+        "image": f'{base}img/coches/{c["id"]}/01.webp',
+        "offers": {"@type": "Offer", "price": c["precio"], "priceCurrency": "EUR",
+                   "availability": "https://schema.org/InStock",
+                   "seller": {"@type": "AutoDealer", "name": "Vértice Motor"}},
+    })
+ruta = os.path.join(RAIZ, "index.html")
+html = open(ruta, encoding="utf-8").read()
+nuevo = json.dumps(items, ensure_ascii=False, indent=1)
+html2, n = re.subn(r'(<script type="application/ld\+json" id="ld-coches">\n).*?(\n</script>)',
+                   lambda m: m.group(1) + nuevo + m.group(2), html, flags=re.S)
+if n != 1:
+    sys.exit("No encuentro el bloque ld-coches en index.html")
+open(ruta, "w", encoding="utf-8").write(html2)
+print(f"{len(items)} coches escritos en index.html")

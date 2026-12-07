@@ -1,0 +1,377 @@
+{
+  "_nota": "Datos de ejemplo para la demo. Edita este archivo para cambiar el stock: ver README.",
+  "financiacion": {
+    "tin": 7.99,
+    "comision_apertura": 3.0,
+    "meses_tarjeta": 84,
+    "entrada_tarjeta": 0
+  },
+  "coches": [
+    {
+      "id": "seat-leon-fr-2021",
+      "marca": "Seat",
+      "modelo": "León",
+      "version": "1.5 TSI 150 CV FR",
+      "anio": 2021,
+      "km": 38500,
+      "combustible": "Gasolina",
+      "cambio": "Manual",
+      "etiqueta": "C",
+      "cv": 150,
+      "precio": 18900,
+      "color": "Rojo Desire",
+      "carroceria": "Compacto",
+      "puertas": 5,
+      "plazas": 5,
+      "alta": "2026-12-02",
+      "equipamiento": [
+        "Climatizador bizona",
+        "Pantalla táctil 10\" con Android Auto y Apple CarPlay",
+        "Sensores de aparcamiento traseros",
+        "Control de crucero adaptativo",
+        "Faros LED",
+        "Llantas de aleación 17\""
+      ],
+      "historial": {
+        "propietarios": 1,
+        "libro_revisiones": "Completo en servicio oficial",
+        "itv": "En vigor",
+        "kilometraje": "Certificado",
+        "origen": "Nacional",
+        "accidentes": "Sin siniestros declarados"
+      },
+      "garantia_meses": 12,
+      "fotos": 6,
+      "giro360": 24,
+      "render": {
+        "preset": "compacto",
+        "color": [
+          0.55,
+          0.025,
+          0.02
+        ]
+      }
+    },
+    {
+      "id": "toyota-chr-125h-2020",
+      "marca": "Toyota",
+      "modelo": "C-HR",
+      "version": "125H Advance",
+      "anio": 2020,
+      "km": 52000,
+      "combustible": "Híbrido",
+      "cambio": "Automático",
+      "etiqueta": "ECO",
+      "cv": 122,
+      "precio": 21500,
+      "color": "Blanco perla",
+      "carroceria": "SUV",
+      "puertas": 5,
+      "plazas": 5,
+      "alta": "2026-11-28",
+      "equipamiento": [
+        "Cámara de visión trasera",
+        "Climatizador bizona",
+        "Navegador",
+        "Asistente de mantenimiento de carril",
+        "Portón eléctrico",
+        "Faros LED",
+        "Llantas de aleación 18\""
+      ],
+      "historial": {
+        "propietarios": 1,
+        "libro_revisiones": "Completo en servicio oficial",
+        "itv": "En vigor",
+        "kilometraje": "Certificado",
+        "origen": "Nacional",
+        "accidentes": "Sin siniestros declarados"
+      },
+      "garantia_meses": 12,
+      "fotos": 6,
+      "giro360": 24,
+      "render": {
+        "preset": "suv",
+        "color": [
+          0.8,
+          0.8,
+          0.78
+        ]
+      }
+    },
+    {
+      "id": "volkswagen-golf-tdi-2021",
+      "marca": "Volkswagen",
+      "modelo": "Golf",
+      "version": "2.0 TDI 115 CV Life",
+      "anio": 2021,
+      "km": 61000,
+      "combustible": "Diésel",
+      "cambio": "Manual",
+      "etiqueta": "C",
+      "cv": 115,
+      "precio": 19400,
+      "color": "Gris Luna",
+      "carroceria": "Compacto",
+      "puertas": 5,
+      "plazas": 5,
+      "alta": "2026-11-20",
+      "equipamiento": [
+        "Climatizador bizona",
+        "Pantalla táctil 10\" con Android Auto y Apple CarPlay",
+        "Sensores de aparcamiento traseros",
+        "Control de crucero adaptativo",
+        "Faros LED",
+        "Llantas de aleación 17\""
+      ],
+      "historial": {
+        "propietarios": 1,
+        "libro_revisiones": "Completo en servicio oficial",
+        "itv": "En vigor",
+        "kilometraje": "Certificado",
+        "origen": "Nacional",
+        "accidentes": "Sin siniestros declarados"
+      },
+      "garantia_meses": 12,
+      "fotos": 6,
+      "giro360": 24,
+      "render": {
+        "preset": "compacto",
+        "color": [
+          0.22,
+          0.23,
+          0.24
+        ]
+      }
+    },
+    {
+      "id": "kia-sportage-mhev-2022",
+      "marca": "Kia",
+      "modelo": "Sportage",
+      "version": "1.6 T-GDi MHEV 150 CV Drive",
+      "anio": 2022,
+      "km": 29000,
+      "combustible": "Híbrido ligero",
+      "cambio": "Automático",
+      "etiqueta": "ECO",
+      "cv": 150,
+      "precio": 26900,
+      "color": "Azul Medianoche",
+      "carroceria": "SUV",
+      "puertas": 5,
+      "plazas": 5,
+      "alta": "2026-12-05",
+      "equipamiento": [
+        "Cámara de visión trasera",
+        "Climatizador bizona",
+        "Navegador",
+        "Asistente de mantenimiento de carril",
+        "Portón eléctrico",
+        "Faros LED",
+        "Llantas de aleación 18\""
+      ],
+      "historial": {
+        "propietarios": 1,
+        "libro_revisiones": "Completo en servicio oficial",
+        "itv": "En vigor",
+        "kilometraje": "Certificado",
+        "origen": "Nacional",
+        "accidentes": "Sin siniestros declarados"
+      },
+      "garantia_meses": 12,
+      "fotos": 6,
+      "giro360": 24,
+      "render": {
+        "preset": "suv",
+        "color": [
+          0.03,
+          0.07,
+          0.17
+        ]
+      }
+    },
+    {
+      "id": "bmw-320d-2019",
+      "marca": "BMW",
+      "modelo": "Serie 3",
+      "version": "320d 190 CV Auto",
+      "anio": 2019,
+      "km": 88000,
+      "combustible": "Diésel",
+      "cambio": "Automático",
+      "etiqueta": "C",
+      "cv": 190,
+      "precio": 24700,
+      "color": "Negro zafiro",
+      "carroceria": "Berlina",
+      "puertas": 4,
+      "plazas": 5,
+      "alta": "2026-11-12",
+      "equipamiento": [
+        "Tapicería de cuero",
+        "Asientos calefactables",
+        "Navegador profesional",
+        "Control de crucero adaptativo",
+        "Cámara trasera",
+        "Faros LED adaptativos",
+        "Llantas de aleación 18\""
+      ],
+      "historial": {
+        "propietarios": 2,
+        "libro_revisiones": "Completo en servicio oficial",
+        "itv": "En vigor",
+        "kilometraje": "Certificado",
+        "origen": "Nacional",
+        "accidentes": "Sin siniestros declarados"
+      },
+      "garantia_meses": 12,
+      "fotos": 6,
+      "giro360": 24,
+      "render": {
+        "preset": "berlina",
+        "color": [
+          0.015,
+          0.016,
+          0.02
+        ]
+      }
+    },
+    {
+      "id": "toyota-corolla-sedan-2021",
+      "marca": "Toyota",
+      "modelo": "Corolla Sedán",
+      "version": "125H Active Tech",
+      "anio": 2021,
+      "km": 47000,
+      "combustible": "Híbrido",
+      "cambio": "Automático",
+      "etiqueta": "ECO",
+      "cv": 122,
+      "precio": 19900,
+      "color": "Gris grafito",
+      "carroceria": "Berlina",
+      "puertas": 4,
+      "plazas": 5,
+      "alta": "2026-11-30",
+      "equipamiento": [
+        "Tapicería de cuero",
+        "Asientos calefactables",
+        "Navegador profesional",
+        "Control de crucero adaptativo",
+        "Cámara trasera",
+        "Faros LED adaptativos",
+        "Llantas de aleación 18\""
+      ],
+      "historial": {
+        "propietarios": 1,
+        "libro_revisiones": "Completo en servicio oficial",
+        "itv": "En vigor",
+        "kilometraje": "Certificado",
+        "origen": "Nacional",
+        "accidentes": "Sin siniestros declarados"
+      },
+      "garantia_meses": 12,
+      "fotos": 6,
+      "giro360": 24,
+      "render": {
+        "preset": "berlina",
+        "color": [
+          0.08,
+          0.085,
+          0.09
+        ]
+      }
+    },
+    {
+      "id": "hyundai-kona-ev-2021",
+      "marca": "Hyundai",
+      "modelo": "Kona Eléctrico",
+      "version": "64 kWh 204 CV Style",
+      "anio": 2021,
+      "km": 41000,
+      "combustible": "Eléctrico",
+      "cambio": "Automático",
+      "etiqueta": "0",
+      "cv": 204,
+      "precio": 24900,
+      "color": "Verde Petróleo",
+      "carroceria": "SUV",
+      "puertas": 5,
+      "plazas": 5,
+      "alta": "2026-12-03",
+      "equipamiento": [
+        "Cámara de visión trasera",
+        "Climatizador bizona",
+        "Navegador",
+        "Asistente de mantenimiento de carril",
+        "Portón eléctrico",
+        "Faros LED",
+        "Llantas de aleación 18\""
+      ],
+      "historial": {
+        "propietarios": 1,
+        "libro_revisiones": "Completo en servicio oficial",
+        "itv": "En vigor",
+        "kilometraje": "Certificado",
+        "origen": "Nacional",
+        "accidentes": "Sin siniestros declarados"
+      },
+      "garantia_meses": 12,
+      "fotos": 6,
+      "giro360": 24,
+      "render": {
+        "preset": "suv",
+        "color": [
+          0.02,
+          0.12,
+          0.11
+        ]
+      }
+    },
+    {
+      "id": "skoda-octavia-combi-2020",
+      "marca": "Skoda",
+      "modelo": "Octavia Combi",
+      "version": "2.0 TDI 150 CV DSG Style",
+      "anio": 2020,
+      "km": 74000,
+      "combustible": "Diésel",
+      "cambio": "Automático",
+      "etiqueta": "C",
+      "cv": 150,
+      "precio": 18200,
+      "color": "Plata Brillante",
+      "carroceria": "Familiar",
+      "puertas": 5,
+      "plazas": 5,
+      "alta": "2026-11-08",
+      "equipamiento": [
+        "Barras de techo",
+        "Maletero de 640 l",
+        "Navegador",
+        "Cámara trasera",
+        "Climatizador trizona",
+        "Faros LED",
+        "Llantas de aleación 17\""
+      ],
+      "historial": {
+        "propietarios": 1,
+        "libro_revisiones": "Completo en servicio oficial",
+        "itv": "En vigor",
+        "kilometraje": "Certificado",
+        "origen": "Nacional",
+        "accidentes": "Sin siniestros declarados"
+      },
+      "garantia_meses": 12,
+      "fotos": 6,
+      "giro360": 24,
+      "render": {
+        "preset": "familiar",
+        "color": [
+          0.5,
+          0.51,
+          0.53
+        ]
+      }
+    }
+  ]
+}
