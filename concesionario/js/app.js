@@ -137,28 +137,74 @@
     titulos.forEach((h) => (h.classList.contains("hero__titulo") ? setTimeout(() => h.classList.add("visto"), 250) : iot.observe(h)));
   } else titulos.forEach((h) => h.classList.add("visto"));
 
-  /* ------------------------------------------------------------ scroll: cortina del hero y revisión por pasos */
+  /* ------------------------------------------------------------ scroll: cortina del hero y "Revisado de verdad"
+   * Cinco piezas en 3D (secuencias de Blender en las que la cámara orbita y se acerca) y, al final, una foto real
+   * del stock. Cada paso reparte su tramo de scroll entre los fotogramas de su pieza: el scroll mueve la cámara. */
   const hero = $(".hero"), rev = $("#revision");
-  const pasos = $$("#rev-pasos .rev__paso"), pts = $$("#revision .hp");
-  const lienzo = $("#revision .rev__lienzo"), barra = $("#rev-barra"), num = $("#rev-num");
+  const pasos = $$("#rev-pasos .rev__paso");
+  const lienzo = $("#rev-lienzo"), cv = $("#rev-canvas"), foto = $("#rev-foto"), sello = $("#revision .rev__ok");
+  const barra = $("#rev-barra"), num = $("#rev-num");
+  const PIEZAS = ["motor", "frenos", "neumatico", "bateria", "documentos"], NF = 27;
   const lim = (v) => Math.max(0, Math.min(1, v));
-  let esperando = false, paso = -1;
-  function irAPaso(i, p) {
+  const imagen = (p) => (window.__IMG && window.__IMG[p]) || p; // en el archivo único van dentro del HTML
+  const ctx = cv && cv.getContext("2d");
+  const seq = {};
+  let esperando = false, dibujando = false, paso = -1, uPaso = 0;
+  let previo = -1, uPrevio = 0, cambio = 0;
+
+  function cargar(n) {
+    return seq[n] || (seq[n] = Array.from({ length: NF }, (_, k) => {
+      const im = new Image();
+      im.onload = () => { im.listo = true; pedirDibujo(); };
+      im.src = imagen(`img/revision/${n}-${String(k + 1).padStart(2, "0")}.webp`);
+      return im;
+    }));
+  }
+  // una capa = una pieza en el fotograma que toca según el scroll (siempre uno entero, para que nunca se vea doble);
+  // el empuje de cámara que se suma por encima mantiene el movimiento continuo entre fotogramas
+  function capa(i, u, alfa, empuje) {
+    if (!ctx || i < 0 || i >= PIEZAS.length || alfa <= 0) return;
+    const fr = cargar(PIEZAS[i]), k = Math.round(lim(u) * (NF - 1));
+    let im = null;
+    for (let d = 0; d < NF && !im; d++) { // si aún no ha llegado, el fotograma cargado más cercano
+      const a = fr[k - d], b = fr[k + d];
+      im = (a && a.listo && a) || (b && b.listo && b) || null;
+    }
+    if (!im) return;
+    const W = cv.width, H = cv.height, z = 1 + u * 0.04 + empuje;
+    ctx.save();
+    ctx.translate(W / 2, H / 2);
+    ctx.scale(z, z);
+    ctx.translate(-W / 2, -H / 2);
+    ctx.globalAlpha = alfa;
+    ctx.drawImage(im, 0, 0, W, H);
+    ctx.restore();
+  }
+  function dibujar() {
+    dibujando = false;
+    if (!ctx) return;
+    ctx.clearRect(0, 0, cv.width, cv.height);
+    const f = lim((performance.now() - cambio) / 520), e = 1 - Math.pow(1 - f, 3);
+    capa(paso, uPaso, e, (1 - e) * 0.07); // la nueva pieza llega desde un poco más cerca…
+    if (f < 1) { capa(previo, uPrevio, 1 - e, -e * 0.05); pedirDibujo(); } // …y la anterior se aleja y se funde
+  }
+  const pedirDibujo = () => !dibujando && ((dibujando = true), requestAnimationFrame(dibujar));
+
+  function irAPaso(i, u, p) {
     if (i !== paso) {
+      previo = paso; uPrevio = uPaso; cambio = performance.now();
       paso = i;
       pasos.forEach((el, k) => el.classList.toggle("activo", k === i));
-      pts.forEach((el, k) => {
-        el.classList.toggle("activo", k === i);
-        el.classList.toggle("hecho", k < i || i === pasos.length - 1);
-      });
       num.textContent = "0" + Math.min(i + 1, 5);
-      const hp = pts[i];
-      lienzo.style.setProperty("--z", hp ? "1.4" : "1");
-      lienzo.style.setProperty("--ox", hp ? hp.dataset.ox : "50%");
-      lienzo.style.setProperty("--oy", hp ? hp.dataset.oy : "50%");
+      foto.classList.toggle("activa", i === pasos.length - 1);
     }
+    uPaso = u;
+    foto.style.setProperty("--fu", i === pasos.length - 1 ? u.toFixed(3) : "0");
+    lienzo.style.setProperty("--ro", u.toFixed(3));
+    sello.classList.toggle("si", i < PIEZAS.length && u > 0.8);
     barra.style.transform = `scaleX(${p.toFixed(3)})`;
     rev.style.setProperty("--rp", p.toFixed(3));
+    pedirDibujo();
   }
   function movimiento() {
     esperando = false;
@@ -169,8 +215,8 @@
       const r = $(".rev__pista", rev).getBoundingClientRect();
       const alto = r.height - $(".rev__fijo", rev).offsetHeight;
       if (r.top < window.innerHeight && r.bottom > 0 && alto > 0) {
-        const p = lim(-r.top / alto);
-        irAPaso(Math.min(pasos.length - 1, Math.floor(p * pasos.length)), p);
+        const p = lim(-r.top / alto), x = p * pasos.length, i = Math.min(pasos.length - 1, Math.floor(x));
+        irAPaso(i, i === pasos.length - 1 ? lim(x - i) : x - i, p);
       }
     }
   }
@@ -178,6 +224,15 @@
     const pedir = () => !esperando && ((esperando = true), requestAnimationFrame(movimiento));
     window.addEventListener("scroll", pedir, { passive: true });
     window.addEventListener("resize", pedir);
+    // las secuencias se descargan cuando la sección está cerca (una pieza cada 150 ms para no atascar)
+    if (rev && "IntersectionObserver" in window) {
+      const ior = new IntersectionObserver((ents) => {
+        if (!ents.some((en) => en.isIntersecting)) return;
+        ior.disconnect();
+        PIEZAS.forEach((n, k) => setTimeout(() => cargar(n), k * 150));
+      }, { rootMargin: "120% 0px" });
+      ior.observe(rev);
+    }
     movimiento();
   } else rev && rev.classList.add("sin-pin");
 

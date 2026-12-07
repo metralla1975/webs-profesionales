@@ -34,7 +34,7 @@ python3 herramientas/empaquetar.py   # → dist/huertas-demo.html (≈7 MB, foto
 | Test (`#test`) | "¿Qué coche te encaja?": 4 preguntas (uso, plazas, cambio, prioridad). Puntúa cada coche del stock y enseña los 3 con más afinidad; desde ahí se ve el stock filtrado o se pasa al formulario de cita con la búsqueda ya escrita en el mensaje. | `js/test.js` |
 | Stock (`#coches`) | Los 26 vehículos reales. Filtros en columna fija (en móvil, panel a pantalla completa con "Ver N vehículos"): búsqueda, marca, tipo, cambio, combustible, etiqueta DGT, año, precio y km, con el número de coches de cada opción. Orden. Se muestran 6 y "Mostrar más". | `data/coches.json`, `js/stock.js`, `img/coches/` |
 | Ficha (`#coche/<id>`) | Página propia de cada coche, enlazable y compatible con "atrás": galería en mosaico + visor a pantalla completa (teclado y deslizar), datos, resumen, equipamiento, historial, garantía, caja fija con precio/cuota, WhatsApp con el coche ya escrito, "Pedir cita" (llega al formulario con el coche elegido), compartir y coches parecidos. | `js/stock.js`, `js/app.js` |
-| Revisión (`#revision`) | Sección fija en pantalla: un SUV dibujado con 5 puntos rojos (motor, frenos, neumáticos, electrónica, documentación). Cada tramo de scroll activa un punto, acerca el dibujo a esa zona y cambia el paso (01 / 05); las ruedas giran con el scroll. Al final, sello "Revisado y con garantía" y botón al stock. Sin movimiento o sin JS se ven los 5 pasos seguidos. | `index.html`, `js/app.js` |
+| Revisión (`#revision`) | Sección fija en pantalla con 5 pasos (motor, frenos, neumáticos, batería, ITV y documentación). Cada paso muestra su pieza en 3D (renderizada con Blender, `img/revision/`) y **el scroll mueve la cámara**: orbita alrededor de la pieza y se acerca, y al llegar al final del tramo aparece el sello "Revisado". El último paso termina con una **foto real** de un coche del stock (zoom y paneo con el scroll) enlazada a su ficha. Sin movimiento o sin JS se ven los 5 pasos seguidos con la foto. | `index.html`, `js/app.js`, `blender/piezas.py` |
 | Financiación (`#financiacion`) | Barras de precio, entrada y plazo; cuota orientativa y ejemplo representativo con TIN, TAE (con la comisión de apertura), importe total adeudado y precio total a plazos. | `js/financiacion.js` |
 | Tasación (`#tasacion`) | 4 pasos: matrícula o marca/modelo → año y km → estado (+ fotos opcionales) → contacto. Validación con avisos claros y resumen final. | `js/formularios.js` |
 | Opiniones (`#opiniones`) | Tres opiniones **de ejemplo, marcadas como "Ejemplo"**. | `index.html` |
@@ -46,7 +46,7 @@ solo en botones y detalles. Logotipos en `img/marca/` (`escudo-oscuro.webp` para
 `logo-claro.webp` para el pie oscuro), favicon y `img/og.jpg`.
 
 Movimiento con el scroll (sin librerías, en `js/app.js`): el hero se queda fijo y el resto sube como una
-cortina (solo en pantallas grandes); la revisión es una sección fija donde cada scroll activa una zona del coche; los títulos grandes entran palabra
+cortina (solo en pantallas grandes); la revisión es una sección fija donde el scroll mueve la cámara alrededor de cada pieza en 3D; los títulos grandes entran palabra
 a palabra; las tarjetas del stock entran de una en una. Sin cursor propio ni botones magnéticos. Con "reducir
 movimiento" todo aparece sin animar.
 
@@ -88,6 +88,23 @@ Campos de cada coche: `id` (carpeta de fotos), `ref` (id del producto en su web;
 Prompts en `PROMPTS_IA.md`. El diseño actual no lo necesita: la portada usa una foto real. Si se hace el
 vídeo, puede ir de fondo en la foto de la portada (`<video muted autoplay loop playsinline>` con la foto
 como `poster`). `herramientas/video_a_fotogramas.sh` sigue disponible para sacar fotogramas WebP.
+
+## Piezas 3D de la revisión (en uso)
+
+`blender/piezas.py` modela por código el motor, el disco y la pinza de freno, el neumático con su llanta, la batería y el libro de mantenimiento con la
+tarjeta ITV y la llave (sin marcas ni logotipos reales). Cada pieza se renderiza como una secuencia de 27 fotogramas con **movimiento de cámara**
+(órbita, travelling hacia el objeto y grúa; ver `MOV` en el script), con fondo transparente, sombra suave y contraluces rojos. La web dibuja en un
+`<canvas>` el fotograma que toca según el scroll.
+
+```bash
+BL=../bl/bin/python        # venv con `pip install bpy`
+$BL blender/piezas.py --out blender/render/piezas --w 960 --h 600 --samples 40 --frames 27     # ≈ 15–20 s por fotograma con 4 núcleos
+$BL blender/piezas.py --out /tmp/prueba --w 640 --h 400 --samples 16 --solo bateria --only 1,14,27   # prueba rápida
+bash blender/convertir_piezas.sh                       # PNG → WebP con transparencia en img/revision/<pieza>-NN.webp
+```
+
+El coche completo del último paso **no** es 3D: es una foto real del stock (`img/coches/kia-xceed-2024-4712/01.webp`), enlazada a su ficha.
+Para cambiarlo, edita el `<a class="rev__foto" id="rev-foto">` de `index.html`. Los PNG de render no se suben a git; sí el script y los WebP.
 
 ## Alternativa: renderizar el 3D con Blender
 

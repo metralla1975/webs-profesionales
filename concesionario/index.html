@@ -1029,21 +1029,14 @@
           <h2 class="titulo-grande" id="revision-titulo">Nada sale de aquí <em>sin pasar por el taller.</em></h2>
         </header>
         <div class="rev__escena">
-          <div class="rev__lienzo">
-            <svg class="rev__coche" viewBox="0 0 800 340" role="img" aria-label="Dibujo de un SUV con los puntos que se revisan: motor, frenos, neumáticos, electrónica y documentación">
-            <defs><radialGradient id="rev-suelo"><stop offset="0" stop-color="#d71920" stop-opacity=".55"/><stop offset="1" stop-color="#d71920" stop-opacity="0"/></radialGradient></defs>
-            <ellipse cx="400" cy="308" rx="380" ry="16" fill="url(#rev-suelo)"/>
-            <g class="rev__trazo">
-              <path class="rev__carroceria" d="M72 268 L66 216 Q66 190 82 176 L100 142 Q112 108 150 94 L428 82 Q472 82 500 102 L586 164 L690 182 Q730 188 742 212 L750 240 Q752 256 748 268 L669 268 A57 57 0 0 0 555 268 L245 268 A57 57 0 0 0 131 268 Z"/>
-              <path d="M136 108 L292 102 L292 160 L108 160 Q112 130 136 108 Z"/>
-              <path d="M308 102 L430 96 Q464 96 484 112 L548 160 L308 160 Z"/>
-              <path d="M300 96 V268 M74 174 L596 174 M258 186 h26 M424 186 h26"/>
-              <path d="M508 134 L534 140 L530 158 L512 152 Z"/>
-              <path d="M704 192 L738 198 L742 212 L712 210 Z M700 238 H746 M68 188 L80 186 L82 214 L69 214 Z"/>
-              <g transform="translate(188 264)"><g class="rueda"><circle r="46"/><circle r="30"/><circle r="7"/><path d="M0-30V-7M28.5-9.3 6.7-2.2M17.6 24.3 4.1 5.7M-17.6 24.3-4.1 5.7M-28.5-9.3-6.7-2.2"/></g></g><g transform="translate(612 264)"><g class="rueda"><circle r="46"/><circle r="30"/><circle r="7"/><path d="M0-30V-7M28.5-9.3 6.7-2.2M17.6 24.3 4.1 5.7M-17.6 24.3-4.1 5.7M-28.5-9.3-6.7-2.2"/></g></g>
-            </g>
-            <g class="hp" data-i="0" data-ox="82.8%" data-oy="53.2%" transform="translate(662 181)"><circle class="hp__onda" r="10"/><circle class="hp__punto" r="5.5"/></g><g class="hp" data-i="1" data-ox="79.5%" data-oy="72.4%" transform="translate(636 246)"><circle class="hp__onda" r="10"/><circle class="hp__punto" r="5.5"/></g><g class="hp" data-i="2" data-ox="23.5%" data-oy="64.1%" transform="translate(188 218)"><circle class="hp__onda" r="10"/><circle class="hp__punto" r="5.5"/></g><g class="hp" data-i="3" data-ox="62.5%" data-oy="37.6%" transform="translate(500 128)"><circle class="hp__onda" r="10"/><circle class="hp__punto" r="5.5"/></g><g class="hp" data-i="4" data-ox="47.5%" data-oy="63.5%" transform="translate(380 216)"><circle class="hp__onda" r="10"/><circle class="hp__punto" r="5.5"/></g>
-          </svg>
+          <div class="rev__lienzo" id="rev-lienzo">
+            <div class="rev__halo" aria-hidden="true"></div>
+            <canvas class="rev__canvas" id="rev-canvas" width="960" height="600" role="img" aria-label="Imágenes 3D de las piezas que se revisan: motor, frenos, neumático, batería y documentación"></canvas>
+            <a class="rev__foto" id="rev-foto" href="#coche/kia-xceed-2024-4712" tabindex="-1" aria-label="Ver la ficha del Kia XCeed 2024">
+              <img src="img/coches/kia-xceed-2024-4712/01.webp" alt="Kia XCeed rojo del stock, revisado y listo para entregar" width="1080" height="1080" decoding="async">
+              <span class="rev__pie">Kia XCeed 2024 · del stock<b>Ver ficha →</b></span>
+            </a>
+            <p class="rev__ok" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Revisado</p>
           </div>
           <div class="rev__panel">
             <p class="rev__cuenta" aria-hidden="true"><b id="rev-num">01</b> / 05</p>

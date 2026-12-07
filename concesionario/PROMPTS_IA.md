@@ -104,27 +104,16 @@ Si el rótulo sale deformado (pasa a menudo con texto), usa la versión genéric
 En la web, el texto del principio va abajo a la izquierda. Si la herramienta lo permite, pide que el
 primer fotograma deje esa zona algo más oscura.
 
-## 2 · Revisado de verdad: elevador y rayos X (`frames/revision`)
+## 2 · Revisado de verdad (ya resuelto con Blender, no hace falta IA)
 
-Lo más fiable es generarlo en **dos clips** y unirlos: el paso holograma → chapa es el mismo clip al revés.
+La sección de revisión ya no usa vídeo de IA: cada paso (motor, frenos, neumáticos, batería, documentación) es una pieza 3D renderizada con
+Blender por `blender/piezas.py`, con la cámara orbitando con el scroll, y el último paso es una foto real del stock. Ver el README
+("Piezas 3D de la revisión"). Si más adelante quieres piezas aún más realistas con IA, este es el prompt para una pieza suelta
+(fondo oscuro liso, para recortarlo; pídela en 5 ángulos del mismo objeto):
 
-**Clip A (chapa → holograma):**
-> Photorealistic clean modern car workshop, a silver-white modern sedan on a four-post car lift slowly
-> rising. Then a glowing cyan horizontal scan line sweeps up through the car from bottom to top, and
-> everything below the line turns into a transparent cyan X-ray hologram that reveals the engine, brake
-> discs, tyres, battery and wiring inside; the engine and brakes briefly glow green as if checked.
-> Slow steady orbit of the camera from front three-quarter to side view, dark workshop with tool cabinets,
-> diagnostic screen on the wall, red safety lines on the floor. 16:9, no logos, no text, no cuts.
-
-**Clip B (holograma → chapa):** el mismo prompt pidiendo que la línea de escaneo devuelva el coche a
-"chapa limpia y brillante", o simplemente el clip A invertido: `ffmpeg -i a.mp4 -vf reverse b.mp4`.
-
-Unir: `ffmpeg -i a.mp4 -i b.mp4 -filter_complex "[0:v][1:v]concat=n=2:v=1[v]" -map "[v]" revision.mp4`.
-
-Cuando tengas los fotogramas, añade `data-fotogramas` al `<canvas>` de la escena en `index.html` (sin él
-se usa la foto fija). Las etiquetas (Motor, Frenos, Neumáticos, Batería, Electrónica) se colocan encima en HTML. Con un vídeo de
-IA no hay datos 3D, así que sus posiciones se marcan a mano en `frames/revision/puntos.json` a partir de
-los fotogramas (lo hago yo cuando tenga el vídeo).
+> Product photograph of a car battery, studio lighting on a pure black seamless background, soft red rim
+> light from behind, glossy black plastic case with red terminal cap, shallow reflections on the floor.
+> Three-quarter view, sharp focus, 4:3. No logos, no brand names, no text except "12V 60Ah".
 
 ---
 
