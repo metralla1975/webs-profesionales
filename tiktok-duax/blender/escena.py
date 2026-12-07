@@ -319,7 +319,7 @@ visible(m2, [(316, 411)])
 
 # ------------------------------------------------------------------ logo de Duax en 3D (escena aparte en x = 50)
 LX = 50.0
-LS = 0.027  # unidades del SVG -> metros
+LS = 0.022  # unidades del SVG -> metros
 
 
 def chevron(name, pts, mat, hw=3.9, depth=0.28):
@@ -349,7 +349,7 @@ def chevron(name, pts, mat, hw=3.9, depth=0.28):
 
 naranja = d.simple("naranja", d.BERMELLON, rough=0.22, metal=0.35, emit=d.BERMELLON, emit_str=0.25, coat=0.6)
 blanco = d.simple("blanco", d.PAPEL, rough=0.18, coat=0.8)
-logo = d.vacio("logo", loc=(LX, 0, 1.75))
+logo = d.vacio("logo", loc=(LX, 0, 1.62))
 lam = chevron("lambda", [(26, 71.6), (50, 40.4), (74, 71.6)], naranja)
 vee = chevron("uve", [(26, 28.4), (50, 59.6), (74, 28.4)], blanco)
 lam.parent = logo
@@ -382,7 +382,7 @@ txt = bpy.data.objects.new("web", cu)
 d.link(txt)
 txt.data.materials.append(blanco)
 txt.data.materials.append(naranja)
-for f, z, s in [(1, 0.2, 0.001), (444, 0.62, 0.001), (458, 0.78, 1.0), (520, 0.8, 1.0)]:
+for f, z, s in [(1, 0.2, 0.001), (444, 0.55, 0.001), (458, 0.7, 1.0), (520, 0.72, 1.0)]:
     key(txt, f, loc=(LX, -0.25, z), rot=(math.radians(90), 0, 0), sc=s)
 visible(logo, [(412, 520)])
 visible(txt, [(412, 520)])
