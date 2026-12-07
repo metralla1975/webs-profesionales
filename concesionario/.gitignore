@@ -1,0 +1,4 @@
+blender/ph/
+blender/render/
+*.png.part
+__pycache__/
