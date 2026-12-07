@@ -14,10 +14,8 @@ fi
 python3 post.py
 python3 sonido.py
 ffmpeg -loglevel error -y -framerate 30 -i out/post/%04d.png -i out/sonido.wav \
-  -c:v libx264 -preset slow -crf 17 -pix_fmt yuv420p -profile:v high -movflags +faststart \
+  -c:v libx264 -preset slow -crf 22 -pix_fmt yuv420p -profile:v high -movflags +faststart \
   -c:a aac -b:a 192k -shortest duax-tiktok.mp4
-ffmpeg -loglevel error -y -framerate 30 -i out/post/%04d.png \
-  -c:v libx264 -preset slow -crf 17 -pix_fmt yuv420p -profile:v high -movflags +faststart \
-  duax-tiktok-sin-sonido.mp4
-ffmpeg -loglevel error -y -i out/post/0436.png -vf "select=eq(n\,0)" -q:v 2 portada.jpg 2>/dev/null || true
+ffmpeg -loglevel error -y -i duax-tiktok.mp4 -an -c:v copy duax-tiktok-sin-sonido.mp4
+ffmpeg -loglevel error -y -i out/post/0470.png -q:v 2 portada.jpg
 echo "OK duax-tiktok.mp4"

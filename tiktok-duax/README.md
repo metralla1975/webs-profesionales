@@ -1,6 +1,6 @@
 # Duax · vídeo para TikTok
 
-Vídeo vertical (1080×1920, 30 fps, 17 s) hecho en **Blender** por código, para enseñar lo que hacemos en nuestras webs.
+Vídeo vertical (1080×1920, 30 fps, 17 s, H.264) hecho en **Blender** por código, para enseñar lo que hacemos en nuestras webs.
 
 - `duax-tiktok.mp4`: con efectos de sonido (golpe, cristales, whooshes, impacto del logo)
 - `duax-tiktok-sin-sonido.mp4`: sin audio, para poner encima un audio en tendencia desde TikTok
