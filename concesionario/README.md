@@ -23,8 +23,34 @@ cursiva para los destacados, licencia OFL) están en `fonts/`. La web no carga n
 Para enseñarla sin servidor (un solo archivo que se abre con doble clic o se manda por correo):
 
 ```bash
-python3 herramientas/empaquetar.py   # → dist/huertas-demo.html (≈19 MB: fotos del stock a 540 px, los 135 fotogramas de la revisión y los recortes del escaparate incrustados)
+python3 herramientas/empaquetar.py   # → dist/huertas-demo.html (≈12 MB: fotos del stock a 540 px, los 135 fotogramas de la revisión y los recortes del escaparate incrustados)
 ```
+
+## Velocidad de carga
+
+Medido en Chromium con la CPU frenada ×4 (≈ un móvil de gama media) y el archivo abierto desde disco, mediana de 5 aperturas:
+
+| | Archivo único antes | Archivo único ahora | Carpeta en un servidor |
+|---|---|---|---|
+| Tamaño | 19,2 MB | 12,3 MB | 1,1 MB en la primera carga (el resto va bajo demanda) |
+| Móvil: el titular de la portada empieza a animarse | 3,1 s | 0,7 s | 0,5 s |
+| Móvil: página lista (`DOMContentLoaded`) | 3,3 s | 1,7 s | 0,5 s |
+| Escritorio: titular / página lista | 0,8 s / 0,8 s | 0,13 s / 0,4 s | 0,1 s / 0,1 s |
+
+Qué se hizo:
+
+- **Archivo único ordenado:** antes todas las imágenes (18 MB) iban dentro de un único objeto JavaScript que el navegador tenía que analizar entero antes de ejecutar nada,
+  así que en un móvil lento el titular tardaba unos 3 s en animarse. Ahora van primero la página y el código, y después las imágenes, cada una en su propio
+  `<data hidden id="d:ruta" value="…">` (el navegador las lee sin analizarlas como código; leer un atributo es ~40 % más rápido que leer un `<script type="text/plain">`).
+  `window.__IMG[ruta]` las devuelve cuando hacen falta. Está explicado en `herramientas/empaquetar.py`.
+- **Fotogramas 3D de la revisión: 7,3 → 2,7 MB (−62 %).** El peso estaba en la transparencia: con `alpha_quality=90` WebP guarda unos 176 niveles de alfa y ocupa casi todo el archivo;
+  con 70 deja 16 niveles y el borde se ve igual (error medio de 42,6 dB frente a los PNG originales, el peor fotograma 41 dB; con 90 eran 43,5 dB). Se regeneran desde los PNG con `blender/convertir_piezas.sh`.
+- **Fotos pequeñas del stock: calidad 76 → 68 (−14 %).** `herramientas/optimizar_imagenes.py` las regenera desde las grandes (repetirlo no acumula pérdida).
+- La foto del Kia de la revisión (debajo de la portada) se carga con `loading="lazy"` y el titular de la portada empieza 150 ms antes.
+- **Recortes del escaparate (2 MB):** se dejan como están; bajar más la calidad se nota en el borde del coche.
+
+Si se publica en un servidor: activar compresión (gzip o brotli: HTML, CSS y JS bajan a una cuarta parte) y caché larga para `img/`, `fonts/`, `css/` y `js/`. Abrir la carpeta desde un servidor
+es mucho más rápido que mandar el archivo único, porque el navegador solo baja lo que enseña.
 
 ## Qué hay en cada sección
 

@@ -142,7 +142,7 @@
       iot.unobserve(en.target);
       en.target.classList.add("visto");
     }), { rootMargin: "0px 0px -12% 0px" });
-    titulos.forEach((h) => (h.classList.contains("hero__titulo") ? setTimeout(() => h.classList.add("visto"), 250) : iot.observe(h)));
+    titulos.forEach((h) => (h.classList.contains("hero__titulo") ? setTimeout(() => h.classList.add("visto"), 100) : iot.observe(h)));
   } else titulos.forEach((h) => h.classList.add("visto"));
 
   /* ------------------------------------------------------------ scroll: cortina del hero y "Revisado de verdad"

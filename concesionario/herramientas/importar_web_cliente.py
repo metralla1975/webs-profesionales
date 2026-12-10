@@ -67,7 +67,7 @@ def convertir(origen: Path, destino: Path):
         im.save(destino / f"{i:02d}.webp", quality=80, method=6)
         s = im.copy()
         s.thumbnail((540, 540), Image.LANCZOS)
-        s.save(destino / f"{i:02d}-s.webp", quality=76, method=6)
+        s.save(destino / f"{i:02d}-s.webp", quality=68, method=6)  # van dentro del archivo único: ver optimizar_imagenes.py
     return len(fotos)
 
 
