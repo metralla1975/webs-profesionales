@@ -2,13 +2,41 @@
 
 ## 0 · Imagen del hero (la que se ve al abrir la web)
 
-Un solo archivo, `img/escenas/hero-portada.webp` (**16:9**). Hoy es la imagen del showroom oscuro con el SUV rojo
-(`herramientas/fuentes/hero-showroom.jpg`, 1024×572). El texto va a la izquierda, así que el coche tiene que
-estar en la mitad derecha (entre el 49 % y el 94 % del ancho) y la izquierda tiene que quedar oscura y limpia. En
-móvil y tableta no hace falta otra versión: el CSS enseña solo la ventana donde está el coche. Es una imagen
-ilustrativa de ambiente: no debe parecer un coche concreto del stock ni llevar marca.
+Un solo archivo, `img/escenas/hero-portada.webp` (**16:9**). Hoy es la imagen del showroom oscuro con un coupé negro mate
+(prompt **C**, `herramientas/fuentes/hero-showroom.jpg`, 1024×576); antes fue el SUV rojo del prompt A. El texto va a la
+izquierda, así que el coche tiene que estar en la mitad derecha (entre el 44 % y el 94 % del ancho, con las ruedas por
+encima del 80 % del alto) y la izquierda tiene que quedar oscura y limpia. En móvil y tableta no hace falta otra
+versión: el CSS enseña solo la ventana donde está el coche. Es una imagen ilustrativa de ambiente: no debe llevar
+logotipos ni letras, y con A o B tampoco debe parecer un coche concreto.
 
-**A · Showroom de noche (recomendado)**
+**C · Coupé negro mate (el que se usa ahora)**
+
+Lleva dos imágenes de referencia: la **1** es el coche recortado de la captura de la web del cliente (solo el coche, sin logo ni
+textos, y **volteado en horizontal** para que el morro mire a la izquierda, hacia el texto) y la **2** es la portada anterior (SUV rojo),
+solo como ambiente. Si el generador admite una sola imagen, se borra la parte de la imagen 2.
+
+```
+Cinematic automotive advertising photograph, ultra-wide 16:9.
+
+CAR: reproduce exactly the car from image 1: a low, wide sports coupe in satin matte black paint (no gloss, no clear-coat shine), with the same body shape, large black double-kidney grille with vertical slats, sharp LED headlights, aggressive front bumper with big air intakes, black multi-spoke alloy wheels, black mirror caps and tinted windows. Keep all proportions and details from image 1.
+
+COMPOSITION: the car is on the far right of the frame, three-quarter front view, nose pointing to the left toward the center of the frame, fully visible, occupying about 45% of the frame width (from about 50% to 94% of the width), vertically centered slightly below the middle, with a little empty floor around it. The left 45% of the image is dark, empty and out of focus: clean negative space for text.
+
+SETTING (use image 2 only as a mood and environment reference; do not include the car from image 2): a dark luxury car showroom at night, polished black concrete floor with soft mirror reflections of the car, thin white linear LED light strips on the ceiling, warm accent lights far in the background, subtle haze. Behind the car, a soft cool-grey glow on the back wall and one thin, out-of-focus red LED line, so the black car separates from the background.
+
+LIGHT: dramatic low-key lighting; long soft highlights along the roofline, shoulders and hood edge that reveal the shape of the matte paint; headlights on with a cool white glow; faint reflections of the ceiling light strips on the windshield.
+
+CAMERA: low angle at headlight height, 35mm lens, shallow depth of field, photorealistic, high-end commercial look, deep blacks, rich contrast, fine film grain.
+
+No text, no letters, no logos, no emblems or badges, no license plates, no people, no other cars, no watermarks.
+```
+
+Notas: si el coche se pierde en lo oscuro (negro sobre negro), cambia "dark luxury showroom" por "dark charcoal-grey showroom" y añade
+"stronger rim light along the roof and shoulders". Se pide "sin emblemas" porque la IA suele deformarlos; aun así el coche se reconoce
+por la parrilla, así que es una imagen de propuesta y no debe presentarse como un coche del stock. Con 1344 px de ancho o más sale más nítida
+(la herramienta amplía ×4 igualmente).
+
+**A · Showroom de noche (SUV rojo genérico, sin marca)**
 
 ```
 Cinematic automotive advertising photograph, ultra-wide 16:9. A sleek modern premium SUV in deep metallic

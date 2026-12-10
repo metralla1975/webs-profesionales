@@ -518,8 +518,8 @@ input[type=range]::-moz-range-thumb { width: 18px; height: 18px; border-radius: 
 .hero__fondo::after {
   content: ""; position: absolute; inset: 0;
   background:
-    linear-gradient(90deg, rgba(8, 9, 11, .78) 0%, rgba(8, 9, 11, .84) 34%, rgba(8, 9, 11, .8) 38%, rgba(8, 9, 11, .42) 43%, rgba(8, 9, 11, 0) 49%),
-    linear-gradient(0deg, rgba(8, 9, 11, .9) 0%, rgba(8, 9, 11, 0) 26%),
+    linear-gradient(90deg, rgba(8, 9, 11, .76) 0%, rgba(8, 9, 11, .76) 22%, rgba(8, 9, 11, .4) 33%, rgba(8, 9, 11, 0) 41%),
+    linear-gradient(0deg, rgba(8, 9, 11, .88) 0%, rgba(8, 9, 11, 0) 20%),
     linear-gradient(180deg, rgba(8, 9, 11, .9) 0%, rgba(8, 9, 11, .82) 8%, rgba(8, 9, 11, .4) 15%, rgba(8, 9, 11, 0) 27%);
 }
 @keyframes acercar { from { transform: scale(1.08); } to { transform: scale(1); } }
@@ -798,11 +798,11 @@ input[type=range]::-moz-range-thumb { width: 18px; height: 18px; border-radius: 
   .js .pal { opacity: 1; transform: none; filter: none; }
   .js .revision__puntos li { opacity: 1; }
 }
-@media (max-width: 640px) {
-}
 
-/* v9 · foto del hero: el escaparate oscuro con el SUV rojo (herramientas/hero_desde_imagen.py)
+/* v9 · foto del hero: el escaparate oscuro con el coupé negro mate (herramientas/hero_desde_imagen.py)
  * Escritorio: la foto a pantalla completa, el texto sobre la pared oscura de la izquierda; el titular se ajusta para no pisar el coche.
+ *   El coche ocupa del 44 % al 94 % del ancho de la foto y su parte baja llega al 80 % del alto: el degradado de la izquierda se apaga antes de su morro
+ *   y el de abajo es corto para no oscurecer las ruedas.
  * Tableta y móvil: la foto arriba (solo la ventana donde está el coche) y se funde con el negro; el texto empieza debajo del coche. */
 @media (min-width: 961px) {
   .hero__texto { max-width: min(720px, 46vw); }
@@ -814,24 +814,25 @@ input[type=range]::-moz-range-thumb { width: 18px; height: 18px; border-radius: 
   .hero__fondo img { object-position: 50% 55%; }
   .hero__fondo::after {
     background:
-      linear-gradient(90deg, rgba(8, 9, 11, .78) 0%, rgba(8, 9, 11, .84) 36%, rgba(8, 9, 11, .8) 41%, rgba(8, 9, 11, .42) 46%, rgba(8, 9, 11, 0) 52%),
-      linear-gradient(0deg, rgba(8, 9, 11, .9) 0%, rgba(8, 9, 11, 0) 26%),
+      linear-gradient(90deg, rgba(8, 9, 11, .76) 0%, rgba(8, 9, 11, .76) 28%, rgba(8, 9, 11, .4) 37%, rgba(8, 9, 11, 0) 44%),
+      linear-gradient(0deg, rgba(8, 9, 11, .88) 0%, rgba(8, 9, 11, 0) 20%),
       linear-gradient(180deg, rgba(8, 9, 11, .9) 0%, rgba(8, 9, 11, .82) 8%, rgba(8, 9, 11, .4) 15%, rgba(8, 9, 11, 0) 27%);
   }
 }
 @media (max-width: 960px) {
-  .hero__fondo { inset: 0 0 auto 0; aspect-ratio: 1.1 / 1; }
+  /* la máscara apaga las últimas filas de la caja: con pantallas de escala fraccionaria (Pixel, 2,625) se colaba una línea de foto de 1 px sin degradado encima */
+  .hero__fondo { inset: 0 0 auto 0; aspect-ratio: 1.1 / 1; -webkit-mask-image: linear-gradient(180deg, #000 calc(100% - 8px), transparent); mask-image: linear-gradient(180deg, #000 calc(100% - 8px), transparent); }
   .hero__fondo img { object-position: 100% 50%; }
   .hero__fondo::after {
     background:
-      linear-gradient(0deg, #0d0e10 0%, rgba(13, 14, 16, .86) 16%, rgba(13, 14, 16, 0) 56%),
+      linear-gradient(0deg, #0d0e10 0%, #0d0e10 2%, rgba(13, 14, 16, .9) 7%, rgba(13, 14, 16, 0) 24%),
       linear-gradient(180deg, rgba(8, 9, 11, .9) 0%, rgba(8, 9, 11, .74) 17%, rgba(8, 9, 11, 0) 36%);
   }
-  .hero__in { align-items: flex-end; padding-top: calc(100vw * .7 - var(--cab)); }
+  .hero__in { align-items: flex-end; padding-top: calc(100vw * .78 - var(--cab)); }
 }
 @media (max-width: 640px) {
-  .hero__fondo { aspect-ratio: 1 / 1; }
-  .hero__fondo img { object-position: 99% 50%; animation: none; }
+  .hero__fondo { aspect-ratio: 1.05 / 1; }
+  .hero__fondo img { object-position: 97% 50%; animation: none; }
   .hero__titulo { font-size: min(34px, 8.2vw); }
   .hero__l2 { font-size: min(44px, 9.6vw); }
 }
