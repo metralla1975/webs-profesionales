@@ -4,15 +4,21 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Latur casas plegables</title>
-<meta name="claude:search" content="Propuesta de web para un fabricante de casas plegables y módulos prefabricados. Al hacer scroll, una casa llega plegada en un camión, se baja y se despliega en 3D hasta mostrar su interior con habitaciones, cocina y baño. Debajo están los modelos con precio, la ficha técnica, los módulos de obra y un formulario de contacto por WhatsApp. Parecido a una landing de producto con animación scroll-driven.">
+<meta name="claude:search" content="Propuesta de web para un fabricante de casas plegables y módulos prefabricados. Al hacer scroll, una casa llega plegada en un camión grúa entre olivos, se descarga y se despliega en 3D realista con texturas hasta mostrar su interior con habitaciones, cocina y baño. Debajo están los modelos con precio, la ficha técnica, los módulos de obra y un formulario de contacto por WhatsApp. Parecido a una landing de producto con animación scroll-driven.">
 <meta name="description" content="Casas plegables y módulos prefabricados fabricados en Córdoba. Casa de 36 m² con 2 habitaciones, cocina y baño, montada en una jornada.">
-<meta name="theme-color" content="#79acd6">
+<meta name="theme-color" content="#8fb3d6">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+
+<div class="loader" id="loader" aria-hidden="true">
+  <span class="brand brand--lg"><span class="mark"></span>LATUR</span>
+  <div class="lbar"><span id="loaderBar"></span></div>
+  <p>Preparando la casa <span id="loaderPct">0</span>%</p>
+</div>
 
 <p class="pill">Propuesta de diseño · No es la web oficial de Latur</p>
 
@@ -84,7 +90,7 @@
 <section class="band" id="modelos">
   <div class="wrap">
     <h2 class="h2">Modelos</h2>
-    <p class="sub">Dibujados en alzado a la misma escala, para que compares el tamaño de un vistazo.</p>
+    <p class="sub">Todos se fabrican en Córdoba y se entregan montados en el día.</p>
     <div class="models" id="models"></div>
     <p class="note">Precios publicados por Latur; confírmalos al pedir presupuesto. El transporte va aparte.</p>
   </div>
@@ -183,7 +189,11 @@
   </div>
 </footer>
 
+<script src="content.js"></script>
 <script src="vendor/three.min.js"></script>
-<script src="main.js"></script>
+<script src="vendor/RGBELoader.js"></script>
+<script src="vendor/GLTFLoader.js"></script>
+<script src="vendor/GroundProjectedEnv.js"></script>
+<script src="scene.js"></script>
 </body>
 </html>
