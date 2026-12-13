@@ -40,12 +40,24 @@ const tex = (n, srgb, rep = 1) => { const t = texL.load(`assets/tex/${n}.jpg`); 
 const pbr = (n, rep, o = {}) => new T.MeshStandardMaterial(Object.assign({map: tex(n + '_diff', 1, rep), normalMap: tex(n + '_nor', 0, rep), roughnessMap: tex(n + '_rough', 0, rep)}, o));
 
 /* cielo y suelo fotográficos */
-new T.RGBELoader(mgr).load('assets/campo.hdr', t => {
-  t.mapping = T.EquirectangularReflectionMapping;
+/* los datos binarios (cielo HDR y modelos GLB) van empaquetados en assets/data/*.js */
+const dataCache = {};
+const loadData = key => dataCache[key] || (dataCache[key] = new Promise((res, rej) => {
+  const dec = () => { const b = atob(window.__D[key]), u = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); delete window.__D[key]; res(u.buffer); };
+  if (window.__D && window.__D[key]) return setTimeout(dec);
+  const s = document.createElement('script'); s.src = `assets/data/${key}.js`; s.onload = dec; s.onerror = () => rej(key); document.head.appendChild(s);
+}));
+mgr.itemStart('campo');
+loadData('campo').then(buf => {
+  const d = new T.RGBELoader().setDataType(T.HalfFloatType).parse(buf);
+  const t = new T.DataTexture(d.data, d.width, d.height, T.RGBAFormat, d.type);
+  Object.assign(t, {encoding: T.LinearEncoding, minFilter: T.LinearFilter, magFilter: T.LinearFilter, generateMipmaps: false, flipY: true, mapping: T.EquirectangularReflectionMapping});
+  t.needsUpdate = true;
   scene.environment = t;
   const env = new T.GroundProjectedEnv(t);
   env.scale.setScalar(1500); env.height = 7; env.radius = 260;
   scene.add(env);
+  mgr.itemEnd('campo');
 });
 
 /* sol en la misma dirección que en la foto del cielo */
@@ -153,7 +165,10 @@ for (let i = -6; i <= 6; i++) for (let j = -6; j <= 6; j++) {
 }
 
 /* ---------- modelos 3D ---------- */
-const glb = (n, fn) => gltfL.load(`assets/models/${n}/${n}.gltf`, g => { g.scene.traverse(o => { if (o.isMesh) { o.castShadow = o.receiveShadow = true; } }); fn(g.scene); });
+/* fuerza a GLTFLoader a usar <img> (permitido por la política del visor) en vez de fetch */
+const gltfParse = (buf, cb) => { const cib = window.createImageBitmap; window.createImageBitmap = undefined; try { gltfL.parse(buf, '', cb); } finally { window.createImageBitmap = cib; } };
+let glbN = 0;
+const glb = (n, fn) => { const id = n + '#' + glbN++; mgr.itemStart(id); loadData(n).then(buf => gltfParse(buf, g => { g.scene.traverse(o => { if (o.isMesh) { o.castShadow = o.receiveShadow = true; } }); fn(g.scene); mgr.itemEnd(id); })); };
 const fit = (o, size, axis = 'x') => { const b = new T.Box3().setFromObject(o), s = b.getSize(new T.Vector3()); o.scale.multiplyScalar(size / s[axis]); return o; };
 const place = (o, x, y, z, ry = 0, parent = scene) => { o.position.set(x, y, z); o.rotation.y = ry; parent.add(o); const b = new T.Box3().setFromObject(o); o.position.y += y - b.min.y; return o; };
 
