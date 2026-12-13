@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Latur casas plegables</title>
-<meta name="claude:search" content="Propuesta de web para un fabricante de casas plegables y módulos prefabricados. Al hacer scroll, una casa llega plegada en un camión grúa entre olivos, se descarga y se despliega en 3D realista con texturas hasta mostrar su interior con habitaciones, cocina y baño. Debajo están los modelos con precio, la ficha técnica, los módulos de obra y un formulario de contacto por WhatsApp. Parecido a una landing de producto con animación scroll-driven.">
-<meta name="description" content="Casas plegables y módulos prefabricados fabricados en Córdoba. Casa de 36 m² con 2 habitaciones, cocina y baño, montada en una jornada.">
-<meta name="theme-color" content="#8fb3d6">
+<title>Latur casas modulares</title>
+<meta name="claude:search" content="Propuesta de web premium para un fabricante de casas modulares y plegables. Al hacer scroll, una casa llega plegada en un camión grúa entre olivos y se despliega en 3D realista hasta mostrar su interior. Después vienen ventajas frente a la obra tradicional con una comparativa animada, el proceso en cinco pasos, el escaparate de modelos, testimonios de ejemplo y un formulario de presupuesto. Estética de estudio de arquitectura: antracita, blanco roto, arena y terracota, tipografía editorial grande y retículas.">
+<meta name="description" content="Casas modulares diseñadas, fabricadas y montadas por Latur en Córdoba. Tu casa terminada en semanas, no en años, con precio cerrado.">
+<meta name="theme-color" content="#1e2124">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -17,7 +17,7 @@
 <div class="loader" id="loader" aria-hidden="true">
   <span class="brand brand--lg"><span class="mark"></span>LATUR</span>
   <div class="lbar"><span id="loaderBar"></span></div>
-  <p>Preparando la casa <span id="loaderPct">0</span>%</p>
+  <p>Preparando tu casa <span id="loaderPct">0</span>%</p>
 </div>
 
 <p class="pill">Propuesta de diseño · No es la web oficial de Latur</p>
@@ -25,18 +25,18 @@
 <header class="nav" id="nav">
   <a href="#inicio" class="brand" aria-label="Latur, inicio"><span class="mark" aria-hidden="true"></span>LATUR</a>
   <nav class="links" aria-label="Secciones">
+    <a href="#ventajas">Ventajas</a>
+    <a href="#proceso">Proceso</a>
     <a href="#modelos">Modelos</a>
-    <a href="#proceso">Cómo funciona</a>
-    <a href="#ficha">Ficha técnica</a>
-    <a href="#obra">Módulos de obra</a>
+    <a href="#opiniones">Clientes</a>
   </nav>
-  <a href="#contacto" class="btn btn--sm">Pedir presupuesto</a>
+  <a href="#contacto" class="btn btn--sm mag"><span>Pide tu presupuesto</span></a>
 </header>
 
 <main>
 
-<!-- HERO: la casa se despliega con el scroll -->
-<section class="hero" id="inicio" aria-label="Así llega y se monta una casa plegable">
+<!-- HERO 3D: la casa se despliega con el scroll -->
+<section class="hero" id="inicio" aria-label="Así llega y se monta una casa Latur">
   <div class="stage">
     <canvas id="scene" aria-hidden="true"></canvas>
     <div class="veil" aria-hidden="true"></div>
@@ -49,26 +49,27 @@
     </div>
     <div class="copy">
       <div class="step on">
-        <p class="kicker">Casas plegables · Córdoba</p>
-        <h1>Tu casa en el campo, <br>montada en un día.</h1>
-        <p class="lead">Fabricada en Córdoba y enviada a toda la península y a las islas.</p>
+        <p class="kicker">Casas modulares · Diseñadas y fabricadas en Córdoba</p>
+        <h1>Tu casa terminada en <em>semanas,</em> no en años.</h1>
+        <p class="lead">Sin obra, sin sobrecostes y sin sorpresas. Te la fabricamos en taller y te la montamos en tu parcela.</p>
+        <div class="ctas"><a href="#modelos" class="btn mag"><span>Ver modelos</span></a><a href="#contacto" class="btn btn--ghost mag"><span>Pide tu presupuesto</span></a></div>
       </div>
       <div class="step">
-        <h2>Llega plegada <br>en un camión.</h2>
-        <p class="lead">Ocupa poco más de dos metros de ancho, así que entra por caminos de finca.</p>
+        <h2>Llega <em>plegada</em> en un camión.</h2>
+        <p class="lead">Ocupa poco más de dos metros de ancho: entra por caminos de finca y parcelas estrechas.</p>
       </div>
       <div class="step">
-        <h2>Se despliega <br>en una jornada.</h2>
+        <h2>Se despliega en <em>una jornada.</em></h2>
         <p class="lead">Techo, suelo y paredes se abren sobre su propia estructura de acero galvanizado.</p>
       </div>
       <div class="step">
-        <h2>Dentro: 2 habitaciones, <br>cocina y baño.</h2>
-        <p class="lead">36 m² útiles, con instalación eléctrica completa.</p>
+        <h2>Dentro, <em>todo listo</em> para vivir.</h2>
+        <p class="lead">Dos habitaciones, salón con cocina y baño, con la instalación eléctrica terminada.</p>
       </div>
       <div class="step">
-        <h2>36 m² <br>desde 19.000 €.</h2>
+        <h2>36 m² desde <em>19.000 €.</em></h2>
         <p class="lead">IVA incluido. El transporte se calcula según la distancia.</p>
-        <div class="ctas"><a href="#contacto" class="btn">Pedir presupuesto</a><a href="#modelos" class="btn btn--ghost">Ver modelos</a></div>
+        <div class="ctas"><a href="#contacto" class="btn mag"><span>Pide tu presupuesto</span></a><a href="#modelos" class="btn btn--ghost mag"><span>Ver modelos</span></a></div>
       </div>
     </div>
     <div class="bar" aria-hidden="true"><span id="bar"></span></div>
@@ -76,44 +77,95 @@
   </div>
 </section>
 
-<!-- CIFRAS -->
-<section class="band figs" aria-label="La casa plegable en cifras">
-  <div class="wrap">
-    <div><b>19.000 €</b><span>precio desde, IVA incluido</span></div>
-    <div><b>36 m²</b><span>6 × 6 m, altura 2,50 m</span></div>
-    <div><b>1 día</b><span>de montaje en tu terreno</span></div>
-    <div><b>Córdoba</b><span>donde se fabrica</span></div>
+<!-- CINTA -->
+<div class="tape" aria-hidden="true"><div class="tape__in" id="tape"></div></div>
+
+<!-- MANIFIESTO -->
+<section class="band manifesto" aria-label="Qué es Latur">
+  <div class="grid-lines" aria-hidden="true"></div>
+  <div class="wrap mani">
+    <p class="eyebrow rv">Latur · Casas modulares</p>
+    <h2 class="mani__t rv">La casa que querías, <em>sin la obra</em> que temías.</h2>
+    <div class="mani__img ph rv" data-speed=".12"><span>Imagen · Casa Latur terminada en parcela, luz de tarde</span></div>
+    <p class="mani__p rv">Diseñamos, fabricamos y montamos viviendas modulares para quien quiere su casa propia, su segunda residencia o su refugio en el campo. Todo se hace en nuestro taller de Córdoba, con el precio cerrado desde el primer día.</p>
+    <dl class="figs rv" id="figs">
+      <div><dt>Desde</dt><dd data-count="19000" data-suffix=" €">0 €</dd></div>
+      <div><dt>Superficie</dt><dd data-count="36" data-suffix=" m²">0 m²</dd></div>
+      <div><dt>Montaje</dt><dd>1 día</dd></div>
+      <div><dt>Envío</dt><dd>Península e islas</dd></div>
+    </dl>
   </div>
 </section>
 
-<!-- MODELOS -->
-<section class="band" id="modelos">
+<!-- VENTAJAS -->
+<section class="band ventajas" id="ventajas">
   <div class="wrap">
-    <h2 class="h2">Modelos</h2>
-    <p class="sub">Todos se fabrican en Córdoba y se entregan montados en el día.</p>
-    <div class="models" id="models"></div>
-    <p class="note">Precios publicados por Latur; confírmalos al pedir presupuesto. El transporte va aparte.</p>
+    <div class="sec-head">
+      <p class="eyebrow rv">Por qué modular</p>
+      <h2 class="h2 rv">Todo lo bueno de una casa. <em>Nada de lo malo</em> de una obra.</h2>
+    </div>
+    <div class="bento" id="bento"></div>
+  </div>
+</section>
+
+<!-- COMPARATIVA -->
+<section class="band versus" aria-label="Obra tradicional frente a Latur">
+  <div class="wrap">
+    <div class="sec-head sec-head--split">
+      <h2 class="h2 rv">Obra tradicional <span class="vs">vs.</span> <em>Latur</em></h2>
+      <p class="sub rv">Una casa de unos 36 m², de la firma del encargo a la entrega de llaves.</p>
+    </div>
+    <div class="cmp" id="cmp"></div>
+    <p class="note">Valores orientativos para una vivienda pequeña; los de Latur se confirmarán con su equipo antes de publicar.</p>
   </div>
 </section>
 
 <!-- PROCESO -->
-<section class="band dark" id="proceso">
-  <div class="wrap">
-    <h2 class="h2">Cómo funciona</h2>
-    <ol class="steps" id="steps"></ol>
+<section class="band proceso" id="proceso">
+  <div class="wrap pro">
+    <div class="pro__side">
+      <p class="eyebrow rv">El proceso</p>
+      <h2 class="h2 rv">Cinco pasos. <em>Cero obras.</em></h2>
+      <p class="sub rv">Te acompañamos desde el primer boceto hasta el día que entras a vivir.</p>
+      <div class="pro__meter" aria-hidden="true"><span id="proMeter"></span></div>
+    </div>
+    <ol class="pro__list" id="pro"></ol>
   </div>
 </section>
 
-<!-- FICHA TÉCNICA -->
-<section class="band" id="ficha">
+<!-- MODELOS -->
+<section class="band modelos" id="modelos">
+  <div class="wrap">
+    <div class="sec-head sec-head--split">
+      <h2 class="h2 rv">Modelos <em>Latur</em></h2>
+      <p class="sub rv">Elige una base y la adaptamos a tu parcela: acabados, distribución, porche y orientación.</p>
+    </div>
+    <div class="models" id="models"></div>
+    <p class="note">Precios publicados por Latur; se confirman en el presupuesto. El transporte va aparte.</p>
+  </div>
+</section>
+
+<!-- GALERÍA -->
+<section class="band galeria" aria-label="Galería">
+  <div class="wrap gal">
+    <div class="ph g1 rv" data-speed=".08"><span>Imagen · Salón con cocina abierta</span></div>
+    <div class="ph g2 rv" data-speed="-.06"><span>Imagen · Dormitorio principal</span></div>
+    <div class="ph g3 rv" data-speed=".1"><span>Imagen · Montaje con camión grúa</span></div>
+    <div class="ph g4 rv" data-speed="-.04"><span>Imagen · Equipo de taller en Córdoba</span></div>
+    <p class="gal__q rv">«Fabricar en taller es <em>controlar cada tornillo</em>: sin lluvia, sin esperas, sin improvisar.»</p>
+  </div>
+</section>
+
+<!-- FICHA -->
+<section class="band ficha" id="ficha">
   <div class="wrap split">
     <div>
-      <h2 class="h2">Ficha técnica</h2>
-      <p class="sub">Módulo plegable con cocina y baño. Medidas abierto: 5,8 × 2,48 × 2,5 m.</p>
+      <p class="eyebrow rv">Ficha técnica</p>
+      <h2 class="h2 rv">Hecha para <em>durar.</em></h2>
       <dl class="spec" id="spec"></dl>
     </div>
-    <figure class="plan">
-      <svg viewBox="0 0 320 340" role="img" aria-label="Plano de la casa plegable de 36 m²">
+    <figure class="plan rv">
+      <svg viewBox="0 0 320 340" role="img" aria-label="Plano de la casa de 36 m²">
         <rect x="10" y="10" width="300" height="300" class="pw"/>
         <line x1="10" y1="130" x2="310" y2="130" class="pi"/>
         <line x1="160" y1="10" x2="160" y2="130" class="pi"/>
@@ -134,47 +186,67 @@
   </div>
 </section>
 
-<!-- USOS -->
-<section class="band tint" aria-label="Para qué sirve">
+<!-- TESTIMONIOS -->
+<section class="band opiniones" id="opiniones">
   <div class="wrap">
-    <h2 class="h2">Para qué la usan</h2>
-    <ul class="uses" id="uses"></ul>
+    <div class="sec-head sec-head--split">
+      <h2 class="h2 rv">Ya viven <em>en su Latur.</em></h2>
+      <p class="sub rv">Testimonios de ejemplo para la maqueta: se sustituirán por opiniones reales de clientes.</p>
+    </div>
+    <div class="quotes" id="quotes"></div>
   </div>
 </section>
 
 <!-- MÓDULOS DE OBRA -->
-<section class="band" id="obra">
+<section class="band obra" id="obra">
   <div class="wrap">
-    <h2 class="h2">Módulos de obra, en venta y en alquiler</h2>
-    <p class="sub">Panel sándwich y 2,44 m de ancho estándar. Para casetas de obra, oficinas, vestuarios, vigilancia y aseos para eventos.</p>
-    <div class="obra" id="obra-list"></div>
-    <p class="note">También alquilamos y vendemos material de construcción en Córdoba.</p>
+    <div class="sec-head sec-head--split">
+      <h2 class="h2 rv">También para <em>empresas.</em></h2>
+      <p class="sub rv">Módulos de obra en venta y en alquiler: casetas, oficinas, vestuarios, vigilancia y aseos para eventos.</p>
+    </div>
+    <div class="obra__l" id="obra-list"></div>
   </div>
 </section>
 
 <!-- CONTACTO -->
-<section class="band dark" id="contacto">
+<section class="band contacto" id="contacto">
+  <div class="grid-lines grid-lines--dark" aria-hidden="true"></div>
   <div class="wrap split">
     <div>
-      <h2 class="h2">Pide tu presupuesto</h2>
-      <p class="sub">Cuéntanos qué modelo te interesa y dónde está el terreno. Te contestamos por WhatsApp.</p>
+      <p class="eyebrow rv">Presupuesto sin compromiso</p>
+      <h2 class="h2 rv">Hablemos de <em>tu casa.</em></h2>
+      <p class="sub rv">Cuéntanos qué buscas y dónde. Te respondemos con un precio cerrado, transporte incluido.</p>
       <ul class="contact">
         <li><span>WhatsApp y teléfono</span><a href="https://wa.me/34653870935">653 870 935</a></li>
         <li><span>Email</span><a href="mailto:info@latur.es">info@latur.es</a></li>
-        <li><span>Fábrica</span>Polígono Industrial Las Quemadas, C/ Juan Bautista Escudero 10-A, 14014 Córdoba</li>
+        <li><span>Taller</span>Polígono Industrial Las Quemadas, C/ Juan Bautista Escudero 10-A, 14014 Córdoba</li>
       </ul>
     </div>
-    <form class="form" id="form">
-      <label for="f-nombre">Nombre</label>
-      <input id="f-nombre" name="nombre" autocomplete="name" required>
-      <label for="f-modelo">Modelo</label>
-      <select id="f-modelo" name="modelo"></select>
-      <label for="f-lugar">¿Dónde está el terreno?</label>
-      <input id="f-lugar" name="lugar" placeholder="Municipio y provincia">
+    <form class="form" id="form" novalidate>
+      <div class="f2">
+        <div><label for="f-nombre">Nombre</label><input id="f-nombre" name="nombre" autocomplete="name" required></div>
+        <div><label for="f-tel">Teléfono</label><input id="f-tel" name="tel" type="tel" autocomplete="tel" inputmode="tel" required></div>
+      </div>
+      <label for="f-email">Email</label>
+      <input id="f-email" name="email" type="email" autocomplete="email" required>
+      <fieldset class="seg">
+        <legend>¿Ya tienes terreno?</legend>
+        <input type="radio" id="f-ts" name="terreno" value="Sí" checked><label for="f-ts">Sí</label>
+        <input type="radio" id="f-tn" name="terreno" value="No"><label for="f-tn">Todavía no</label>
+      </fieldset>
+      <div class="f2">
+        <div><label for="f-prov">Provincia</label><select id="f-prov" name="provincia"></select></div>
+        <div><label for="f-modelo">Modelo de interés</label><select id="f-modelo" name="modelo"></select></div>
+      </div>
       <label for="f-msg">Mensaje</label>
-      <textarea id="f-msg" name="msg" rows="3" placeholder="Uso, plazos, dudas…"></textarea>
-      <button class="btn" type="submit">Preparar mensaje de WhatsApp</button>
-      <a class="btn btn--wa" id="wa" href="#" hidden>Abrir WhatsApp con tu mensaje</a>
+      <textarea id="f-msg" name="msg" rows="3" placeholder="Uso, plazos, cómo es la parcela…"></textarea>
+      <p class="err" id="ferr" hidden>Revisa nombre, teléfono y email.</p>
+      <button class="btn mag" type="submit"><span>Preparar mi solicitud</span></button>
+      <div class="ok" id="fok" hidden>
+        <p>Tu solicitud está lista. Envíala por WhatsApp o por email y te contestamos con tu presupuesto.</p>
+        <a class="btn btn--wa" id="wa" href="#">Enviar por WhatsApp</a>
+        <a class="btn btn--ghost" id="mail" href="#">Enviar por email</a>
+      </div>
     </form>
   </div>
 </section>
@@ -183,9 +255,12 @@
 
 <footer class="foot">
   <div class="wrap">
-    <span class="brand"><span class="mark" aria-hidden="true"></span>LATUR</span>
-    <span>Casas plegables y módulos prefabricados · Fabricado en Córdoba</span>
-    <span>Events San Cristóbal SL</span>
+    <p class="foot__big" aria-hidden="true">LATUR</p>
+    <div class="foot__row">
+      <span>Casas modulares y plegables · Fabricadas en Córdoba</span>
+      <span>Events San Cristóbal SL</span>
+      <a href="#inicio">Volver arriba</a>
+    </div>
   </div>
 </footer>
 
