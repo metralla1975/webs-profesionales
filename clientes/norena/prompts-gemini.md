@@ -60,7 +60,7 @@ Materials: light oak wood, white walls, deep teal-green (#123A3A) accents on doo
 sunflower yellow (#F2B632) in cushions and details. Soft daylight, gentle shadows, highly detailed, friendly
 and clean, no text, no logos.
 ```
-Si las salas salen en otro orden, dímelo y muevo los puntos.
+Ya generada: los puntos están colocados sobre esta ilustración.
 
 ---
 
@@ -132,31 +132,6 @@ sage-green background, soft daylight, detailed scales, friendly and unthreatenin
 
 ---
 
-## Equipo (4:4.6, retrato vertical)
-> **Importante:** son solo para la maqueta. Antes de publicar hay que sustituirlas por **fotos reales del equipo**:
-> no se puede presentar a personas inventadas como si fueran sus veterinarios.
-
-### I12 · `equipo-1`
-```
-Photorealistic portrait, vertical 4:5. A friendly male veterinarian in his 40s wearing a teal-green scrub
-top, sitting and smiling while holding his elderly beagle, plain warm off-white background, soft studio
-light, natural and approachable, no text.
-```
-
-### I13 · `equipo-2`
-```
-Photorealistic portrait, vertical 4:5. A smiling female veterinarian in her 30s in a teal-green scrub top
-holding a lop-eared rabbit in her arms, plain warm off-white background, soft studio light, natural and
-approachable, no text.
-```
-
-### I14 · `equipo-3`
-```
-Photorealistic portrait, vertical 4:5. A cheerful young veterinary assistant in a teal-green scrub top
-kneeling next to a happy mixed-breed dog, plain warm off-white background, soft studio light, no text.
-```
-
----
 
 ## Lista de archivos
 | Código | Archivo | Dónde sale |
@@ -167,4 +142,3 @@ kneeling next to a happy mixed-breed dog, plain warm off-white background, soft 
 | I2 | `clinica.webp` | La clínica por dentro |
 | I3–I7 | `etapa-cachorro`, `etapa-joven`, `etapa-adulto`, `etapa-dental`, `etapa-senior` | Cuidados para cada edad |
 | I8–I11 | `exo-conejo`, `exo-huron`, `exo-ave`, `exo-reptil` | Exóticos |
-| I12–I14 | `equipo-1`, `equipo-2`, `equipo-3` | Equipo (sustituir por fotos reales) |

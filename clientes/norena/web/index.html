@@ -128,6 +128,7 @@ p{margin:0}
 @keyframes ping{0%{opacity:.9;transform:scale(1)}80%,100%{opacity:0;transform:scale(1.8)}}
 .spot span{position:absolute;inset:0;display:grid;place-items:center;font:800 15px var(--fd);color:var(--ink)}
 .tip{position:absolute;z-index:3;width:min(280px,80vw);background:var(--pet);color:#fff;border-radius:16px;padding:16px 18px;box-shadow:0 20px 40px -16px rgba(0,0,0,.5);transform:translate(-50%,calc(-100% - 30px))}
+.tip.below{transform:translate(-50%,30px)}
 .tip h3{font-size:20px;margin-bottom:6px}
 .tip p{font-size:14.5px;color:#d7e3de}
 .rooms{display:none}
@@ -194,16 +195,6 @@ p{margin:0}
 .svc p{color:var(--mute);font-size:15.5px}
 @media(max-width:860px){.svc{grid-template-columns:minmax(0,1fr)}.svc article{padding:24px 0!important;border-right:0!important}}
 
-/* equipo */
-.team{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:50px}
-.vet{background:var(--paper);border-radius:var(--r);overflow:hidden;transition:transform .35s var(--ease),box-shadow .35s}
-.vet:hover{transform:translateY(-6px);box-shadow:0 30px 50px -30px rgba(18,58,58,.45)}
-.vet .media{aspect-ratio:4/4.6}
-.vet div.txt{padding:18px 20px 22px}
-.vet h3{font-size:24px}
-.vet p{color:var(--mute);font-size:15px;margin-top:4px}
-.vet .pal{display:inline-flex;margin-top:12px;padding:5px 12px;border-radius:99px;background:var(--cream);font-size:13.5px;font-weight:600;color:var(--pet)}
-@media(max-width:860px){.team{grid-template-columns:minmax(0,1fr)}}
 
 /* opiniones */
 .reviews{background:var(--pet);color:#fff;overflow:hidden}
@@ -278,7 +269,7 @@ p{margin:0}
       <span><b>Clínica Veterinaria Noreña</b><small>Córdoba</small></span>
     </a>
     <nav class="links" aria-label="Secciones">
-      <a href="#servicios">Servicios</a><a href="#equipo">Equipo</a><a href="#opiniones">Opiniones</a><a href="#visita">Horario</a>
+      <a href="#servicios">Servicios</a><a href="#opiniones">Opiniones</a><a href="#visita">Horario</a>
     </nav>
     <a class="tel" href="tel:+34957467782">957 46 77 82</a>
     <a class="btn" href="#visita">Pedir cita</a>
@@ -373,18 +364,6 @@ p{margin:0}
   </div>
 </section>
 
-<section class="sec" id="equipo" aria-labelledby="t-team">
-  <div class="wrap">
-    <p class="kick rv">El equipo</p>
-    <h2 class="h2 rv" id="t-team">Personas que también tienen mascota.</h2>
-    <p class="lede rv">Sabemos lo que es preocuparse por un animal de la familia, porque nosotros también lo hacemos cada día.</p>
-    <div class="team">
-      <article class="vet rv"><div class="media ph" data-img="equipo-1" data-label="Imagen I12"></div><div class="txt"><h3>Nombre del veterinario</h3><p>Medicina interna y cirugía</p><span class="pal">Su compañera: Lola, 9 años</span></div></article>
-      <article class="vet rv"><div class="media ph" data-img="equipo-2" data-label="Imagen I13"></div><div class="txt"><h3>Nombre de la veterinaria</h3><p>Exóticos y diagnóstico por imagen</p><span class="pal">Su compañero: Coco, conejo</span></div></article>
-      <article class="vet rv"><div class="media ph" data-img="equipo-3" data-label="Imagen I14"></div><div class="txt"><h3>Nombre del auxiliar</h3><p>Recepción, laboratorio y peluquería</p><span class="pal">Su compañero: Bruno, 4 años</span></div></article>
-    </div>
-  </div>
-</section>
 
 <section class="sec reviews" id="opiniones" aria-labelledby="t-rev">
   <div class="wrap rev__grid">
@@ -497,12 +476,12 @@ renderPlan('perro');
 /* ---------- clínica por dentro ---------- */
 // Posiciones en % sobre la imagen I2: fila de atrás (quirófano, rayos X, laboratorio) y fila delantera (recepción, consulta, peluquería)
 const rooms = [
-  ['Recepción y sala de espera', 'Te recibimos sin prisas. Zona separada para gatos y animales nerviosos.', 25, 70],
-  ['Consulta', 'Exploración, vacunas y revisiones, con tiempo para resolver tus dudas.', 50, 72],
-  ['Peluquería', 'Baño, corte y cuidado del pelo, también para mascotas mayores.', 76, 70],
-  ['Quirófano', 'Esterilizaciones y cirugía con anestesia monitorizada.', 30, 34],
-  ['Rayos X digital', 'Imágenes al momento y con más detalle para un diagnóstico más rápido.', 52, 32],
-  ['Laboratorio', 'Análisis de sangre y orina en la propia clínica, sin esperar días.', 73, 34]
+  ['Recepción y sala de espera', 'Te recibimos sin prisas. Zona separada para gatos y animales nerviosos.', 31, 55],
+  ['Consulta', 'Exploración, vacunas y revisiones, con tiempo para resolver tus dudas.', 56, 72],
+  ['Peluquería', 'Baño, corte y cuidado del pelo, también para mascotas mayores.', 75, 53],
+  ['Quirófano', 'Esterilizaciones y cirugía con anestesia monitorizada.', 39, 40],
+  ['Rayos X digital', 'Imágenes al momento y con más detalle para un diagnóstico más rápido.', 53, 26],
+  ['Laboratorio', 'Análisis de sangre y orina en la propia clínica, sin esperar días.', 66, 34]
 ];
 const cut = $('#cut'), tip = $('#tip');
 let open = null;
@@ -517,7 +496,7 @@ rooms.forEach(([t, d, x, y], i) => {
     if (same) { tip.hidden = true; open = null; return; }
     b.setAttribute('aria-expanded', 'true'); open = b;
     tip.querySelector('h3').textContent = t; tip.querySelector('p').textContent = d;
-    tip.style.left = Math.min(Math.max(x, 18), 82) + '%'; tip.style.top = y + '%'; tip.hidden = false;
+    tip.style.left = Math.min(Math.max(x, 18), 82) + '%'; tip.style.top = y + '%'; tip.classList.toggle('below', y < 45); tip.hidden = false;
   });
   cut.append(b);
 });
