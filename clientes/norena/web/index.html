@@ -116,32 +116,55 @@ p{margin:0}
 .rv{opacity:0;transform:translateY(24px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
 .rv.in{opacity:1;transform:none}
 
-/* clínica en corte */
-.inside__head{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px 60px;align-items:end;margin-bottom:40px}
-@media(max-width:860px){.inside__head{grid-template-columns:minmax(0,1fr)}}
-.cut{position:relative;border-radius:28px;background:var(--paper);padding:clamp(10px,2vw,24px)}
-.cut .media{aspect-ratio:16/9;border-radius:18px}
-.cut .media.ph{background:linear-gradient(160deg,#f1e7d4,#e2d2b4)}
-.spot{position:absolute;z-index:2;transform:translate(-50%,-50%);width:36px;height:36px;border-radius:50%;border:0;background:var(--sun);cursor:pointer;box-shadow:0 0 0 6px rgba(242,182,50,.3);transition:transform .25s var(--ease)}
-.spot::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:2px solid var(--sun);animation:ping 2.4s var(--ease) infinite}
-.spot:hover,.spot[aria-expanded=true]{transform:translate(-50%,-50%) scale(1.15)}
-@keyframes ping{0%{opacity:.9;transform:scale(1)}80%,100%{opacity:0;transform:scale(1.8)}}
-.spot span{position:absolute;inset:0;display:grid;place-items:center;font:800 15px var(--fd);color:var(--ink)}
-.tip{position:absolute;z-index:3;width:min(280px,80vw);background:var(--pet);color:#fff;border-radius:16px;padding:16px 18px;box-shadow:0 20px 40px -16px rgba(0,0,0,.5);transform:translate(-50%,calc(-100% - 30px))}
-.tip.below{transform:translate(-50%,30px)}
-.tip h3{font-size:20px;margin-bottom:6px}
-.tip p{font-size:14.5px;color:#d7e3de}
-.rooms{display:none}
-@media(max-width:700px){
-  .spot{width:28px;height:28px}
-  .spot span{font-size:12px}
-  .tip{display:none!important}
-  .rooms{display:grid;gap:10px;list-style:none;padding:0;margin:18px 0 0}
-  .rooms li{display:grid;grid-template-columns:28px 1fr;gap:12px;background:var(--paper);border-radius:14px;padding:14px}
-  .rooms b{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--sun);font:800 13px var(--fd)}
-  .rooms h3{font-size:17px}
-  .rooms p{font-size:14px;color:var(--mute)}
+/* recorrido por la clínica */
+.tour{position:relative;height:820vh;background:#F6F3ED}
+.tour__stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.tour__cam{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform}
+.tour__cam .media{width:100%;height:100%;background:transparent}
+.tour__cam .media.ph{background:linear-gradient(160deg,#f1e7d4,#e2d2b4);border-radius:18px}
+.tour__dim{position:absolute;inset:0;pointer-events:none;opacity:0;background:radial-gradient(circle at var(--fx,50%) var(--fy,50%),rgba(246,243,237,0) var(--r,200px),rgba(246,243,237,.82) calc(var(--r,200px)*2))}
+.tour__intro{position:absolute;left:max(4vw,16px);top:108px;width:min(560px,calc(100% - 32px));transition:opacity .5s,transform .5s var(--ease)}
+.tour__intro .lede{margin-top:12px}
+.tour__intro.off{opacity:0;transform:translateY(-14px);pointer-events:none}
+.tour__outro{position:absolute;left:50%;bottom:clamp(70px,10vh,110px);transform:translate(-50%,14px);display:flex;flex-direction:column;align-items:center;gap:18px;text-align:center;opacity:0;pointer-events:none;transition:opacity .5s,transform .5s var(--ease);width:min(720px,calc(100% - 32px))}
+.tour__outro h2{font-size:clamp(34px,4.4vw,60px)}
+.tour__outro.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+.tour__card{position:absolute;right:clamp(16px,4vw,56px);top:50%;width:min(380px,calc(100% - 32px));background:var(--paper);border-radius:var(--r);padding:28px 28px 26px;box-shadow:0 40px 80px -36px rgba(18,58,58,.45);opacity:0;visibility:hidden;transform:translate(16px,-50%);transition:opacity .45s,visibility .45s,transform .55s var(--ease)}
+.tour__card.on{opacity:1;visibility:visible;transform:translate(0,-50%)}
+.tour__n{font-size:13.5px;font-weight:600;color:var(--mute)}
+.tour__n b{color:var(--pet)}
+.tour__card h3{font-size:clamp(30px,2.8vw,40px);margin:10px 0 10px}
+.tour__card p.d{color:var(--mute)}
+.tour__fact{display:flex;gap:10px;align-items:center;margin-top:18px;padding:12px 14px;border-radius:14px;background:var(--cream);font-weight:700;font-size:15px}
+.tour__fact::before{content:"";flex:none;width:10px;height:10px;border-radius:50%;background:var(--sun);box-shadow:0 0 0 4px rgba(242,182,50,.28)}
+.tour__card.swap>*{animation:row .5s var(--ease) both}
+.tour__card.swap>*:nth-child(2){animation-delay:50ms}.tour__card.swap>*:nth-child(3){animation-delay:100ms}.tour__card.swap>*:nth-child(4){animation-delay:150ms}
+.tour__nav{position:absolute;right:clamp(16px,4vw,56px);bottom:26px;display:flex;flex-wrap:wrap;gap:6px;list-style:none;margin:0;padding:6px;border-radius:99px;background:rgba(251,247,239,.85);backdrop-filter:blur(8px);box-shadow:0 10px 30px -18px rgba(18,58,58,.5)}
+.tour__nav button{min-height:36px;padding:0 14px;border:0;border-radius:99px;background:transparent;font:600 13.5px var(--f);color:var(--mute);cursor:pointer;transition:background .25s,color .25s}
+.tour__nav button:hover{color:var(--ink)}
+.tour__nav button[aria-current=true]{background:var(--pet);color:#fff}
+.tour__list{display:none}
+@media(max-width:860px){
+  .tour__intro{top:90px}
+  .tour__card{left:12px;right:12px;width:auto;top:auto;bottom:128px;padding:20px;transform:translateY(16px)}
+  .tour__card.on{transform:none}
+  .tour__card h3{font-size:28px;margin:6px 0}
+  .tour__card p.d{font-size:15px}
+  .tour__fact{margin-top:12px;font-size:14px}
+  .tour__nav{display:none}
+  .tour__outro{bottom:140px}
 }
+/* sin animación: imagen y salas en lista */
+.tour.static{height:auto;padding:clamp(72px,10vw,130px) 0}
+.tour.static .tour__stage{position:relative;height:auto;overflow:visible}
+.tour.static .tour__intro{position:static;margin:0 auto 30px;width:auto;max-width:1240px;padding:0 clamp(16px,4vw,40px)}
+.tour.static .tour__cam{position:relative;width:min(1240px,100%)!important;height:auto!important;margin:0 auto;transform:none!important;aspect-ratio:16/9}
+.tour.static .tour__dim,.tour.static .tour__card,.tour.static .tour__nav,.tour.static .tour__outro{display:none}
+.tour.static .tour__list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;list-style:none;max-width:1240px;margin:20px auto 0;padding:0 clamp(16px,4vw,40px)}
+.tour__list li{background:var(--paper);border-radius:16px;padding:18px}
+.tour__list h3{font-size:20px;margin-bottom:6px}
+.tour__list p{font-size:15px;color:var(--mute)}
+@media(max-width:760px){.tour.static .tour__list{grid-template-columns:minmax(0,1fr)}}
 
 /* etapas */
 .stages{background:var(--pet);color:#fff}
@@ -309,18 +332,25 @@ p{margin:0}
   </ul></div>
 </section>
 
-<section class="sec inside" aria-labelledby="t-inside">
-  <div class="wrap">
-    <div class="inside__head">
-      <div><p class="kick rv">La clínica por dentro</p><h2 class="h2 rv" id="t-inside">Todo lo que necesita, en un mismo sitio.</h2></div>
-      <p class="lede rv">Diagnóstico, cirugía y cuidados bajo el mismo techo: sin ir y venir entre centros. Toca cada punto para ver la sala.</p>
+<section class="tour" id="tour" aria-labelledby="t-inside">
+  <div class="tour__stage" id="tStage">
+    <div class="tour__cam" id="cam"><div class="media ph" data-img="clinica" data-label="Imagen I2 · la clínica en corte"></div></div>
+    <div class="tour__dim" id="dim" aria-hidden="true"></div>
+    <div class="tour__intro" id="tIntro">
+      <p class="kick">La clínica por dentro</p>
+      <h2 class="h2" id="t-inside">Todo lo que necesita, en un mismo sitio.</h2>
+      <p class="lede">Sigue bajando y recorre las seis salas.</p>
     </div>
-    <div class="cut rv" id="cut">
-      <div class="media ph" data-img="clinica" data-label="Imagen I2 · la clínica en corte"></div>
-      <div class="tip" id="tip" hidden><h3></h3><p></p></div>
-    </div>
-    <ol class="rooms" id="rooms"></ol>
+    <article class="tour__card" id="tCard" aria-live="polite">
+      <p class="tour__n">Sala <b id="tN">1</b> de 6</p>
+      <h3 id="tT"></h3>
+      <p class="d" id="tD"></p>
+      <p class="tour__fact" id="tF"></p>
+    </article>
+    <div class="tour__outro" id="tOutro"><h2>Sin ir y venir entre centros.</h2><a class="btn" href="#visita">Pedir cita</a></div>
+    <ol class="tour__nav" id="tNav" aria-label="Salas de la clínica"></ol>
   </div>
+  <ul class="tour__list" id="tList"></ul>
 </section>
 
 <section class="sec stages" aria-labelledby="t-stages">
@@ -473,35 +503,77 @@ $$('.tabs button').forEach(b => b.addEventListener('click', () => {
 }));
 renderPlan('perro');
 
-/* ---------- clínica por dentro ---------- */
-// Posiciones en % sobre la imagen I2: fila de atrás (quirófano, rayos X, laboratorio) y fila delantera (recepción, consulta, peluquería)
+/* ---------- recorrido por la clínica ---------- */
+// x, y: centro de cada sala en % de la imagen clinica (I2)
 const rooms = [
-  ['Recepción y sala de espera', 'Te recibimos sin prisas. Zona separada para gatos y animales nerviosos.', 31, 55],
-  ['Consulta', 'Exploración, vacunas y revisiones, con tiempo para resolver tus dudas.', 56, 72],
-  ['Peluquería', 'Baño, corte y cuidado del pelo, también para mascotas mayores.', 75, 53],
-  ['Quirófano', 'Esterilizaciones y cirugía con anestesia monitorizada.', 39, 40],
-  ['Rayos X digital', 'Imágenes al momento y con más detalle para un diagnóstico más rápido.', 53, 26],
-  ['Laboratorio', 'Análisis de sangre y orina en la propia clínica, sin esperar días.', 66, 34]
+  ['Recepción y sala de espera', 'Te recibimos sin prisas, con una zona tranquila para gatos y animales nerviosos.', 'También te atendemos por teléfono: 957 46 77 82', 31, 55],
+  ['Consulta', 'Exploración, vacunas y revisiones, con tiempo para resolver todas tus dudas.', 'Medicina para perros, gatos y exóticos', 56, 70],
+  ['Quirófano', 'Esterilizaciones y cirugías con anestesia monitorizada en todo momento.', 'Control del dolor antes, durante y después', 39, 40],
+  ['Rayos X digital', 'Imágenes al momento y con más detalle para decidir rápido el tratamiento.', 'Sin esperas de revelado', 53, 25],
+  ['Laboratorio', 'Análisis de sangre y orina en la propia clínica.', 'Resultados en el día', 66, 33],
+  ['Peluquería', 'Baño, corte y cuidado del pelo, también para mascotas mayores o nerviosas.', 'Siempre con un veterinario cerca', 75, 52]
 ];
-const cut = $('#cut'), tip = $('#tip');
-let open = null;
-rooms.forEach(([t, d, x, y], i) => {
-  const b = document.createElement('button');
-  b.className = 'spot'; b.type = 'button'; b.style.left = x + '%'; b.style.top = y + '%';
-  b.setAttribute('aria-label', t); b.setAttribute('aria-expanded', 'false');
-  b.innerHTML = `<span aria-hidden="true">${i + 1}</span>`;
-  b.addEventListener('click', () => {
-    const same = open === b;
-    $$('.spot').forEach(s => s.setAttribute('aria-expanded', 'false'));
-    if (same) { tip.hidden = true; open = null; return; }
-    b.setAttribute('aria-expanded', 'true'); open = b;
-    tip.querySelector('h3').textContent = t; tip.querySelector('p').textContent = d;
-    tip.style.left = Math.min(Math.max(x, 18), 82) + '%'; tip.style.top = y + '%'; tip.classList.toggle('below', y < 45); tip.hidden = false;
-  });
-  cut.append(b);
-});
-$('#rooms').innerHTML = rooms.map(([t, d], i) => `<li><b>${i + 1}</b><div><h3>${t}</h3><p>${d}</p></div></li>`).join('');
-document.addEventListener('keydown', e => { if (e.key === 'Escape' && open) open.click(); });
+const tour = $('#tour'), stage = $('#tStage'), cam = $('#cam'), dim = $('#dim'), card = $('#tCard');
+$('#tList').innerHTML = rooms.map(([t, d, f]) => `<li><h3>${t}</h3><p>${d} ${f}.</p></li>`).join('');
+$('#tNav').innerHTML = rooms.map(([t], i) => `<li><button type="button" data-i="${i}">${t.split(' ')[0]}</button></li>`).join('');
+const centers = rooms.map((_, i) => .15 + i * .13);   // posición del scroll (0–1) de cada sala
+const HOLD = .035;
+if (reduce) tour.classList.add('static');
+else {
+  let sw, sh, W, H, mobile;
+  const size = () => {
+    sw = stage.clientWidth; sh = stage.clientHeight; mobile = sw < 860;
+    W = Math.min(sw, sh * 16 / 9); H = W * 9 / 16;
+    cam.style.width = W + 'px'; cam.style.height = H + 'px';
+  };
+  // vista general y vista de sala: punto de la imagen (u,v), zoom s, punto de pantalla (fx,fy)
+  const over = () => mobile ? {u: .5, v: .5, s: 1.35, fx: sw / 2, fy: sh * .55} : {u: .5, v: .5, s: .9, fx: sw * .6, fy: sh * .58};
+  const roomView = i => mobile ? {u: rooms[i][3] / 100, v: rooms[i][4] / 100, s: 3.6, fx: sw / 2, fy: sh * .36}
+                              : {u: rooms[i][3] / 100, v: rooms[i][4] / 100, s: 2.5, fx: (sw - 430) / 2, fy: sh * .52};
+  const keys = () => {
+    const k = [[0, over()], [.07, over()]];
+    centers.forEach((c, i) => { k.push([c - HOLD, roomView(i)], [c + HOLD, roomView(i)]); });
+    const end = mobile ? {u: .5, v: .5, s: 1.2, fx: sw / 2, fy: sh * .4} : {u: .5, v: .5, s: .78, fx: sw / 2, fy: sh * .43};
+    k.push([.93, end], [1, end]);
+    return k;
+  };
+  const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+  const lerp = (a, b, t) => a + (b - a) * t;
+  let K, cur = 0, goal = 0, raf = 0, active = -2;
+  const progress = () => { const r = tour.getBoundingClientRect(); return Math.min(1, Math.max(0, -r.top / (r.height - sh))); };
+  const showRoom = i => {
+    if (i === active) return; active = i;
+    $$('#tNav button').forEach((b, j) => b.setAttribute('aria-current', j === i));
+    if (i < 0) { card.classList.remove('on'); return; }
+    const [t, d, f] = rooms[i];
+    $('#tN').textContent = i + 1; $('#tT').textContent = t; $('#tD').textContent = d; $('#tF').textContent = f;
+    card.classList.remove('swap'); void card.offsetWidth; card.classList.add('swap', 'on');
+  };
+  const render = p => {
+    let a = K[0], b = K[K.length - 1];
+    for (let j = 0; j < K.length - 1; j++) if (p >= K[j][0] && p <= K[j + 1][0]) { a = K[j]; b = K[j + 1]; break; }
+    const t = ease(b[0] === a[0] ? 0 : (p - a[0]) / (b[0] - a[0]));
+    const v = {}; for (const k of ['u', 'v', 's', 'fx', 'fy']) v[k] = lerp(a[1][k], b[1][k], t);
+    cam.style.transform = `translate(${v.fx - v.s * v.u * W}px,${v.fy - v.s * v.v * H}px) scale(${v.s})`;
+    const o = over(), zoom = Math.min(1, Math.max(0, (v.s - o.s) / (roomView(0).s - o.s)));
+    dim.style.opacity = zoom.toFixed(3);
+    dim.style.setProperty('--fx', v.fx + 'px'); dim.style.setProperty('--fy', v.fy + 'px'); dim.style.setProperty('--r', (mobile ? sw * .32 : sw * .13) + 'px');
+    let near = -1; centers.forEach((c, i) => { if (Math.abs(p - c) < .062) near = i; });
+    showRoom(near);
+    $('#tIntro').classList.toggle('off', p > .085);
+    $('#tOutro').classList.toggle('on', p > .9);
+  };
+  const tick = () => { cur += (goal - cur) * .12; if (Math.abs(goal - cur) < .0004) cur = goal; render(cur); raf = cur !== goal ? requestAnimationFrame(tick) : 0; };
+  const kick = () => { goal = progress(); if (!raf) raf = requestAnimationFrame(tick); };
+  const resize = () => { size(); K = keys(); render(cur); kick(); };
+  addEventListener('scroll', kick, {passive: true});
+  addEventListener('resize', resize);
+  $$('#tNav button').forEach(b => b.addEventListener('click', () => {
+    const top = tour.getBoundingClientRect().top + scrollY;
+    scrollTo({top: top + centers[+b.dataset.i] * (tour.offsetHeight - sh), behavior: 'smooth'});
+  }));
+  resize(); cur = goal = progress(); render(cur);
+}
 
 /* ---------- etapas ---------- */
 const stages = [
