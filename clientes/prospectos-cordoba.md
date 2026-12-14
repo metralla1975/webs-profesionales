@@ -13,9 +13,9 @@ Búsqueda del 14/12/2026. No pude abrir sus webs ni sus fichas de Google desde a
 | 4 | Peluquería Caballeros David Madueño | Barbería | C/ Arroyo de San Rafael 5 (Centro) | 625 42 63 64 | Solo Fresha, con datos mezclados entre fichas | Datos unificados, precios, cita |
 | 5 | Talleres Europa | Taller de chapa y pintura | Av. del Arcángel 7 | 957 75 12 51 | Solo Facebook | Servicios, peritaje de seguros, cita previa, fotos de antes y después |
 | 6 | Talleres El Brillante | Taller de chapa y pintura | Av. de Chinales s/n (polígono) | 957 27 85 03 | Solo directorios | Igual que el anterior |
-| 7 | Clínica Veterinaria Viana | Veterinaria | C/ Ingeniero Ruiz de Azúa s/n | 957 76 73 34 | Solo Facebook | Servicios, horarios, urgencias, equipo, cita por WhatsApp |
-| 8 | Clínica Veterinaria Gran Capitán | Veterinaria | C/ Doce de Octubre 19 | 957 47 38 69 | Solo Facebook | Igual |
-| 9 | Clínica Veterinaria Noreña | Veterinaria | C/ Isla Madeira s/n | 957 46 77 82 | Solo Facebook | Igual |
+| 7 | Clínica Veterinaria Viana (MiVet) | Veterinaria | C/ Ingeniero Ruiz de Azúa s/n | 957 76 73 34 | **Corregido: tiene web (viana.mivet.com) del grupo MiVet.** Mal prospecto: la web la decide el grupo | — |
+| 8 | Clínica Veterinaria Gran Capitán | Veterinaria | C/ Doce de Octubre 19 | 957 47 38 69 | **Corregido: tiene web (clinicagrancapitan.es)** | Venta de rediseño |
+| 9 | Clínica Veterinaria Noreña | Veterinaria | C/ Isla Madeira s/n | 957 46 77 82 | **Corregido: tiene web (cvnorena.es).** Independiente, unos 4,9★ con 187 reseñas | Venta de rediseño: ver `norena/propuesta.md` |
 | 10 | Clínica Veterinaria Carlos III | Veterinaria | Dirección por confirmar | 957 43 54 97 | Solo Facebook | Igual |
 | 11 | English 4u Córdoba | Academia | C/ Cronista Salcedo Hierro 3 | 957 48 36 24 | Solo Facebook | Cursos, niveles, horarios, formulario de matrícula (vender en verano, antes de septiembre) |
 | 12 | I Love English Language Academy | Academia | Por confirmar | 957 78 72 88 | Solo Facebook | Igual |
@@ -30,7 +30,7 @@ Búsqueda del 14/12/2026. No pude abrir sus webs ni sus fichas de Google desde a
 
 ## Orden recomendado
 1. **Tabernas (1–2).** Muchas reseñas y nada propio: es la venta más fácil de justificar.
-2. **Veterinarias (7–10).** Cuatro clientes iguales: una plantilla, cuatro ventas.
+2. **Veterinarias.** Carlos III, sin web confirmada, y rediseño para Noreña y Gran Capitán. Viana pertenece a un grupo, así que se descarta.
 3. **Barberías y talleres (3–6).** Ticket bajo y decisión rápida, porque habla directamente el dueño.
 4. **Aluminio (13–14).** Encaja con lo ya hecho para Manzano y Latur: se les puede enseñar como portfolio.
 
