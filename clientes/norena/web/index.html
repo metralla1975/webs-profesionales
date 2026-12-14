@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clínica Veterinaria Noreña · Córdoba</title>
+<meta name="description" content="Clínica veterinaria en Córdoba para perros, gatos y exóticos. Radiología digital, laboratorio propio y un equipo que cuida de tu mascota toda su vida.">
+<meta name="theme-color" content="#123A3A">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Figtree:wght@400;500;600;700&display=swap">
+<style>
+:root{
+  --pet:#123A3A; --pet2:#1B4A49; --paper:#FBF7EF; --cream:#F3EDE1; --sun:#F2B632; --sun2:#E3A21B;
+  --sage:#A9C2B0; --ink:#152322; --mute:#5C6B69; --line:rgba(21,35,34,.12);
+  --fd:"Bricolage Grotesque",system-ui,sans-serif; --f:"Figtree",system-ui,sans-serif;
+  --r:22px; --ease:cubic-bezier(.2,.8,.2,1);
+}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;background:var(--cream);color:var(--ink);font:400 17px/1.6 var(--f);-webkit-font-smoothing:antialiased;overflow-x:clip}
+img,video{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3{font-family:var(--fd);font-weight:700;letter-spacing:-.025em;line-height:1.02;margin:0;text-wrap:balance}
+p{margin:0}
+:focus-visible{outline:3px solid var(--sun);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+.btn{white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border:0;border-radius:99px;background:var(--sun);color:var(--ink);font:700 15px var(--f);text-decoration:none;cursor:pointer;transition:transform .25s var(--ease),background .25s,box-shadow .25s}
+.btn:hover{background:var(--sun2);transform:translateY(-2px);box-shadow:0 10px 24px -10px rgba(227,162,27,.8)}
+.btn:active{transform:translateY(0) scale(.98)}
+.btn--line{background:transparent;box-shadow:inset 0 0 0 1.5px currentColor}
+.btn--line:hover{background:rgba(255,255,255,.12);box-shadow:inset 0 0 0 1.5px currentColor}
+.pill{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:80;margin:0;padding:7px 14px;border-radius:99px;background:rgba(18,58,58,.92);color:#fff;font:600 12.5px/1.3 var(--f);white-space:nowrap;pointer-events:none;border:1px solid var(--sun)}
+@media(max-width:700px){.pill{bottom:78px;white-space:normal;text-align:center;width:max-content;max-width:92vw}}
+
+/* ---------- huecos de imagen ---------- */
+.media{position:relative;overflow:hidden;background:#d9cbb2}
+.media img,.media video{width:100%;height:100%;object-fit:cover}
+.media.ph{background:
+  radial-gradient(120% 90% at 70% 30%,rgba(255,236,190,.9),transparent 60%),
+  radial-gradient(90% 80% at 20% 90%,rgba(18,58,58,.35),transparent 60%),
+  linear-gradient(160deg,#e9d4aa,#c9a979)}
+.media.ph::after{content:attr(data-label);position:absolute;left:14px;bottom:14px;max-width:calc(100% - 28px);padding:6px 11px;border-radius:99px;background:rgba(251,247,239,.92);color:var(--ink);font:600 12px/1.3 var(--f)}
+.media.ph.cool{background:radial-gradient(110% 90% at 30% 20%,rgba(255,255,255,.5),transparent 60%),linear-gradient(160deg,#c9d8cf,#93b0a2)}
+
+/* ---------- nav ---------- */
+.nav{position:fixed;inset:0 0 auto;z-index:60;transition:background .3s,box-shadow .3s}
+.nav__in{display:flex;align-items:center;gap:28px;height:76px}
+.logo{display:flex;align-items:center;gap:11px;text-decoration:none;color:#fff}
+.logo svg{width:38px;height:38px;flex:none}
+.logo b{display:block;font:700 17px/1.05 var(--fd);letter-spacing:-.01em}
+.logo small{display:block;font-size:12.5px;opacity:.8}
+.links{display:flex;gap:26px;margin-left:auto}
+.links a{color:#fff;text-decoration:none;font-weight:600;font-size:15px;opacity:.9}
+.links a:hover{opacity:1;text-decoration:underline;text-underline-offset:5px;text-decoration-color:var(--sun)}
+.nav .tel{color:#fff;text-decoration:none;font-weight:700;font-size:15px}
+.nav.solid{background:rgba(18,58,58,.96);backdrop-filter:blur(10px);box-shadow:0 1px 0 rgba(255,255,255,.08)}
+@media(max-width:960px){.links,.nav .tel{display:none}.nav .btn{margin-left:auto}}
+@media(max-width:700px){.nav .btn{display:none}.logo b{font-size:16px}}
+
+/* ---------- hero ---------- */
+.hero{background:var(--pet);padding:12px}
+.frame{position:relative;min-height:calc(100svh - 24px);border-radius:28px;overflow:hidden;display:flex}
+.frame>.media{position:absolute;inset:0}
+.frame>.media.ph::after{left:auto;right:clamp(16px,4vw,48px);bottom:24px}
+.frame::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(10,30,30,.55),rgba(10,30,30,0) 22%),linear-gradient(90deg,rgba(10,30,30,.25),transparent 40%)}
+.hero__in{position:relative;z-index:2;width:100%;display:flex;align-items:center;justify-content:flex-end;padding:110px clamp(16px,4vw,48px) 40px}
+.card{width:min(430px,100%);background:var(--paper);border-radius:var(--r);padding:26px 26px 22px;box-shadow:0 40px 80px -30px rgba(0,0,0,.45),0 2px 0 rgba(255,255,255,.6) inset}
+.card__top{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:13px;color:var(--mute);font-weight:600}
+.card h1{font-size:clamp(30px,3vw,40px);margin:12px 0 8px}
+.card__sub{font-size:15px;color:var(--mute)}
+.tabs{display:flex;gap:6px;margin:18px 0 6px;padding:4px;background:var(--cream);border-radius:99px}
+.tabs button{flex:1;min-height:38px;border:0;border-radius:99px;background:transparent;font:600 14px var(--f);color:var(--mute);cursor:pointer;transition:background .25s,color .25s}
+.tabs button[aria-selected=true]{background:var(--pet);color:#fff}
+.plan{list-style:none;margin:6px 0 0;padding:0}
+.plan li{display:grid;grid-template-columns:86px 1fr 14px;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);font-size:14.5px}
+.plan li span:first-child{font-weight:700}
+.plan li i{width:12px;height:12px;border-radius:50%;background:var(--pet)}
+.plan li.now{font-weight:700}
+.plan li.now i{background:var(--sun);box-shadow:0 0 0 4px rgba(242,182,50,.28)}
+.plan li.next{color:#9aa5a3}
+.plan li.next span:first-child{font-weight:500}
+.plan li.next i{background:transparent;box-shadow:inset 0 0 0 1.5px #b7c0be}
+.plan.swap li{animation:row .5s var(--ease) both;animation-delay:calc(var(--i)*55ms)}
+@keyframes row{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.card__note{margin:14px 0 16px;font-size:13.5px;color:var(--mute)}
+.card__cta{display:flex;flex-wrap:wrap;align-items:center;gap:14px}
+.card__cta .tel{font-weight:700;text-decoration:none}
+.badge{position:absolute;z-index:2;left:clamp(16px,4vw,48px);bottom:32px;display:flex;align-items:center;gap:12px;color:#fff;text-decoration:none}
+.badge b{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:var(--sun);color:var(--ink);font:800 16px var(--fd)}
+.badge span{font-size:14px;line-height:1.35;text-shadow:0 1px 10px rgba(0,0,0,.4)}
+.badge strong{display:block;font-size:15px}
+@media(max-width:760px){
+  .hero{padding:0}
+  .frame{border-radius:0;flex-direction:column;min-height:0}
+  .frame>.media{position:relative;height:62svh}
+  .frame::before{height:62svh}
+  .hero__in{padding:0 14px 24px;margin-top:-90px}
+  .badge{top:calc(62svh - 150px);bottom:auto}
+}
+
+/* ---------- confianza ---------- */
+.trust{background:var(--pet);color:#e8efe9;padding:26px 0 40px}
+.trust ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.trust li{display:flex;gap:12px;align-items:center;font-weight:600;font-size:15px}
+.trust svg{width:34px;height:34px;flex:none;fill:none;stroke:var(--sun);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:860px){.trust ul{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* ---------- secciones ---------- */
+.sec{padding:clamp(72px,10vw,130px) 0}
+.kick{font-weight:600;font-size:15px;color:var(--pet);margin-bottom:14px;display:flex;align-items:center;gap:10px}
+.kick::before{content:"";width:22px;height:22px;border-radius:50%;background:var(--sun) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='4' fill='%23123A3A'/%3E%3C/svg%3E") center/100% no-repeat}
+.h2{font-size:clamp(38px,5.4vw,72px)}
+.lede{font-size:clamp(17px,1.5vw,20px);color:var(--mute);max-width:36em;margin-top:18px}
+.rv{opacity:0;transform:translateY(24px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.rv.in{opacity:1;transform:none}
+
+/* clínica en corte */
+.inside__head{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px 60px;align-items:end;margin-bottom:40px}
+@media(max-width:860px){.inside__head{grid-template-columns:minmax(0,1fr)}}
+.cut{position:relative;border-radius:28px;background:var(--paper);padding:clamp(10px,2vw,24px)}
+.cut .media{aspect-ratio:16/9;border-radius:18px}
+.cut .media.ph{background:linear-gradient(160deg,#f1e7d4,#e2d2b4)}
+.spot{position:absolute;z-index:2;transform:translate(-50%,-50%);width:36px;height:36px;border-radius:50%;border:0;background:var(--sun);cursor:pointer;box-shadow:0 0 0 6px rgba(242,182,50,.3);transition:transform .25s var(--ease)}
+.spot::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:2px solid var(--sun);animation:ping 2.4s var(--ease) infinite}
+.spot:hover,.spot[aria-expanded=true]{transform:translate(-50%,-50%) scale(1.15)}
+@keyframes ping{0%{opacity:.9;transform:scale(1)}80%,100%{opacity:0;transform:scale(1.8)}}
+.spot span{position:absolute;inset:0;display:grid;place-items:center;font:800 15px var(--fd);color:var(--ink)}
+.tip{position:absolute;z-index:3;width:min(280px,80vw);background:var(--pet);color:#fff;border-radius:16px;padding:16px 18px;box-shadow:0 20px 40px -16px rgba(0,0,0,.5);transform:translate(-50%,calc(-100% - 30px))}
+.tip h3{font-size:20px;margin-bottom:6px}
+.tip p{font-size:14.5px;color:#d7e3de}
+.rooms{display:none}
+@media(max-width:700px){
+  .spot{width:28px;height:28px}
+  .spot span{font-size:12px}
+  .tip{display:none!important}
+  .rooms{display:grid;gap:10px;list-style:none;padding:0;margin:18px 0 0}
+  .rooms li{display:grid;grid-template-columns:28px 1fr;gap:12px;background:var(--paper);border-radius:14px;padding:14px}
+  .rooms b{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--sun);font:800 13px var(--fd)}
+  .rooms h3{font-size:17px}
+  .rooms p{font-size:14px;color:var(--mute)}
+}
+
+/* etapas */
+.stages{background:var(--pet);color:#fff}
+.stages .kick{color:var(--sun)}
+.stages__grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:60px}
+.st-side{position:sticky;top:110px;align-self:start}
+.st-list{list-style:none;padding:0;margin:40px 0 0;position:relative}
+.st-list::before{content:"";position:absolute;left:5px;top:8px;bottom:8px;width:2px;background:rgba(255,255,255,.14)}
+.st-list li{position:relative;display:grid;grid-template-columns:90px 1fr;gap:6px;align-items:baseline;padding:10px 0 10px 32px;color:rgba(255,255,255,.4);transition:color .4s}
+.st-list li::before{content:"";position:absolute;left:0;top:19px;width:12px;height:12px;border-radius:50%;background:var(--pet);box-shadow:inset 0 0 0 2px rgba(255,255,255,.3);transition:background .4s,box-shadow .4s}
+.st-list li span{font-size:14px}
+.st-list li b{font:600 clamp(22px,2.2vw,30px)/1.1 var(--fd);letter-spacing:-.02em;transition:font-size .4s}
+.st-list li.on{color:#fff}
+.st-list li.on::before{background:var(--sun);box-shadow:0 0 0 5px rgba(242,182,50,.25)}
+.st-list li.on span{color:var(--sun)}
+.st-steps{display:grid;gap:22vh;padding:6vh 0 10vh}
+.st{position:relative;border-radius:var(--r);overflow:hidden}
+.st .media{aspect-ratio:4/3.4}
+.st .media.ph::after{top:14px;bottom:auto}
+.st p{position:absolute;left:0;right:0;bottom:0;padding:60px 22px 20px;background:linear-gradient(transparent,rgba(10,30,30,.85));font-size:16px;color:#fff}
+.st p strong{display:block;font:700 22px var(--fd);margin-bottom:4px}
+@media(max-width:860px){
+  .stages__grid{grid-template-columns:minmax(0,1fr);gap:20px}
+  .st-side{position:static}
+  .st-list{display:none}
+  .st-steps{gap:20px;padding:10px 0 0}
+}
+
+/* exóticos */
+.exo__grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:60px;align-items:center}
+.exo__tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.exo__tiles figure{margin:0;position:relative;border-radius:var(--r);overflow:hidden}
+.exo__tiles figure:nth-child(2){transform:translateY(40px)}
+.exo__tiles figure:nth-child(4){transform:translateY(40px)}
+.exo__tiles .media{aspect-ratio:1}
+.exo__tiles figcaption{position:absolute;left:12px;top:12px;padding:6px 12px;border-radius:99px;background:var(--paper);font-weight:700;font-size:14px}
+.exo__tiles .media.ph::after{display:none}
+.checks{list-style:none;padding:0;margin:26px 0 0;display:grid;gap:10px}
+.checks li{display:flex;gap:12px;align-items:flex-start}
+.checks li::before{content:"";flex:none;margin-top:5px;width:18px;height:18px;border-radius:50%;background:var(--sage) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='%23123A3A' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/70% no-repeat}
+@media(max-width:860px){.exo__grid{grid-template-columns:minmax(0,1fr)}.exo__tiles{margin-bottom:40px}}
+
+/* servicios */
+.services{background:var(--paper)}
+.svc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-top:50px;border-top:1px solid var(--line)}
+.svc article{padding:28px 26px 30px 0;border-bottom:1px solid var(--line)}
+.svc article:not(:nth-child(3n)){border-right:1px solid var(--line)}
+.svc article:not(:nth-child(3n+1)){padding-left:26px}
+.svc svg{width:40px;height:40px;fill:none;stroke:var(--pet);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;margin-bottom:18px}
+.svc h3{font-size:24px;margin-bottom:8px}
+.svc p{color:var(--mute);font-size:15.5px}
+@media(max-width:860px){.svc{grid-template-columns:minmax(0,1fr)}.svc article{padding:24px 0!important;border-right:0!important}}
+
+/* equipo */
+.team{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:50px}
+.vet{background:var(--paper);border-radius:var(--r);overflow:hidden;transition:transform .35s var(--ease),box-shadow .35s}
+.vet:hover{transform:translateY(-6px);box-shadow:0 30px 50px -30px rgba(18,58,58,.45)}
+.vet .media{aspect-ratio:4/4.6}
+.vet div.txt{padding:18px 20px 22px}
+.vet h3{font-size:24px}
+.vet p{color:var(--mute);font-size:15px;margin-top:4px}
+.vet .pal{display:inline-flex;margin-top:12px;padding:5px 12px;border-radius:99px;background:var(--cream);font-size:13.5px;font-weight:600;color:var(--pet)}
+@media(max-width:860px){.team{grid-template-columns:minmax(0,1fr)}}
+
+/* opiniones */
+.reviews{background:var(--pet);color:#fff;overflow:hidden}
+.reviews .kick{color:var(--sun)}
+.rev__grid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:40px;align-items:center}
+.score{display:flex;align-items:baseline;gap:12px;margin-top:28px}
+.score b{font:800 64px/1 var(--fd);color:var(--sun)}
+.score span{color:#cfe0d9}
+.rev__ctl{display:flex;align-items:center;gap:16px;margin-top:26px}
+.rev__ctl output{font-weight:700}
+.rev__ctl .btn{min-height:44px}
+.deck{position:relative;height:440px}
+.rc{position:absolute;right:0;top:0;width:min(400px,100%);height:400px;padding:28px;border-radius:18px;background:var(--paper);color:var(--ink);box-shadow:0 30px 60px -28px rgba(0,0,0,.6);transform-origin:50% 100%;transition:transform .7s var(--ease),opacity .5s;display:flex;flex-direction:column}
+.rc small{font-weight:600;color:var(--mute);font-size:13px}
+.rc h3{font-size:clamp(56px,6vw,80px);line-height:.95;color:var(--pet);margin:6px 0 4px}
+.rc .who{font-size:14px;color:var(--mute)}
+.rc blockquote{margin:auto 0 0;font-size:18px;line-height:1.45}
+.rc cite{display:block;margin-top:12px;font-style:normal;font-weight:700;font-size:14px}
+.rc .eg{position:absolute;right:16px;top:16px;font-size:11.5px;font-weight:600;color:#a08a5a;background:#f6ecd5;padding:3px 9px;border-radius:99px}
+@media(max-width:860px){.rev__grid{grid-template-columns:minmax(0,1fr)}.deck{height:430px}.rc{left:0;right:auto;margin:0 auto;inset-inline:0}}
+
+/* horario y contacto */
+.visit__grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;margin-top:50px}
+.box{background:var(--paper);border-radius:var(--r);padding:clamp(22px,3vw,36px)}
+.status{display:inline-flex;align-items:center;gap:10px;padding:8px 14px;border-radius:99px;font-weight:700;font-size:15px;background:#e3eee7;color:#1d5a3c}
+.status i{width:10px;height:10px;border-radius:50%;background:#2e9b62;box-shadow:0 0 0 4px rgba(46,155,98,.2)}
+.status.closed{background:#f5e4df;color:#8a3a26}
+.status.closed i{background:#c4553a;box-shadow:0 0 0 4px rgba(196,85,58,.2)}
+.hours{margin:22px 0 0;display:grid;gap:0}
+.hours div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;padding:12px 0;border-bottom:1px solid var(--line)}
+.hours div.today{font-weight:700}
+.hours dd{margin:0;text-align:right}
+.season{margin-top:14px;font-size:14px;color:var(--mute)}
+.urg{margin-top:22px;padding:16px 18px;border-radius:14px;background:var(--pet);color:#fff;font-size:15px}
+.urg b{color:var(--sun)}
+.form{display:grid;gap:14px}
+.form label{display:grid;gap:6px;font-weight:600;font-size:14.5px}
+.form input,.form select,.form textarea{font:500 16px var(--f);color:var(--ink);padding:12px 14px;min-height:48px;border:1.5px solid #d8d0c1;border-radius:12px;background:#fff;width:100%;transition:border-color .2s}
+.form input:focus,.form select:focus,.form textarea:focus{outline:none;border-color:var(--pet)}
+.form .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.err{color:#9b3a22;font-weight:600;font-size:14.5px}
+.ok{padding:16px;border-radius:14px;background:#e3eee7;display:grid;gap:12px}
+.where{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px;align-items:center}
+.where p{font-size:15px;color:var(--mute);width:100%}
+@media(max-width:860px){.visit__grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){.form .two{grid-template-columns:minmax(0,1fr)}}
+
+/* pie y barra móvil */
+.foot{background:var(--pet);color:#cfe0d9;padding:60px 0 110px;font-size:15px}
+.foot__in{display:flex;flex-wrap:wrap;gap:20px 50px;align-items:flex-start;justify-content:space-between}
+.foot a{color:#fff}
+.bar{display:none}
+@media(max-width:700px){
+  .bar{position:fixed;inset:auto 0 0;z-index:70;display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(18,58,58,.97)}
+  .bar .btn{width:100%}
+  .bar .btn--line{color:#fff}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .rv{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<p class="pill">Propuesta de diseño · No es la web oficial de la clínica</p>
+
+<header class="nav" id="nav">
+  <div class="wrap nav__in">
+    <a class="logo" href="#inicio" aria-label="Clínica Veterinaria Noreña, inicio">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><g fill="#F2B632"><ellipse cx="20" cy="7" rx="4.2" ry="6.5"/><ellipse cx="20" cy="33" rx="4.2" ry="6.5"/><ellipse cx="7" cy="20" rx="6.5" ry="4.2"/><ellipse cx="33" cy="20" rx="6.5" ry="4.2"/><ellipse cx="10.8" cy="10.8" rx="4" ry="6.2" transform="rotate(-45 10.8 10.8)"/><ellipse cx="29.2" cy="29.2" rx="4" ry="6.2" transform="rotate(-45 29.2 29.2)"/><ellipse cx="29.2" cy="10.8" rx="4" ry="6.2" transform="rotate(45 29.2 10.8)"/><ellipse cx="10.8" cy="29.2" rx="4" ry="6.2" transform="rotate(45 10.8 29.2)"/></g><circle cx="20" cy="20" r="8" fill="#123A3A"/><g fill="#F2B632"><circle cx="16.6" cy="18" r="1.6"/><circle cx="20" cy="16.6" r="1.6"/><circle cx="23.4" cy="18" r="1.6"/><ellipse cx="20" cy="22.4" rx="3" ry="2.4"/></g></svg>
+      <span><b>Clínica Veterinaria Noreña</b><small>Córdoba</small></span>
+    </a>
+    <nav class="links" aria-label="Secciones">
+      <a href="#servicios">Servicios</a><a href="#equipo">Equipo</a><a href="#opiniones">Opiniones</a><a href="#visita">Horario</a>
+    </nav>
+    <a class="tel" href="tel:+34957467782">957 46 77 82</a>
+    <a class="btn" href="#visita">Pedir cita</a>
+  </div>
+</header>
+
+<main id="inicio">
+
+<section class="hero" aria-label="Presentación">
+  <div class="frame">
+    <div class="media ph" data-video="hero" data-img="hero" data-label="Vídeo V1 · perro en el sillón (o imagen I1)"></div>
+    <div class="hero__in">
+      <div class="card" aria-live="polite">
+        <div class="card__top"><span>Cartilla de salud</span><span id="petName">Toby · 6 meses</span></div>
+        <h1>Tu mascota, para toda la vida.</h1>
+        <p class="card__sub">Te acompañamos en cada etapa, desde su primera vacuna hasta sus años más tranquilos.</p>
+        <div class="tabs" role="tablist" aria-label="Tipo de mascota">
+          <button role="tab" aria-selected="true" data-k="perro">Perro</button>
+          <button role="tab" aria-selected="false" data-k="gato">Gato</button>
+          <button role="tab" aria-selected="false" data-k="exotico">Exótico</button>
+        </div>
+        <ul class="plan" id="plan"></ul>
+        <p class="card__note">Calendario orientativo: en consulta lo ajustamos a tu mascota.</p>
+        <div class="card__cta"><a class="btn" href="#visita">Pedir cita</a><a class="tel" href="tel:+34957467782">957 46 77 82</a></div>
+      </div>
+    </div>
+    <a class="badge" href="#opiniones"><b>4,9</b><span><strong>Valoración en Google</strong>187 reseñas de vecinos de Córdoba</span></a>
+  </div>
+</section>
+
+<section class="trust" aria-label="Lo que tenemos en la clínica">
+  <div class="wrap"><ul>
+    <li><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="9" cy="10" r="3"/><circle cx="16" cy="7" r="3"/><circle cx="23" cy="10" r="3"/><path d="M8 22c0-5 4-9 8-9s8 4 8 9c0 3-3 4-8 4s-8-1-8-4Z"/></svg>Perros, gatos y exóticos</li>
+    <li><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="5" width="22" height="22" rx="3"/><path d="M16 9v14M11 12h10M11 16h10M11 20h10"/></svg>Radiología digital</li>
+    <li><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M12 4h8M13 4v9l-7 12a2 2 0 0 0 2 3h16a2 2 0 0 0 2-3l-7-12V4"/><path d="M9 20h14"/></svg>Laboratorio propio</li>
+    <li><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 16c0-6 5-11 11-11s11 5 11 11"/><path d="M9 16a7 7 0 0 1 14 0"/><path d="M16 16v11"/></svg>Ecografía en consulta</li>
+  </ul></div>
+</section>
+
+<section class="sec inside" aria-labelledby="t-inside">
+  <div class="wrap">
+    <div class="inside__head">
+      <div><p class="kick rv">La clínica por dentro</p><h2 class="h2 rv" id="t-inside">Todo lo que necesita, en un mismo sitio.</h2></div>
+      <p class="lede rv">Diagnóstico, cirugía y cuidados bajo el mismo techo: sin ir y venir entre centros. Toca cada punto para ver la sala.</p>
+    </div>
+    <div class="cut rv" id="cut">
+      <div class="media ph" data-img="clinica" data-label="Imagen I2 · la clínica en corte"></div>
+      <div class="tip" id="tip" hidden><h3></h3><p></p></div>
+    </div>
+    <ol class="rooms" id="rooms"></ol>
+  </div>
+</section>
+
+<section class="sec stages" aria-labelledby="t-stages">
+  <div class="wrap stages__grid">
+    <div class="st-side">
+      <p class="kick">Cuidados para cada edad</p>
+      <h2 class="h2" id="t-stages">Una vida larga, feliz y sana.</h2>
+      <ol class="st-list" id="stList"></ol>
+    </div>
+    <div class="st-steps" id="stSteps"></div>
+  </div>
+</section>
+
+<section class="sec exo" aria-labelledby="t-exo">
+  <div class="wrap exo__grid">
+    <div class="exo__tiles rv">
+      <figure><div class="media ph cool" data-img="exo-conejo"></div><figcaption>Conejos</figcaption></figure>
+      <figure><div class="media ph cool" data-img="exo-huron"></div><figcaption>Hurones</figcaption></figure>
+      <figure><div class="media ph cool" data-img="exo-ave"></div><figcaption>Aves</figcaption></figure>
+      <figure><div class="media ph cool" data-img="exo-reptil"></div><figcaption>Reptiles</figcaption></figure>
+    </div>
+    <div>
+      <p class="kick rv">Animales exóticos</p>
+      <h2 class="h2 rv" id="t-exo">También para los que no ladran ni maúllan.</h2>
+      <p class="lede rv">Conejos, hurones, aves y reptiles necesitan un veterinario que los conozca. Aquí los atendemos como a uno más.</p>
+      <ul class="checks rv">
+        <li>Revisión al llegar a casa y consejo de alimentación</li>
+        <li>Vacunas y esterilización de conejos y hurones</li>
+        <li>Control de dientes, uñas y pico</li>
+        <li>Ayuda con el terrario, la jaula y la temperatura</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="sec services" id="servicios" aria-labelledby="t-svc">
+  <div class="wrap">
+    <p class="kick rv">Servicios</p>
+    <h2 class="h2 rv" id="t-svc">Medicina de confianza, sin salir del barrio.</h2>
+    <div class="svc" id="svc"></div>
+  </div>
+</section>
+
+<section class="sec" id="equipo" aria-labelledby="t-team">
+  <div class="wrap">
+    <p class="kick rv">El equipo</p>
+    <h2 class="h2 rv" id="t-team">Personas que también tienen mascota.</h2>
+    <p class="lede rv">Sabemos lo que es preocuparse por un animal de la familia, porque nosotros también lo hacemos cada día.</p>
+    <div class="team">
+      <article class="vet rv"><div class="media ph" data-img="equipo-1" data-label="Imagen I12"></div><div class="txt"><h3>Nombre del veterinario</h3><p>Medicina interna y cirugía</p><span class="pal">Su compañera: Lola, 9 años</span></div></article>
+      <article class="vet rv"><div class="media ph" data-img="equipo-2" data-label="Imagen I13"></div><div class="txt"><h3>Nombre de la veterinaria</h3><p>Exóticos y diagnóstico por imagen</p><span class="pal">Su compañero: Coco, conejo</span></div></article>
+      <article class="vet rv"><div class="media ph" data-img="equipo-3" data-label="Imagen I14"></div><div class="txt"><h3>Nombre del auxiliar</h3><p>Recepción, laboratorio y peluquería</p><span class="pal">Su compañero: Bruno, 4 años</span></div></article>
+    </div>
+  </div>
+</section>
+
+<section class="sec reviews" id="opiniones" aria-labelledby="t-rev">
+  <div class="wrap rev__grid">
+    <div>
+      <p class="kick">Opiniones en Google</p>
+      <h2 class="h2" id="t-rev">En palabras de sus familias.</h2>
+      <div class="score"><b>4,9</b><span>de 5 · 187 reseñas</span></div>
+      <div class="rev__ctl"><button class="btn" id="revNext" type="button">Siguiente opinión</button><output id="revCount" aria-live="polite">1 / 4</output></div>
+    </div>
+    <div class="deck" id="deck"></div>
+  </div>
+</section>
+
+<section class="sec" id="visita" aria-labelledby="t-visit">
+  <div class="wrap">
+    <p class="kick rv">Horario y cita</p>
+    <h2 class="h2 rv" id="t-visit">Ven a vernos o te llamamos.</h2>
+    <div class="visit__grid">
+      <div class="box rv">
+        <p class="status" id="status"><i></i><span>Comprobando horario…</span></p>
+        <dl class="hours" id="hours"></dl>
+        <p class="season" id="season"></p>
+        <p class="urg">Fuera de horario, para urgencias llama al <b>957 46 77 82</b> y te indicamos el centro de guardia más cercano.</p>
+        <div class="where">
+          <p>C/ Isla Madeira s/n, edificio Los Girasoles II, Córdoba</p>
+          <a class="btn btn--line" href="https://www.google.com/maps/search/?api=1&query=Cl%C3%ADnica+Veterinaria+Nore%C3%B1a+C%C3%B3rdoba" target="_blank" rel="noopener">Cómo llegar</a>
+          <a class="btn btn--line" href="tel:+34957467782">Llamar</a>
+        </div>
+      </div>
+      <form class="box form rv" id="form" novalidate>
+        <h3 style="font-size:26px">Pide tu cita</h3>
+        <div class="two">
+          <label>Tu nombre<input name="nombre" autocomplete="name" required></label>
+          <label>Teléfono<input name="tel" type="tel" inputmode="tel" autocomplete="tel" required></label>
+        </div>
+        <div class="two">
+          <label>Nombre de tu mascota<input name="mascota"></label>
+          <label>Es un…<select name="tipo"><option>Perro</option><option>Gato</option><option>Conejo</option><option>Hurón</option><option>Ave</option><option>Reptil</option><option>Otro</option></select></label>
+        </div>
+        <label>Motivo<select name="motivo"><option>Vacunas o revisión</option><option>Está enfermo o le pasa algo</option><option>Esterilización</option><option>Dientes</option><option>Peluquería</option><option>Otro</option></select></label>
+        <label>Cuéntanos algo más (opcional)<textarea name="msg" rows="3"></textarea></label>
+        <p class="err" id="err" hidden>Escribe tu nombre y un teléfono de 9 cifras para que podamos llamarte.</p>
+        <button class="btn" type="submit">Enviar solicitud</button>
+        <div class="ok" id="ok" hidden><p><strong>Listo.</strong> Envíanos la solicitud por email y te llamamos para darte día y hora.</p><a class="btn" id="mail" href="#">Enviar por email</a></div>
+      </form>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot__in">
+    <div><b style="color:#fff;font:700 20px var(--fd)">Clínica Veterinaria Noreña</b><p>C/ Isla Madeira s/n, edificio Los Girasoles II · Córdoba</p></div>
+    <div><a href="tel:+34957467782">957 46 77 82</a><br><a href="mailto:clinica@cvnorena.es">clinica@cvnorena.es</a></div>
+  </div>
+</footer>
+
+<div class="bar"><a class="btn btn--line" href="tel:+34957467782">Llamar</a><a class="btn" href="#visita">Pedir cita</a></div>
+
+<script>
+{
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------- imágenes: assets/<nombre>.webp|jpg|png; si no existe, se queda el marcador ---------- */
+const tryImg = (el, name) => {
+  const exts = ['webp', 'jpg', 'jpeg', 'png'];
+  const next = i => {
+    if (i >= exts.length) return;
+    const im = new Image();
+    im.onload = () => { if (el.querySelector('video')) return; el.classList.remove('ph'); im.alt = ''; el.prepend(im); };
+    im.onerror = () => next(i + 1);
+    im.src = `assets/${name}.${exts[i]}`;
+  };
+  next(0);
+};
+$$('[data-img]').forEach(el => tryImg(el, el.dataset.img));
+$$('[data-video]').forEach(el => {
+  if (reduce) return;
+  const v = document.createElement('video');
+  Object.assign(v, {muted: true, loop: true, autoplay: true, playsInline: true, preload: 'auto'});
+  v.setAttribute('aria-hidden', 'true');
+  const small = innerWidth < 760;
+  v.src = `assets/${el.dataset.video}${small ? '-movil' : ''}.mp4`;
+  v.onloadeddata = () => { el.querySelector('img')?.remove(); el.classList.remove('ph'); el.prepend(v); v.play().catch(() => {}); };
+  v.onerror = () => { if (small) { v.onerror = null; v.src = `assets/${el.dataset.video}.mp4`; } };
+});
+
+/* ---------- cartilla del hero ---------- */
+const plans = {
+  perro: {name: 'Toby · 6 meses', now: 2, rows: [['8 semanas', 'Primera consulta y vacunas'], ['12 semanas', 'Refuerzo y desparasitación'], ['6 meses', 'Esterilización y microchip'], ['1 año', 'Revisión anual'], ['7 años', 'Salud dental'], ['10 años', 'Cuidados de senior']]},
+  gato: {name: 'Mía · 1 año', now: 3, rows: [['8 semanas', 'Primera consulta y vacunas'], ['12 semanas', 'Refuerzo de vacunas'], ['6 meses', 'Esterilización y microchip'], ['1 año', 'Revisión anual'], ['7 años', 'Analítica y riñón'], ['11 años', 'Cuidados de senior']]},
+  exotico: {name: 'Coco · conejo, 2 meses', now: 1, rows: [['Al llegar', 'Revisión y alimentación'], ['2 meses', 'Vacunas del conejo'], ['6 meses', 'Esterilización'], ['Cada año', 'Dientes y uñas'], ['Siempre', 'Jaula, terrario y temperatura']]}
+};
+const plan = $('#plan');
+const renderPlan = (k, anim) => {
+  const p = plans[k];
+  $('#petName').textContent = p.name;
+  plan.classList.remove('swap'); void plan.offsetWidth;
+  plan.innerHTML = p.rows.map(([a, b], i) => `<li class="${i === p.now ? 'now' : i > p.now ? 'next' : ''}" style="--i:${i}"><span>${a}</span><span>${b}</span><i aria-hidden="true"></i></li>`).join('');
+  if (anim && !reduce) plan.classList.add('swap');
+};
+$$('.tabs button').forEach(b => b.addEventListener('click', () => {
+  $$('.tabs button').forEach(x => x.setAttribute('aria-selected', x === b));
+  renderPlan(b.dataset.k, true);
+}));
+renderPlan('perro');
+
+/* ---------- clínica por dentro ---------- */
+// Posiciones en % sobre la imagen I2: fila de atrás (quirófano, rayos X, laboratorio) y fila delantera (recepción, consulta, peluquería)
+const rooms = [
+  ['Recepción y sala de espera', 'Te recibimos sin prisas. Zona separada para gatos y animales nerviosos.', 25, 70],
+  ['Consulta', 'Exploración, vacunas y revisiones, con tiempo para resolver tus dudas.', 50, 72],
+  ['Peluquería', 'Baño, corte y cuidado del pelo, también para mascotas mayores.', 76, 70],
+  ['Quirófano', 'Esterilizaciones y cirugía con anestesia monitorizada.', 30, 34],
+  ['Rayos X digital', 'Imágenes al momento y con más detalle para un diagnóstico más rápido.', 52, 32],
+  ['Laboratorio', 'Análisis de sangre y orina en la propia clínica, sin esperar días.', 73, 34]
+];
+const cut = $('#cut'), tip = $('#tip');
+let open = null;
+rooms.forEach(([t, d, x, y], i) => {
+  const b = document.createElement('button');
+  b.className = 'spot'; b.type = 'button'; b.style.left = x + '%'; b.style.top = y + '%';
+  b.setAttribute('aria-label', t); b.setAttribute('aria-expanded', 'false');
+  b.innerHTML = `<span aria-hidden="true">${i + 1}</span>`;
+  b.addEventListener('click', () => {
+    const same = open === b;
+    $$('.spot').forEach(s => s.setAttribute('aria-expanded', 'false'));
+    if (same) { tip.hidden = true; open = null; return; }
+    b.setAttribute('aria-expanded', 'true'); open = b;
+    tip.querySelector('h3').textContent = t; tip.querySelector('p').textContent = d;
+    tip.style.left = Math.min(Math.max(x, 18), 82) + '%'; tip.style.top = y + '%'; tip.hidden = false;
+  });
+  cut.append(b);
+});
+$('#rooms').innerHTML = rooms.map(([t, d], i) => `<li><b>${i + 1}</b><div><h3>${t}</h3><p>${d}</p></div></li>`).join('');
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && open) open.click(); });
+
+/* ---------- etapas ---------- */
+const stages = [
+  ['8 semanas', 'Cachorro', 'etapa-cachorro', 'Primeras vacunas, desparasitación y todo lo que necesitas saber para empezar con buen pie.'],
+  ['6 meses', 'Joven', 'etapa-joven', 'Esterilización, microchip y educación: los cimientos de una vida sana.'],
+  ['1 a 6 años', 'Adulto', 'etapa-adulto', 'Una revisión al año con analítica detecta a tiempo lo que no se ve.'],
+  ['7 años', 'Salud dental', 'etapa-dental', 'Limpieza y revisión de boca para evitar dolor e infecciones.'],
+  ['10 años o más', 'Senior', 'etapa-senior', 'Articulaciones, corazón y riñón vigilados para que siga disfrutando.']
+];
+$('#stList').innerHTML = stages.map(([a, b]) => `<li><span>${a}</span><b>${b}</b></li>`).join('');
+$('#stSteps').innerHTML = stages.map(([a, b, img, d], i) => `<figure class="st" style="margin:0"><div class="media ph" data-img="${img}" data-label="Imagen I${3 + i}"></div><p><strong>${b} · ${a}</strong>${d}</p></figure>`).join('');
+$$('#stSteps [data-img]').forEach(el => tryImg(el, el.dataset.img));
+const stLis = $$('#stList li'), sts = $$('.st');
+const stIO = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { const i = sts.indexOf(e.target); stLis.forEach((l, j) => l.classList.toggle('on', j === i)); } }), {rootMargin: '-45% 0px -45% 0px'});
+sts.forEach(s => stIO.observe(s));
+stLis[0].classList.add('on');
+
+/* ---------- servicios ---------- */
+const svcIco = {
+  consulta: '<path d="M10 6v10a6 6 0 0 0 12 0V6"/><circle cx="31" cy="26" r="4"/><path d="M16 22v6a8 8 0 0 0 15 0"/>',
+  vacunas: '<path d="M28 6l6 6M31 9 14 26l-4-4L27 5M10 26l-4 4M18 14l4 4M14 18l4 4"/>',
+  cirugia: '<path d="M8 32 28 12a4 4 0 0 1 6 6L14 38Z"/><path d="M20 20l6 6"/>',
+  imagen: '<rect x="6" y="8" width="28" height="24" rx="3"/><path d="M20 12v16M14 15h12M14 20h12M14 25h12"/>',
+  lab: '<path d="M15 5h10M16 5v11l-8 14a2 2 0 0 0 2 3h20a2 2 0 0 0 2-3l-8-14V5"/><path d="M12 25h16"/>',
+  dientes: '<path d="M12 8c-4 0-6 3-6 7 0 6 3 8 4 15 1 4 4 4 5 0l2-7h6l2 7c1 4 4 4 5 0 1-7 4-9 4-15 0-4-2-7-6-7-3 0-5 2-8 2s-5-2-8-2Z"/>',
+  chip: '<rect x="11" y="11" width="18" height="18" rx="3"/><path d="M16 6v5M24 6v5M16 29v5M24 29v5M6 16h5M6 24h5M29 16h5M29 24h5"/>',
+  nutri: '<path d="M8 22h24a12 12 0 0 1-24 0Z"/><path d="M14 16c0-4 3-4 3-8M22 16c0-4 3-4 3-8"/>',
+  pelu: '<circle cx="11" cy="28" r="4"/><circle cx="11" cy="12" r="4"/><path d="M14 14l20 14M14 26 34 12"/>'
+};
+const svcs = [
+  ['consulta', 'Consulta y medicina interna', 'Diagnóstico de enfermedades y seguimiento de tratamientos.'],
+  ['vacunas', 'Vacunas y desparasitación', 'Calendario a medida de su edad y de su forma de vida.'],
+  ['cirugia', 'Cirugía y esterilización', 'Intervenciones con anestesia monitorizada y control del dolor.'],
+  ['imagen', 'Radiología digital y ecografía', 'Imágenes al momento para decidir rápido y con seguridad.'],
+  ['lab', 'Laboratorio propio', 'Análisis de sangre y orina con resultados en el día.'],
+  ['dientes', 'Odontología', 'Limpieza de boca y extracciones cuando hacen falta.'],
+  ['chip', 'Microchip y pasaporte', 'Identificación y papeles para viajar con tu mascota.'],
+  ['nutri', 'Nutrición y comportamiento', 'Dieta adecuada y ayuda con miedos, ladridos o arañazos.'],
+  ['pelu', 'Peluquería', 'Baño y corte con el mismo cuidado que en la consulta.']
+];
+$('#svc').innerHTML = svcs.map(([i, t, d]) => `<article class="rv"><svg viewBox="0 0 40 40" aria-hidden="true">${svcIco[i]}</svg><h3>${t}</h3><p>${d}</p></article>`).join('');
+
+/* ---------- opiniones (de ejemplo: sustituir por reseñas reales de Google, con permiso) ---------- */
+const revs = [
+  ['Lola', 'Perra · 9 años', 'Llevamos años con ellos y siempre nos tratan con un cariño enorme. Cuando Lola se operó, nos llamaron para contarnos cómo estaba.', 'Carmen R.'],
+  ['Coco', 'Conejo · 2 años', 'Es difícil encontrar veterinario para conejos en Córdoba. Aquí saben lo que hacen y te lo explican todo con calma.', 'Javier M.'],
+  ['Mía', 'Gata · un poco miedosa', 'Mía odia el transportín, pero salió de la consulta tranquila. Se nota que tienen mano con los gatos.', 'Lucía G.'],
+  ['Toby', 'Perro · 6 meses', 'Nos resolvieron todas las dudas de cachorro sin prisas y con precios muy razonables.', 'Antonio P.']
+];
+const deck = $('#deck');
+deck.innerHTML = revs.map(([n, w, q, a]) => `<article class="rc"><span class="eg">Reseña de ejemplo</span><small>Paciente</small><h3>${n}</h3><p class="who">${w}</p><blockquote>«${q}»</blockquote><cite>${a}</cite></article>`).join('');
+const cards = $$('.rc');
+let top = 0;
+const layout = () => cards.forEach((c, i) => {
+  const d = (i - top + cards.length) % cards.length;
+  c.style.zIndex = cards.length - d;
+  const k = innerWidth < 860 ? .4 : 1;
+  c.style.transform = `translate(${-d * 26 * k}px,${d * 14}px) rotate(${-d * 3.5 * k}deg)`;
+  c.style.opacity = d > 2 ? 0 : 1;
+  c.setAttribute('aria-hidden', d !== 0);
+});
+const nextRev = () => {
+  const c = cards[top];
+  if (!reduce) { c.style.transform = 'translate(60px,-30px) rotate(10deg)'; c.style.opacity = 0; }
+  setTimeout(() => { top = (top + 1) % cards.length; $('#revCount').textContent = `${top + 1} / ${cards.length}`; layout(); }, reduce ? 0 : 260);
+};
+$('#revNext').addEventListener('click', nextRev);
+layout();
+
+/* ---------- horario ---------- */
+const days = ['Domingo', 'Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado'];
+const now = new Date(new Date().toLocaleString('en-US', {timeZone: 'Europe/Madrid'}));
+const summer = now.getMonth() >= 5 && now.getMonth() <= 8;
+const slots = summer ? [[10, 0, 13, 30], [18, 0, 21, 0]] : [[10, 0, 13, 30], [17, 0, 20, 0]];
+const f = (h, m) => `${h}:${String(m).padStart(2, '0')}`;
+const txt = slots.map(([a, b, c, d]) => `${f(a, b)}–${f(c, d)}`).join(' y ');
+const order = [1, 2, 3, 4, 5, 6, 0];
+$('#hours').innerHTML = order.map(d => `<div class="${d === now.getDay() ? 'today' : ''}"><dt>${days[d]}</dt><dd>${d >= 1 && d <= 5 ? txt : 'Cerrado'}</dd></div>`).join('');
+$('#season').textContent = summer ? 'Horario de verano (junio a septiembre). En julio y agosto puede variar: llámanos antes.' : 'Horario de invierno (octubre a mayo).';
+const mins = now.getHours() * 60 + now.getMinutes();
+const isOpen = now.getDay() >= 1 && now.getDay() <= 5 && slots.some(([a, b, c, d]) => mins >= a * 60 + b && mins < c * 60 + d);
+const st = $('#status');
+st.classList.toggle('closed', !isOpen);
+st.querySelector('span').textContent = isOpen ? 'Abierto ahora' : 'Cerrado ahora';
+
+/* ---------- formulario ---------- */
+$('#form').addEventListener('submit', e => {
+  e.preventDefault();
+  const d = new FormData(e.target);
+  const bad = !d.get('nombre').trim() || d.get('tel').replace(/\D/g, '').length < 9;
+  $('#err').hidden = !bad;
+  if (bad) { e.target.querySelector(!d.get('nombre').trim() ? '[name=nombre]' : '[name=tel]').focus(); return; }
+  const body = `Hola, soy ${d.get('nombre')} (tel. ${d.get('tel')}). Quiero pedir cita para ${d.get('mascota') || 'mi mascota'} (${d.get('tipo')}). Motivo: ${d.get('motivo')}.${d.get('msg') ? ' ' + d.get('msg') : ''}`;
+  $('#mail').href = 'mailto:clinica@cvnorena.es?subject=' + encodeURIComponent('Solicitud de cita') + '&body=' + encodeURIComponent(body);
+  $('#ok').hidden = false; $('#mail').focus();
+});
+
+/* ---------- nav y apariciones ---------- */
+const nav = $('#nav');
+const onScroll = () => nav.classList.toggle('solid', scrollY > 40);
+addEventListener('scroll', onScroll, {passive: true}); onScroll();
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {rootMargin: '0px 0px -8% 0px'});
+$$('.rv').forEach(el => reduce ? el.classList.add('in') : io.observe(el));
+}
+</script>
+</body>
+</html>

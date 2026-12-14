@@ -1,0 +1,170 @@
+# Prompts para Gemini · Clínica Veterinaria Noreña
+
+**Cómo usarlos**
+1. Genera cada imagen en Gemini, pegando el prompt tal cual. Van en inglés porque así sale más fino.
+2. Guárdala en `clientes/norena/web/assets/` con el **nombre exacto** indicado, en `.webp`, `.jpg` o `.png`.
+   La web la coloca sola en su sitio y quita el marcador.
+3. **Vídeo:** primero genera la imagen **I1**. Después, en Gemini (Veo), usa *imagen a vídeo* con I1 y el prompt **V1**.
+   Así el vídeo sale igual que la foto.
+
+**Estilo común:** ya va incluido en cada prompt. Si alguna sale fría o con aspecto de foto de banco, añade:
+*"warm, natural, editorial photography, not stock-looking"*.
+
+---
+
+## Hero
+
+### I1 · `hero` (foto base del vídeo, 16:9)
+```
+Photorealistic editorial photo, 16:9. A young golden retriever puppy (about 6 months old) lying relaxed on a
+cream linen armchair in a cosy Spanish living room, late-afternoon sun coming through a large window on the
+right with soft olive trees outside, warm golden light, a knitted throw on the armchair, a small plush toy
+next to the dog, wooden side table with a lamp on the left, bookshelf in soft focus. The dog occupies the
+left-centre third of the frame; keep the right third calmer and less detailed (a text card will sit there).
+Shallow depth of field, 35mm lens, natural colours, warm and homely, high detail fur, no people, no text.
+```
+
+### V1 · `hero.mp4` (vídeo para ordenador, 16:9, 8 s, en bucle)
+Para Gemini (Veo), como imagen a vídeo partiendo de I1:
+```
+Animate this exact scene. The golden retriever puppy slowly lifts its head, gives a big relaxed yawn,
+blinks, then settles its head back down on its paws; its tail gives two gentle wags. Subtle movement in the
+throw blanket and dust particles floating in the warm sunbeam. Leaves of the olive trees outside sway softly.
+Camera: locked-off with a very slow, barely noticeable push-in. Keep lighting, framing and furniture exactly
+as in the image. Calm, cosy, realistic, no cuts, no text, no sound needed. The last frame should match the
+first frame so it loops seamlessly.
+```
+
+### V2 · `hero-movil.mp4` (vídeo para móvil, 9:16)
+Genera antes una I1 vertical con el mismo prompt cambiando *"16:9"* por *"vertical 9:16, dog in the upper-middle of the frame, keep the bottom third calm and simple (a text card covers it)"*. Después usa el mismo prompt V1.
+Si no lo haces, el móvil usa `hero.mp4`.
+
+> Exporta los vídeos en MP4 (H.264), sin audio y con menos de 8 MB si puedes, para que carguen rápido.
+
+---
+
+## La clínica por dentro
+
+### I2 · `clinica` (16:9)
+Los puntos de la web están colocados para esta distribución: **3 salas detrás y 3 delante**.
+```
+Isometric 3D cutaway illustration of a modern, small veterinary clinic, single storey, roof removed so we see
+inside, shown as a clean architectural model on a plain warm off-white background, 16:9.
+Six rooms in a 3x2 grid.
+Back row, left to right: surgery room with operating table and surgical lamp; digital X-ray room with x-ray
+machine and monitor; small laboratory with microscope and blood analyser.
+Front row, left to right: reception and waiting area with a wooden counter, plants and a sitting golden
+retriever with its owner; consultation room with exam table and a vet examining a cat; grooming room with a
+bath tub and a small dog being dried.
+Materials: light oak wood, white walls, deep teal-green (#123A3A) accents on doors and furniture, a touch of
+sunflower yellow (#F2B632) in cushions and details. Soft daylight, gentle shadows, highly detailed, friendly
+and clean, no text, no logos.
+```
+Si las salas salen en otro orden, dímelo y muevo los puntos.
+
+---
+
+## Cuidados para cada edad (4:3)
+
+### I3 · `etapa-cachorro`
+```
+Photorealistic photo, 4:3. A friendly female veterinarian in a teal-green scrub top gently holding a
+8-week-old beagle puppy on a clean exam table during its first check-up, stethoscope around her neck, bright
+modern consultation room with light wood and white, soft window light, warm and reassuring, shallow depth of
+field, natural skin tones, no text.
+```
+
+### I4 · `etapa-joven`
+```
+Photorealistic photo, 4:3. A young mixed-breed dog (6 months) sitting calmly on an exam table while a vet
+scans its microchip with a handheld reader, owner's hand resting on the dog's back, modern veterinary clinic
+with light wood and teal-green accents, soft daylight, warm and caring mood, no text.
+```
+
+### I5 · `etapa-adulto`
+```
+Photorealistic photo, 4:3. A relaxed adult tabby cat being examined by a veterinarian with a stethoscope,
+the cat sitting on a soft towel on the exam table, calm atmosphere, modern consultation room with light wood
+and teal-green details, gentle window light, shallow depth of field, no text.
+```
+
+### I6 · `etapa-dental`
+```
+Photorealistic photo, 4:3. A veterinarian wearing blue nitrile gloves gently checking the teeth of a calm
+golden retriever, lifting its lip with one hand and holding a small dental mirror, bright clinical room with
+warm wood tones, soft light, close-up but friendly, the dog looks relaxed, no text.
+```
+
+### I7 · `etapa-senior`
+```
+Photorealistic photo, 4:3. An elderly grey-muzzled labrador lying on a soft blanket on the clinic floor,
+a veterinarian kneeling beside it and stroking its head while smiling, warm afternoon light, tender and
+calm, modern veterinary clinic with wood and teal-green accents, no text.
+```
+
+---
+
+## Exóticos (1:1)
+
+### I8 · `exo-conejo`
+```
+Photorealistic square photo. A fluffy lop-eared rabbit sitting on a soft towel on a veterinary exam table,
+a vet's gloved hand gently checking its ear, pale sage-green background, soft daylight, cute and calm, no text.
+```
+
+### I9 · `exo-huron`
+```
+Photorealistic square photo. A curious ferret held gently in a veterinarian's hands, looking at the camera,
+pale sage-green background, soft daylight, playful and friendly, no text.
+```
+
+### I10 · `exo-ave`
+```
+Photorealistic square photo. A green budgerigar perched on a veterinarian's finger in a bright clinic,
+pale sage-green background, soft light, sharp feather detail, friendly, no text.
+```
+
+### I11 · `exo-reptil`
+```
+Photorealistic square photo. A bearded dragon resting calmly on a veterinarian's gloved palm, pale
+sage-green background, soft daylight, detailed scales, friendly and unthreatening, no text.
+```
+
+---
+
+## Equipo (4:4.6, retrato vertical)
+> **Importante:** son solo para la maqueta. Antes de publicar hay que sustituirlas por **fotos reales del equipo**:
+> no se puede presentar a personas inventadas como si fueran sus veterinarios.
+
+### I12 · `equipo-1`
+```
+Photorealistic portrait, vertical 4:5. A friendly male veterinarian in his 40s wearing a teal-green scrub
+top, sitting and smiling while holding his elderly beagle, plain warm off-white background, soft studio
+light, natural and approachable, no text.
+```
+
+### I13 · `equipo-2`
+```
+Photorealistic portrait, vertical 4:5. A smiling female veterinarian in her 30s in a teal-green scrub top
+holding a lop-eared rabbit in her arms, plain warm off-white background, soft studio light, natural and
+approachable, no text.
+```
+
+### I14 · `equipo-3`
+```
+Photorealistic portrait, vertical 4:5. A cheerful young veterinary assistant in a teal-green scrub top
+kneeling next to a happy mixed-breed dog, plain warm off-white background, soft studio light, no text.
+```
+
+---
+
+## Lista de archivos
+| Código | Archivo | Dónde sale |
+|---|---|---|
+| I1 | `hero.webp` | Imagen del hero mientras carga el vídeo |
+| V1 | `hero.mp4` | Vídeo del hero en ordenador |
+| V2 | `hero-movil.mp4` | Vídeo del hero en móvil (opcional) |
+| I2 | `clinica.webp` | La clínica por dentro |
+| I3–I7 | `etapa-cachorro`, `etapa-joven`, `etapa-adulto`, `etapa-dental`, `etapa-senior` | Cuidados para cada edad |
+| I8–I11 | `exo-conejo`, `exo-huron`, `exo-ave`, `exo-reptil` | Exóticos |
+| I12–I14 | `equipo-1`, `equipo-2`, `equipo-3` | Equipo (sustituir por fotos reales) |
