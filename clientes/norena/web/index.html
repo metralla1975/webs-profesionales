@@ -117,12 +117,12 @@ p{margin:0}
 .rv.in{opacity:1;transform:none}
 
 /* recorrido por la clínica */
-.tour{position:relative;height:820vh;background:#F6F3ED}
+.tour{position:relative;height:820vh;background:#F4F1EA}
 .tour__stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
 .tour__cam{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform}
 .tour__cam .media{width:100%;height:100%;background:transparent}
 .tour__cam .media.ph{background:linear-gradient(160deg,#f1e7d4,#e2d2b4);border-radius:18px}
-.tour__dim{position:absolute;inset:0;pointer-events:none;opacity:0;background:radial-gradient(circle at var(--fx,50%) var(--fy,50%),rgba(246,243,237,0) var(--r,200px),rgba(246,243,237,.82) calc(var(--r,200px)*2))}
+.tour__dim{position:absolute;inset:0;pointer-events:none;opacity:0;background:radial-gradient(circle at var(--fx,50%) var(--fy,50%),rgba(244,241,234,0) var(--r,200px),rgba(244,241,234,.82) calc(var(--r,200px)*2))}
 .tour__intro{position:absolute;left:max(4vw,16px);top:108px;width:min(560px,calc(100% - 32px));transition:opacity .5s,transform .5s var(--ease)}
 .tour__intro .lede{margin-top:12px}
 .tour__intro.off{opacity:0;transform:translateY(-14px);pointer-events:none}
@@ -506,12 +506,12 @@ renderPlan('perro');
 /* ---------- recorrido por la clínica ---------- */
 // x, y: centro de cada sala en % de la imagen clinica (I2)
 const rooms = [
-  ['Recepción y sala de espera', 'Te recibimos sin prisas, con una zona tranquila para gatos y animales nerviosos.', 'También te atendemos por teléfono: 957 46 77 82', 31, 55],
-  ['Consulta', 'Exploración, vacunas y revisiones, con tiempo para resolver todas tus dudas.', 'Medicina para perros, gatos y exóticos', 56, 70],
-  ['Quirófano', 'Esterilizaciones y cirugías con anestesia monitorizada en todo momento.', 'Control del dolor antes, durante y después', 39, 40],
-  ['Rayos X digital', 'Imágenes al momento y con más detalle para decidir rápido el tratamiento.', 'Sin esperas de revelado', 53, 25],
-  ['Laboratorio', 'Análisis de sangre y orina en la propia clínica.', 'Resultados en el día', 66, 33],
-  ['Peluquería', 'Baño, corte y cuidado del pelo, también para mascotas mayores o nerviosas.', 'Siempre con un veterinario cerca', 75, 52]
+  ['Recepción y sala de espera', 'Te recibimos sin prisas, con una zona tranquila para gatos y animales nerviosos.', 'También te atendemos por teléfono: 957 46 77 82', 29.8, 56.9],
+  ['Consulta', 'Exploración, vacunas y revisiones, con tiempo para resolver todas tus dudas.', 'Medicina para perros, gatos y exóticos', 58.8, 67.5],
+  ['Quirófano', 'Esterilizaciones y cirugías con anestesia monitorizada en todo momento.', 'Control del dolor antes, durante y después', 36.5, 43.7],
+  ['Rayos X digital', 'Imágenes al momento y con más detalle para decidir rápido el tratamiento.', 'Sin esperas de revelado', 52.1, 24.5],
+  ['Laboratorio', 'Análisis de sangre y orina en la propia clínica.', 'Resultados en el día', 65.5, 34.4],
+  ['Peluquería', 'Baño, corte y cuidado del pelo, también para mascotas mayores o nerviosas.', 'Siempre con un veterinario cerca', 78.1, 54.2]
 ];
 const tour = $('#tour'), stage = $('#tStage'), cam = $('#cam'), dim = $('#dim'), card = $('#tCard');
 $('#tList').innerHTML = rooms.map(([t, d, f]) => `<li><h3>${t}</h3><p>${d} ${f}.</p></li>`).join('');
