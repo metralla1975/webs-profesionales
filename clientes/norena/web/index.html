@@ -60,15 +60,57 @@ p{margin:0}
 @media(max-width:700px){.nav .btn{display:none}.logo b{font-size:16px}}
 
 /* ---------- hero ---------- */
-.hero{background:var(--pet);padding:12px}
-.frame{position:relative;min-height:calc(100svh - 24px);border-radius:28px;overflow:hidden;display:flex}
-.frame>.media{position:absolute;inset:0}
-.frame>.media.ph::after{left:auto;right:clamp(16px,4vw,48px);bottom:24px}
-.frame::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(10,30,30,.55),rgba(10,30,30,0) 22%),linear-gradient(90deg,rgba(10,30,30,.25),transparent 40%)}
-.hero__in{position:relative;z-index:2;width:100%;display:flex;align-items:center;justify-content:flex-end;padding:110px clamp(16px,4vw,48px) 40px}
+.hero{background:var(--pet);padding:84px 12px 12px}
+.frame{position:relative;height:calc(100svh - 96px);min-height:600px;border-radius:28px;overflow:hidden;isolation:isolate;
+  background:radial-gradient(ellipse 60% 55% at 50% 78%,#FFF8E6 0%,rgba(255,248,230,0) 70%),linear-gradient(180deg,#F6F0E4,#EFE6D5)}
+.frame::after{content:"";position:absolute;left:0;right:0;bottom:0;height:16%;background:linear-gradient(180deg,rgba(18,58,58,0),rgba(18,58,58,.06));z-index:0}
+.hero__top{position:absolute;z-index:4;top:26px;left:clamp(18px,3vw,40px);right:clamp(18px,3vw,40px);display:flex;justify-content:space-between;gap:16px;font-weight:600;font-size:14.5px;color:var(--pet)}
+.hero__top span{display:flex;align-items:center;gap:8px}
+.hero__top span::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--sun)}
+.stage{--h:min(76%,820px);position:absolute;left:50%;bottom:0;height:var(--h);aspect-ratio:726/760;transform:translateX(-50%);z-index:2}
+.word{position:absolute;left:50%;bottom:63%;margin:0;transform:translateX(-50%);z-index:1;white-space:nowrap;
+  font:800 clamp(120px,21.5vw,520px)/.78 var(--fd);letter-spacing:-.055em;text-transform:uppercase;padding:.12em .04em 0;
+  background:linear-gradient(100deg,#F2B632 0%,#F39A5B 22%,#E9707A 40%,#A9C2B0 62%,#2F7C72 80%,#F2B632 100%);background-size:220% 100%;
+  -webkit-background-clip:text;background-clip:text;color:transparent;animation:wordIn 1.2s var(--ease) both,flow 14s linear 1.2s infinite}
+.word small{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@keyframes wordIn{from{opacity:0;transform:translate(-50%,18%);letter-spacing:.02em}to{opacity:1;transform:translateX(-50%)}}
+@keyframes flow{to{background-position:-220% 0}}
+.dog{position:absolute;inset:0;z-index:2;animation:dogIn 1.1s var(--ease) .25s both}
+.dog img{width:100%;height:100%;object-fit:contain;object-position:bottom;display:block;filter:drop-shadow(0 30px 30px rgba(18,58,58,.18))}
+.dog::after{content:"";position:absolute;left:12%;right:12%;bottom:-2%;height:6%;border-radius:50%;background:radial-gradient(closest-side,rgba(18,58,58,.32),rgba(18,58,58,0));z-index:-1}
+@keyframes dogIn{from{opacity:0;transform:translateY(8%)}to{opacity:1;transform:none}}
+.wordWrap,.dogWrap{position:absolute;inset:0;will-change:transform}
+.wordWrap{z-index:1}.dogWrap{z-index:2}
+.hero__say{position:absolute;z-index:4;right:clamp(18px,3vw,40px);bottom:34px;width:min(300px,26vw);color:var(--ink)}
+.hero__say p{font:700 clamp(22px,2vw,30px)/1.08 var(--fd);margin-bottom:16px;letter-spacing:-.02em}
+.hero__say .row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.hero__say .tel{font-weight:700;color:var(--pet);text-decoration:none}
+.badge{position:absolute;z-index:4;left:clamp(18px,3vw,40px);bottom:34px;display:flex;align-items:center;gap:12px;color:var(--ink);text-decoration:none}
+.badge b{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:var(--pet);color:var(--sun);font:800 16px var(--fd)}
+.badge span{font-size:14px;line-height:1.35;color:var(--mute)}
+.badge strong{display:block;font-size:15px;color:var(--ink)}
+@media(max-width:1100px){.hero__say{display:none}}
+@media(max-width:760px){
+  .hero{padding:76px 0 0}
+  .frame{border-radius:0;height:calc(82vw*760/726 + 160px);min-height:0}
+  .hero__top{top:18px;font-size:13px}
+  .hero__top span:last-child{display:none}
+  .stage{--h:calc(82vw*760/726)}
+  .word{font-size:25vw;bottom:74%}
+  .badge{display:none}
+}
+/* cartilla, ahora justo debajo del hero */
+.carta{background:var(--pet);color:#fff;padding:clamp(48px,7vw,90px) 0 clamp(30px,4vw,50px)}
+.carta__g{display:grid;grid-template-columns:1fr minmax(0,430px);gap:clamp(30px,6vw,90px);align-items:center}
+.carta h2{color:#fff;margin-bottom:16px}
+.carta .lead{color:rgba(255,255,255,.75);font-size:18px;max-width:480px;margin-bottom:26px}
+.carta .kick{color:var(--sun)}
+.carta .btn--line{color:#fff}
+@media(max-width:860px){.carta__g{grid-template-columns:minmax(0,1fr)}}
 .card{width:min(430px,100%);background:var(--paper);border-radius:var(--r);padding:26px 26px 22px;box-shadow:0 40px 80px -30px rgba(0,0,0,.45),0 2px 0 rgba(255,255,255,.6) inset}
 .card__top{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:13px;color:var(--mute);font-weight:600}
-.card h1{font-size:clamp(30px,3vw,40px);margin:12px 0 8px}
+.card{color:var(--ink)}
+.card .card__h{font-size:clamp(24px,2.2vw,30px);margin:12px 0 8px}
 .card__sub{font-size:15px;color:var(--mute)}
 .tabs{display:flex;gap:6px;margin:18px 0 6px;padding:4px;background:var(--cream);border-radius:99px}
 .tabs button{flex:1;min-height:38px;border:0;border-radius:99px;background:transparent;font:600 14px var(--f);color:var(--mute);cursor:pointer;transition:background .25s,color .25s}
@@ -87,18 +129,6 @@ p{margin:0}
 .card__note{margin:14px 0 16px;font-size:13.5px;color:var(--mute)}
 .card__cta{display:flex;flex-wrap:wrap;align-items:center;gap:14px}
 .card__cta .tel{font-weight:700;text-decoration:none}
-.badge{position:absolute;z-index:2;left:clamp(16px,4vw,48px);bottom:32px;display:flex;align-items:center;gap:12px;color:#fff;text-decoration:none}
-.badge b{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:var(--sun);color:var(--ink);font:800 16px var(--fd)}
-.badge span{font-size:14px;line-height:1.35;text-shadow:0 1px 10px rgba(0,0,0,.4)}
-.badge strong{display:block;font-size:15px}
-@media(max-width:760px){
-  .hero{padding:0}
-  .frame{border-radius:0;flex-direction:column;min-height:0}
-  .frame>.media{position:relative;height:62svh}
-  .frame::before{height:62svh}
-  .hero__in{padding:0 14px 24px;margin-top:-90px}
-  .badge{top:calc(62svh - 150px);bottom:auto}
-}
 
 /* ---------- confianza ---------- */
 .trust{background:var(--pet);color:#e8efe9;padding:26px 0 40px}
@@ -331,13 +361,29 @@ p{margin:0}
 
 <main id="inicio">
 
-<section class="hero" aria-label="Presentación">
-  <div class="frame">
-    <div class="media ph" data-video="hero" data-img="hero" data-label="Vídeo V1 · perro en el sillón (o imagen I1)"></div>
-    <div class="hero__in">
+<section class="hero" aria-labelledby="t-hero">
+  <div class="frame" id="heroFrame">
+    <div class="hero__top"><span>Clínica veterinaria en Córdoba</span><span>Perros · Gatos · Exóticos</span></div>
+    <div class="stage">
+      <div class="wordWrap" id="wordWrap"><h1 class="word" id="t-hero" aria-label="Clínica Veterinaria Noreña">Noreña</h1></div>
+      <div class="dogWrap" id="dogWrap"><div class="dog"><img src="assets/hero-perro.webp" alt="Un golden retriever sonriente sentado en un sillón de terciopelo verde" width="726" height="760" fetchpriority="high"></div></div>
+    </div>
+    <a class="badge" href="#opiniones"><b>4,9</b><span><strong>Valoración en Google</strong>187 reseñas de vecinos de Córdoba</span></a>
+    <div class="hero__say"><p>Tu mascota, para toda la vida.</p><div class="row"><a class="btn" href="#visita">Pedir cita</a><a class="tel" href="tel:+34957467782">957 46 77 82</a></div></div>
+  </div>
+</section>
+
+<section class="carta" aria-labelledby="t-carta">
+  <div class="wrap carta__g">
+    <div>
+      <p class="kick rv">Cartilla de salud</p>
+      <h2 class="h2 rv" id="t-carta">Tu mascota, para toda la vida.</h2>
+      <p class="lead rv">Te acompañamos en cada etapa, desde su primera vacuna hasta sus años más tranquilos. Elige tu mascota y mira lo que le toca.</p>
+      <div class="rv" style="display:flex;gap:14px;flex-wrap:wrap"><a class="btn" href="#visita">Pedir cita</a><a class="btn btn--line" href="tel:+34957467782">957 46 77 82</a></div>
+    </div>
       <div class="card" aria-live="polite">
         <div class="card__top"><span>Cartilla de salud</span><span id="petName">Toby · 6 meses</span></div>
-        <h1>Tu mascota, para toda la vida.</h1>
+        <h3 class="card__h">Así es su calendario de salud</h3>
         <p class="card__sub">Te acompañamos en cada etapa, desde su primera vacuna hasta sus años más tranquilos.</p>
         <div class="tabs" role="tablist" aria-label="Tipo de mascota">
           <button role="tab" aria-selected="true" data-k="perro">Perro</button>
@@ -348,8 +394,6 @@ p{margin:0}
         <p class="card__note">Calendario orientativo: en consulta lo ajustamos a tu mascota.</p>
         <div class="card__cta"><a class="btn" href="#visita">Pedir cita</a><a class="tel" href="tel:+34957467782">957 46 77 82</a></div>
       </div>
-    </div>
-    <a class="badge" href="#opiniones"><b>4,9</b><span><strong>Valoración en Google</strong>187 reseñas de vecinos de Córdoba</span></a>
   </div>
 </section>
 
@@ -527,6 +571,26 @@ $$('[data-video]').forEach(el => {
   v.onerror = () => { if (small) { v.onerror = null; v.src = `assets/${el.dataset.video}.mp4`; } };
 });
 
+
+/* ---------- hero: letras detrás del sillón, con profundidad ---------- */
+(() => {
+  const ww = $('#wordWrap'), dw = $('#dogWrap'), fr = $('#heroFrame');
+  if (reduce || !ww) return;
+  let mx = 0, my = 0, cx = 0, cy = 0, raf = 0;
+  const tick = () => {
+    cx += (mx - cx) * .08; cy += (my - cy) * .08;
+    const y = Math.min(scrollY, innerHeight);
+    ww.style.transform = `translate3d(${-cx * 18}px, ${y * .32 - cy * 8}px, 0)`;
+    dw.style.transform = `translate3d(${cx * 10}px, ${y * .08 + cy * 4}px, 0) scale(${1 + y / innerHeight * .06})`;
+    ww.style.opacity = Math.max(0, 1 - y / (innerHeight * .8));
+    raf = (Math.abs(mx - cx) > .001 || Math.abs(my - cy) > .001) ? requestAnimationFrame(tick) : 0;
+  };
+  const kick = () => { if (!raf) raf = requestAnimationFrame(tick); };
+  fr.addEventListener('pointermove', e => { if (e.pointerType !== 'mouse') return; const r = fr.getBoundingClientRect(); mx = (e.clientX - r.left) / r.width - .5; my = (e.clientY - r.top) / r.height - .5; kick(); });
+  fr.addEventListener('pointerleave', () => { mx = my = 0; kick(); });
+  addEventListener('scroll', kick, { passive: true });
+  tick();
+})();
 /* ---------- cartilla del hero ---------- */
 const plans = {
   perro: {name: 'Toby · 6 meses', now: 2, rows: [['8 semanas', 'Primera consulta y vacunas'], ['12 semanas', 'Refuerzo y desparasitación'], ['6 meses', 'Esterilización y microchip'], ['1 año', 'Revisión anual'], ['7 años', 'Salud dental'], ['10 años', 'Cuidados de senior']]},
