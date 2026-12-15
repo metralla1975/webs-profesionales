@@ -208,15 +208,38 @@ p{margin:0}
 @media(max-width:860px){.exo__grid{grid-template-columns:minmax(0,1fr)}.exo__tiles{margin-bottom:40px}}
 
 /* servicios */
-.services{background:var(--paper)}
-.svc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-top:50px;border-top:1px solid var(--line)}
-.svc article{padding:28px 26px 30px 0;border-bottom:1px solid var(--line)}
-.svc article:not(:nth-child(3n)){border-right:1px solid var(--line)}
-.svc article:not(:nth-child(3n+1)){padding-left:26px}
-.svc svg{width:40px;height:40px;fill:none;stroke:var(--pet);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;margin-bottom:18px}
-.svc h3{font-size:24px;margin-bottom:8px}
+.services{background:var(--paper);overflow:hidden;--gut:clamp(16px,4vw,40px)}
+.svc__head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
+.svc__head .h2{max-width:640px}
+.svc__ctl{display:flex;align-items:center;gap:14px}
+.svc__count{font:600 14px var(--f);color:var(--mute);font-variant-numeric:tabular-nums;min-width:52px;text-align:right}
+.svc__arr{width:52px;height:52px;border-radius:50%;border:0;background:var(--pet);color:#fff;display:grid;place-items:center;cursor:pointer;transition:transform .2s,opacity .2s,background .2s}
+.svc__arr:hover{background:#0c2b2b;transform:scale(1.06)}
+.svc__arr:disabled{opacity:.28;cursor:default;transform:none}
+.svc__arr svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.svc{display:flex;gap:18px;margin-top:44px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none;cursor:grab;
+  padding:6px max(var(--gut),calc((100% - 1240px)/2 + var(--gut))) 18px;scroll-padding-inline:max(var(--gut),calc((100% - 1240px)/2 + var(--gut)))}
+.svc::-webkit-scrollbar{display:none}
+.svc.drag{cursor:grabbing;scroll-snap-type:none;user-select:none}
+.svc.drag article{pointer-events:none}
+.svc article{flex:0 0 clamp(268px,27vw,340px);min-height:380px;scroll-snap-align:start;background:var(--cream);border-radius:28px;padding:30px 28px;display:flex;flex-direction:column;position:relative;transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s}
+.svc article:hover{transform:translateY(-6px);box-shadow:0 22px 40px -24px rgba(18,58,58,.45)}
+.svc .n{font:700 15px var(--f);color:var(--mute);letter-spacing:.04em}
+.svc .ico{width:76px;height:76px;border-radius:22px;background:var(--paper);display:grid;place-items:center;margin:34px 0 auto}
+.svc svg{width:42px;height:42px;fill:none;stroke:var(--pet);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.svc h3{font-size:26px;line-height:1.08;margin:34px 0 10px}
 .svc p{color:var(--mute);font-size:15.5px}
-@media(max-width:860px){.svc{grid-template-columns:minmax(0,1fr)}.svc article{padding:24px 0!important;border-right:0!important}}
+.svc article:nth-child(1){background:var(--pet);color:#fff}
+.svc article:nth-child(1) .n,.svc article:nth-child(1) p{color:rgba(255,255,255,.72)}
+.svc article:nth-child(1) .ico{background:var(--sun)}
+.svc article:nth-child(4n+3){background:var(--sun)}
+.svc article:nth-child(4n+3) .n,.svc article:nth-child(4n+3) p{color:rgba(21,35,34,.7)}
+.svc article:nth-child(4n+3) .ico{background:rgba(255,255,255,.55)}
+.svc article:nth-child(4n+2) .ico,.svc article:nth-child(4n) .ico{background:#fff}
+.svc__bar{height:3px;border-radius:3px;background:var(--line);margin-top:22px;overflow:hidden}
+.svc__bar i{display:block;height:100%;width:20%;background:var(--pet);border-radius:3px;transform-origin:left}
+.svc__hint{display:none;font:600 14px var(--f);color:var(--mute);margin-top:14px}
+@media(max-width:700px){.svc__arr{display:none}.svc__hint{display:block}.svc article{min-height:340px}.svc{margin-top:30px}}
 
 
 /* opiniones */
@@ -395,9 +418,22 @@ p{margin:0}
 
 <section class="sec services" id="servicios" aria-labelledby="t-svc">
   <div class="wrap">
-    <p class="kick rv">Servicios</p>
-    <h2 class="h2 rv" id="t-svc">Medicina de confianza, sin salir del barrio.</h2>
-    <div class="svc" id="svc"></div>
+    <div class="svc__head">
+      <div>
+        <p class="kick rv">Servicios</p>
+        <h2 class="h2 rv" id="t-svc">Medicina de confianza, sin salir del barrio.</h2>
+      </div>
+      <div class="svc__ctl rv">
+        <span class="svc__count" id="svcCount" aria-live="polite">01 / 09</span>
+        <button class="svc__arr" id="svcPrev" type="button" aria-label="Servicio anterior"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <button class="svc__arr" id="svcNext" type="button" aria-label="Servicio siguiente"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+      </div>
+    </div>
+  </div>
+  <div class="svc rv" id="svc" tabindex="0" role="region" aria-label="Servicios, desliza para ver más"></div>
+  <div class="wrap">
+    <div class="svc__bar" aria-hidden="true"><i id="svcBar"></i></div>
+    <p class="svc__hint">Desliza para ver todos los servicios →</p>
   </div>
 </section>
 
@@ -622,7 +658,39 @@ const svcs = [
   ['nutri', 'Nutrición y comportamiento', 'Dieta adecuada y ayuda con miedos, ladridos o arañazos.'],
   ['pelu', 'Peluquería', 'Baño y corte con el mismo cuidado que en la consulta.']
 ];
-$('#svc').innerHTML = svcs.map(([i, t, d]) => `<article class="rv"><svg viewBox="0 0 40 40" aria-hidden="true">${svcIco[i]}</svg><h3>${t}</h3><p>${d}</p></article>`).join('');
+const svcEl = $('#svc');
+svcEl.innerHTML = svcs.map(([i, t, d], k) => `<article><span class="n">${String(k + 1).padStart(2, '0')}</span><span class="ico"><svg viewBox="0 0 40 40" aria-hidden="true">${svcIco[i]}</svg></span><h3>${t}</h3><p>${d}</p></article>`).join('');
+(() => {
+  const cards = [...svcEl.children], N = cards.length, prev = $('#svcPrev'), next = $('#svcNext'), bar = $('#svcBar'), count = $('#svcCount');
+  const step = () => cards[1].offsetLeft - cards[0].offsetLeft;
+  const sync = () => {
+    const max = svcEl.scrollWidth - svcEl.clientWidth, x = svcEl.scrollLeft;
+    const idx = Math.min(N - 1, Math.round(x / step()));
+    const vis = svcEl.clientWidth / svcEl.scrollWidth;
+    bar.style.width = (vis * 100) + '%';
+    bar.style.transform = `translateX(${max > 0 ? (x / max) * (1 / vis - 1) * 100 : 0}%)`;
+    count.textContent = `${String(max - x < 4 ? N : idx + 1).padStart(2, '0')} / ${String(N).padStart(2, '0')}`;
+    prev.disabled = x < 4; next.disabled = max - x < 4;
+  };
+  const go = d => svcEl.scrollBy({ left: d * step(), behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  prev.addEventListener('click', () => go(-1));
+  next.addEventListener('click', () => go(1));
+  svcEl.addEventListener('keydown', e => { if (e.key === 'ArrowRight') { e.preventDefault(); go(1); } if (e.key === 'ArrowLeft') { e.preventDefault(); go(-1); } });
+  svcEl.addEventListener('scroll', () => requestAnimationFrame(sync), { passive: true });
+  addEventListener('resize', sync);
+  // arrastrar con el ratón (en táctil ya desliza solo)
+  let down = false, sx = 0, sl = 0, moved = 0;
+  svcEl.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse') return; down = true; moved = 0; sx = e.clientX; sl = svcEl.scrollLeft; });
+  addEventListener('pointermove', e => { if (!down) return; const dx = e.clientX - sx; moved = Math.max(moved, Math.abs(dx)); if (moved > 4) svcEl.classList.add('drag'); svcEl.scrollLeft = sl - dx; });
+  addEventListener('pointerup', () => {
+    if (!down) return; down = false;
+    if (!svcEl.classList.contains('drag')) return;
+    const from = svcEl.scrollLeft; svcEl.classList.remove('drag');
+    svcEl.scrollLeft = from; // deja que el snap coloque la tarjeta
+  });
+  // la rueda vertical no se secuestra: solo el desplazamiento horizontal del trackpad mueve la barra
+  sync();
+})();
 
 /* ---------- opiniones (de ejemplo: sustituir por reseñas reales de Google, con permiso) ---------- */
 const revs = [
