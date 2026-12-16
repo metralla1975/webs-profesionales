@@ -205,3 +205,54 @@ Photorealistic square photo. A green budgerigar perched on the finger of the vet
 ```
 Photorealistic square photo. A bearded dragon resting calmly on the gloved palm of the veterinarian in navy blue scrubs. Background: soft pale blue wall (#E6EEFA), slightly out of focus. Soft daylight, detailed scales, friendly and unthreatening, no text.
 ```
+
+---
+
+## Fotos de servicios (S1–S9) · vertical 4:5 · archivo `assets/svc-<nombre>.webp`
+Van de fondo en cada tarjeta del carrusel, con el texto encima en la parte de abajo: **el protagonista arriba y en el centro, la parte de abajo más tranquila**.
+Para no repetir a la veterinaria de las etapas, aquí mandan los animales, las manos y el equipo, con pocas caras. Misma luz y la misma clínica (paredes blancas cálidas, detalles azul cobalto, madera clara, pijamas azul marino).
+
+**S1 · `svc-consulta`**
+```
+Photorealistic vertical photo, 4:5. Close-up of a calm golden retriever sitting on a stainless exam table while a veterinarian's hands in navy blue scrub sleeves listen to its chest with a stethoscope; the dog looks at the camera. Warm white clinic wall with a subtle cobalt blue stripe, light wood, soft window light. Subject in the upper two thirds, calm darker lower third. No text.
+```
+
+**S2 · `svc-vacunas`**
+```
+Photorealistic vertical photo, 4:5. A relaxed tabby kitten on a soft cream towel while a veterinarian's gloved hand gently gives a quick vaccine at the scruff of the neck; the kitten is calm, no distress, no needle close-up. Warm white clinic, subtle cobalt blue details, soft daylight, tender and reassuring. Subject in the upper two thirds, calm lower third. No text.
+```
+
+**S3 · `svc-cirugia`**
+```
+Photorealistic vertical photo, 4:5. A clean, modern veterinary operating room: surgical lamp, anesthesia monitor showing calm vital signs, sterile instruments neatly arranged on a tray, a veterinary surgeon in navy blue scrubs, cap and mask seen from behind adjusting the lamp. No animal visible, no blood. Cool clean light with warm accents, cobalt blue details. Calm darker lower third. No text.
+```
+
+**S4 · `svc-imagen`**
+```
+Photorealistic vertical photo, 4:5. A veterinarian in navy blue scrubs (seen from the side, face partly turned away) pointing at a digital X-ray of a dog's chest on a large monitor; a calm dog sits beside the desk looking up. Modern clinic, warm white walls, cobalt blue details, soft light from the screen. Subject in the upper two thirds, calm lower third. No text.
+```
+
+**S5 · `svc-lab`**
+```
+Photorealistic vertical photo, 4:5. Close-up of gloved hands in navy blue sleeves placing a small blood sample tube into a compact veterinary blood analyzer on a clean white lab counter; a microscope and labelled sample tubes softly out of focus. Bright clean light, cobalt blue details, precise and reassuring. Calm lower third. No text.
+```
+
+**S6 · `svc-dientes`**
+```
+Photorealistic vertical photo, 4:5. A happy small dog (cavalier king charles spaniel) on an exam table while a veterinarian's gloved hand shows a pet toothbrush near its mouth, dental chews in a small bowl beside it; the dog looks curious and relaxed. Warm white clinic, cobalt blue details, soft daylight. Subject in the upper two thirds, calm lower third. No text.
+```
+
+**S7 · `svc-chip`**
+```
+Photorealistic vertical photo, 4:5. Top-down view of a blue European pet passport booklet, a handheld microchip reader showing a number, and a puppy's paw resting next to them on a light wooden counter; an owner's hand holds the passport. Soft natural light, warm and tidy, cobalt blue accents. Calm lower third. No text, the passport cover has no readable writing.
+```
+
+**S8 · `svc-nutri`**
+```
+Photorealistic vertical photo, 4:5. A medium-sized mixed-breed dog standing on a veterinary floor scale, looking up happily at a veterinarian in navy blue scrubs (only hands and torso visible) who offers a treat; a measuring cup of dry food on a stool beside. Warm white clinic, light wood, cobalt blue details, soft daylight. Subject in the upper two thirds, calm lower third. No text.
+```
+
+**S9 · `svc-pelu`**
+```
+Photorealistic vertical photo, 4:5. A freshly bathed fluffy white bichon on a grooming table being gently blow-dried by a groomer wearing a navy blue apron (hands and apron visible, face out of frame); the dog looks content, fur fluffy. Bright grooming room with warm white tiles and cobalt blue details, soft light. Subject in the upper two thirds, calm lower third. No text.
+```
