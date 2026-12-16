@@ -142,3 +142,18 @@ sage-green background, soft daylight, detailed scales, friendly and unthreatenin
 | I2 | `clinica.webp` | La clínica por dentro |
 | I3–I7 | `etapa-cachorro`, `etapa-joven`, `etapa-adulto`, `etapa-dental`, `etapa-senior` | Cuidados para cada edad |
 | I8–I11 | `exo-conejo`, `exo-huron`, `exo-ave`, `exo-reptil` | Exóticos |
+
+---
+
+## Revisión con el logo real (estrella andalusí + cruz, azules)
+
+**Dirección de arte:** cal blanca, azul cobalto y madera natural, con luz cálida de tarde. Los toques de Córdoba (patio, macetas azules, azulejo)
+van sutiles, nunca de postal. Pijamas clínicos **azul marino**, no verde azulado. Sin texto en las imágenes.
+
+**Frase que se añade a los prompts I2–I11 para rehacerlos con la marca:**
+> The veterinarian wears navy blue scrubs (#0A1E5E). Clinic walls in warm white with subtle cobalt blue accents (#0B35B0); light natural wood cabinets. Warm soft daylight.
+
+### H2 · Hero nuevo, la sala con vista a un patio cordobés (opcional, sustituye a la sala actual)
+```
+Wide photorealistic interior photograph, 16:9, maximum resolution (4K). A bright, warm Andalusian living room with whitewashed walls. On the LEFT third, a happy golden retriever lies on a deep cobalt-navy velvet armchair with rounded arms and short tapered wooden legs with brass tips, facing the camera; round cream wool rug on a light oak floor. On the RIGHT, a large floor-to-ceiling window with thin black frames opens onto a sunny Córdoba patio: whitewashed walls covered with cobalt-blue flower pots and red geraniums. Behind the armchair, a plain smooth warm off-white wall with lots of empty space (no paintings, no shelves, no lamps). One potted olive tree near the window. Camera at seat height, straight-on, 35mm, everything in focus, soft golden afternoon light. Calm, premium editorial style. No text, no logos.
+```
