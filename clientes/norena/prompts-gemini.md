@@ -157,3 +157,51 @@ van sutiles, nunca de postal. Pijamas clínicos **azul marino**, no verde azulad
 ```
 Wide photorealistic interior photograph, 16:9, maximum resolution (4K). A bright, warm Andalusian living room with whitewashed walls. On the LEFT third, a happy golden retriever lies on a deep cobalt-navy velvet armchair with rounded arms and short tapered wooden legs with brass tips, facing the camera; round cream wool rug on a light oak floor. On the RIGHT, a large floor-to-ceiling window with thin black frames opens onto a sunny Córdoba patio: whitewashed walls covered with cobalt-blue flower pots and red geraniums. Behind the armchair, a plain smooth warm off-white wall with lots of empty space (no paintings, no shelves, no lamps). One potted olive tree near the window. Camera at seat height, straight-on, 35mm, everything in focus, soft golden afternoon light. Calm, premium editorial style. No text, no logos.
 ```
+
+### Versión azul de las 9 fotos (mismos nombres de archivo)
+Todas en el mismo chat de Gemini, para que la veterinaria sea la misma persona en todas.
+
+**I3 · `etapa-cachorro` (4:3)**
+```
+Photorealistic photo, 4:3. A friendly female veterinarian in her 30s with dark hair in a low ponytail, wearing navy blue scrubs (#0A1E5E) and a stethoscope, gently holding an 8-week-old beagle puppy on a clean exam table during its first check-up. Bright modern consultation room: warm white walls with a subtle cobalt blue accent stripe (#0B35B0), light natural wood cabinets, soft window daylight. Warm and reassuring, shallow depth of field, natural skin tones, no text.
+```
+
+**I4 · `etapa-joven` (4:3)**
+```
+Photorealistic photo, 4:3. The same veterinarian in navy blue scrubs scanning the microchip of a calm 6-month-old mixed-breed dog sitting on an exam table, with a handheld reader; the owner's hand rests on the dog's back. Modern clinic with warm white walls, light wood cabinets and subtle cobalt blue details, soft daylight, warm and caring mood, no text.
+```
+
+**I5 · `etapa-adulto` (4:3)**
+```
+Photorealistic photo, 4:3. The same veterinarian in navy blue scrubs examining a relaxed adult tabby cat with a stethoscope; the cat sits on a soft light-grey towel on the exam table. Calm consultation room with warm white walls, light wood and subtle cobalt blue accents, gentle window light, shallow depth of field, no text.
+```
+
+**I6 · `etapa-dental` (4:3)**
+```
+Photorealistic photo, 4:3. The same veterinarian in navy blue scrubs and blue nitrile gloves gently checking the teeth of a calm golden retriever, lifting its lip with one hand and holding a small dental mirror. Bright clinical room with warm white walls, light wood tones and subtle cobalt blue details, soft light, close-up but friendly, the dog looks relaxed, no text.
+```
+
+**I7 · `etapa-senior` (4:3)**
+```
+Photorealistic photo, 4:3. An elderly grey-muzzled black labrador lying on a soft cream blanket on the clinic floor; the same veterinarian in navy blue scrubs kneels beside it, stroking its head and smiling. Warm afternoon light, warm white walls with subtle cobalt blue accents, light wood, tender and calm, no text.
+```
+
+**I8 · `exo-conejo` (1:1)**
+```
+Photorealistic square photo. A fluffy lop-eared rabbit sitting on a soft cream towel on a veterinary exam table; the veterinarian in navy blue scrubs gently checks its ear with a gloved hand. Background: soft pale blue wall (#E6EEFA), slightly out of focus. Soft daylight, cute and calm, no text.
+```
+
+**I9 · `exo-huron` (1:1)**
+```
+Photorealistic square photo. A curious ferret held gently in the hands of the veterinarian in navy blue scrubs, looking at the camera. Background: soft pale blue wall (#E6EEFA), slightly out of focus. Soft daylight, playful and friendly, no text.
+```
+
+**I10 · `exo-ave` (1:1)**
+```
+Photorealistic square photo. A green budgerigar perched on the finger of the veterinarian in navy blue scrubs in a bright clinic. Background: soft pale blue wall (#E6EEFA), slightly out of focus. Soft light, sharp feather detail, friendly, no text.
+```
+
+**I11 · `exo-reptil` (1:1)**
+```
+Photorealistic square photo. A bearded dragon resting calmly on the gloved palm of the veterinarian in navy blue scrubs. Background: soft pale blue wall (#E6EEFA), slightly out of focus. Soft daylight, detailed scales, friendly and unthreatening, no text.
+```
