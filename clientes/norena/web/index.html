@@ -75,6 +75,7 @@ p{margin:0}
 .sc--d video{position:absolute;left:0;top:0;width:100%;height:200%;display:block;opacity:0;transition:opacity .6s ease;pointer-events:none}
 .sc--d canvas{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity .6s ease}
 .frame.vid .sc--d video,.frame.vid .sc--d canvas{opacity:1}
+.sc--bg.sc--d canvas{z-index:1}
 .frame.vid .sc--fg.sc--d img{opacity:0;transition:opacity .6s ease}
 .sc--m{display:none}
 .sc--fg.sc--m .olivo{left:54.398%;top:30.295%;width:41.667%;height:51.302%}
@@ -1002,8 +1003,8 @@ $$('.rv').forEach(el => reduce ? el.classList.add('in') : io.observe(el));
 }
 
 /* Vídeo del hero (solo ordenador). sala.mp4 lleva arriba la imagen y abajo la silueta
-   (sillón, perro y olivo): el vídeo, visible, es el fondo (mostrando solo la mitad de arriba) y un canvas recorta esa silueta, fotograma
-   a fotograma, por delante de las letras. El vídeo tiene que verse: si estuviera oculto, Chrome lo pausaría. */
+   (sillón, perro y olivo): un canvas pinta el fondo y otro recorta esa silueta, fotograma
+   a fotograma, por delante de las letras. Los dos se pintan a la vez desde el mismo fotograma. El vídeo sigue visible debajo: si estuviera oculto, Chrome lo pausaría. */
 (() => {
   const fr = document.getElementById('heroFrame');
   if (!fr || matchMedia('(prefers-reduced-motion: reduce)').matches || innerWidth <= 760 || navigator.connection?.saveData) return;
@@ -1013,8 +1014,12 @@ $$('.rv').forEach(el => reduce ? el.classList.add('in') : io.observe(el));
   v.src = v.canPlayType('video/mp4; codecs="avc1.640028"') ? 'assets/sala.mp4' : 'assets/sala.webm';
   const W = 1280, H = 720;
   const c = document.createElement('canvas'); c.width = W; c.height = H; c.setAttribute('aria-hidden', 'true');
-  bg.append(v); fg.insertBefore(c, fg.firstChild);
-  let draw;
+  // fondo: otro canvas encima del vídeo, pintado en el mismo instante que el recorte (si no, la cola se vería doble)
+  const b = document.createElement('canvas'); b.width = W; b.height = H; b.setAttribute('aria-hidden', 'true');
+  const bx = b.getContext('2d', { alpha: false });
+  bg.append(v, b); fg.insertBefore(c, fg.firstChild);
+  let drawFg;
+  const draw = () => { if (v.readyState < 2) return; bx.drawImage(v, 0, 0, W, H, 0, 0, W, H); drawFg(); };
   // Recorte en la tarjeta gráfica (WebGL): mitad de arriba = color, mitad de abajo = silueta → transparencia.
   const gl = c.getContext('webgl', { premultipliedAlpha: true, alpha: true, antialias: false });
   if (gl) {
@@ -1031,13 +1036,13 @@ $$('.rv').forEach(el => reduce ? el.classList.add('in') : io.observe(el));
     [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T].forEach(k => gl.texParameteri(gl.TEXTURE_2D, k, gl.CLAMP_TO_EDGE));
     [gl.TEXTURE_MIN_FILTER, gl.TEXTURE_MAG_FILTER].forEach(k => gl.texParameteri(gl.TEXTURE_2D, k, gl.LINEAR));
     gl.viewport(0, 0, W, H); gl.clearColor(0, 0, 0, 0);
-    draw = () => { if (v.readyState < 2) return; gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, v); gl.clear(gl.COLOR_BUFFER_BIT); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); };
+    drawFg = () => { gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, v); gl.clear(gl.COLOR_BUFFER_BIT); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); };
   } else {
     // sin WebGL: mismo recorte en 2D, solo en la zona del sillón, el perro y el olivo
     const R = [80, 120, 880, 600], x = c.getContext('2d', { willReadFrequently: true });
     const t = document.createElement('canvas'); t.width = R[2]; t.height = R[3];
     const tx = t.getContext('2d', { willReadFrequently: true });
-    draw = () => {
+    drawFg = () => {
       x.drawImage(v, R[0], R[1], R[2], R[3], R[0], R[1], R[2], R[3]);
       tx.drawImage(v, R[0], R[1] + H, R[2], R[3], 0, 0, R[2], R[3]);
       const img = x.getImageData(R[0], R[1], R[2], R[3]), m = tx.getImageData(0, 0, R[2], R[3]).data, d = img.data;
