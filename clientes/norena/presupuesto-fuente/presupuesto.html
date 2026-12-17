@@ -46,14 +46,14 @@ p{margin:0 0 3mm}
 table{width:100%;border-collapse:collapse;margin-top:3mm}
 th{font:600 8pt Figtree;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);text-align:left;padding:0 0 2.5mm;border-bottom:1.5px solid var(--pet)}
 th:last-child,td:last-child{text-align:right;white-space:nowrap}
-td{padding:2.5mm 0;border-bottom:1px solid var(--line);vertical-align:top}
+td{padding:2.1mm 0;border-bottom:1px solid var(--line);vertical-align:top}
 td b{font-family:Outfit;font-size:11pt;color:var(--pet);display:block}
 td span{font-size:8.9pt;color:var(--mute);display:block;margin-top:.6mm;padding-right:8mm}
 td.n{font-family:Outfit;color:var(--medio);font-weight:600;width:9mm}
 td.p{font-family:Outfit;font-weight:600;font-size:11pt}
-.tot{margin-left:auto;width:80mm;margin-top:2mm}
-.tot div{display:flex;justify-content:space-between;padding:1.2mm 0;font-size:10.5pt}
-.tot .big{margin-top:2mm;padding:4mm 5mm;background:var(--pet);color:#fff;border-radius:3mm;font-family:Outfit;font-size:14pt;font-weight:700}
+.tot{margin-left:auto;width:92mm;margin-top:2mm}
+.tot div{display:flex;justify-content:space-between;padding:.8mm 0;font-size:10.5pt}
+.tot .dto{color:#1F7A4D;font-weight:600}.tot .dto span:last-child{font-family:Outfit}.tot .big{margin-top:1.5mm;padding:3.2mm 5mm;background:var(--pet);color:#fff;border-radius:3mm;font-family:Outfit;font-size:14pt;font-weight:700}
 .tot .big span:last-child{color:var(--sun)}
 .note{font-size:8.8pt;color:var(--mute);margin-top:3mm}
 .xtra{display:grid;grid-template-columns:repeat(3,1fr);gap:4mm;margin-top:3mm}.xtra div{background:var(--hielo);border-radius:3mm;padding:3.5mm 4mm}.xtra b{display:block;font-family:Outfit;color:var(--pet);font-size:10pt;line-height:1.25}.xtra span{display:block;font-size:8.6pt;color:var(--mute);margin-top:1mm}.xtra em{display:block;font-style:normal;font-family:Outfit;font-weight:700;color:var(--medio);margin-top:1.5mm}.opt td b{font-size:10.5pt}
@@ -90,7 +90,7 @@ td.p{font-family:Outfit;font-weight:600;font-size:11pt}
     <div><small>Cliente</small><b>Clínica Veterinaria Noreña</b></div>
     <div><small>Dominio</small><b>cvnorena.es</b></div>
     <div><small>Plazo</small><b>2 semanas</b></div>
-    <div><small>Inversión</small><b>2.000 € + IVA</b></div>
+    <div><small>Inversión · <s>2.000 €</s></small><b>1.400 € + IVA</b></div>
   </div>
 </div></section>
 
@@ -139,12 +139,14 @@ td.p{font-family:Outfit;font-weight:600;font-size:11pt}
     </tbody>
   </table>
   <div class="tot">
-    <div><span>Base imponible</span><span>2.000,00 €</span></div>
-    <div><span>IVA (21 %)</span><span>420,00 €</span></div>
-    <div class="big"><span>Total</span><span>2.420,00 €</span></div>
+    <div><span>Subtotal</span><span>2.000,00 €</span></div>
+    <div class="dto"><span>Descuento de lanzamiento (−30 %)</span><span>−600,00 €</span></div>
+    <div><span>Base imponible</span><span>1.400,00 €</span></div>
+    <div><span>IVA (21 %)</span><span>294,00 €</span></div>
+    <div class="big"><span>Total</span><span>1.694,00 €</span></div>
   </div>
 
-  <h2 style="font-size:13pt;margin-top:5mm"><small>Opcional</small>Extras</h2>
+  <h2 style="font-size:13pt;margin-top:3mm"><small>Opcional</small>Extras</h2>
   <div class="xtra">
     <div><b>Vídeo en la portada del móvil</b><span>El mismo efecto, en vertical.</span><em>80 €</em></div>
     <div><b>Versión en inglés</b><span>Traducción y selector de idioma.</span><em>250 €</em></div>
@@ -161,7 +163,7 @@ td.p{font-family:Outfit;font-weight:600;font-size:11pt}
     <div><p style="margin:0">Para que no tengáis que preocuparos de nada después de publicarla:</p>
       <ul><li>Alojamiento de la web</li><li>Copias de seguridad</li><li>Certificado https renovado</li><li>Hasta 1 hora de cambios al mes</li><li>Horarios y avisos actualizados</li><li>Reseñas de Google al día</li><li>Informe mensual de visitas</li><li>Sin permanencia</li></ul>
     </div>
-    <div class="price"><b>45 €</b><small>al mes + IVA</small></div>
+    <div class="price"><b>35 €</b><small>al mes + IVA</small></div>
   </div>
 
   <h2 style="margin-top:9mm"><small>Calendario</small>Cómo trabajamos</h2>
@@ -176,6 +178,7 @@ td.p{font-family:Outfit;font-weight:600;font-size:11pt}
   <h2 style="font-size:13pt"><small>Letra pequeña, sin sorpresas</small>Condiciones</h2>
   <div class="cond">
     <p><b>Validez.</b> Este presupuesto es válido durante 30 días desde su fecha.</p>
+    <p><b>Descuento de lanzamiento.</b> A cambio del 30 % de descuento, la clínica autoriza a mostrar la web como trabajo realizado y a publicar su opinión sobre el servicio.</p>
     <p><b>Pago.</b> 50 % al aceptar el presupuesto y 50 % el día de la publicación, por transferencia.</p>
     <p><b>Plazo.</b> Unas 2 semanas desde que recibimos el material. Si el material se retrasa, el plazo se ajusta.</p>
     <p><b>Qué necesitamos de vosotros.</b> Confirmar horarios, servicios y teléfonos; permiso para mostrar vuestras reseñas; y los accesos al dominio y al alojamiento actual (o el contacto de quien os lo gestiona).</p>
