@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+@page{size:A4;margin:0}
+*{box-sizing:border-box}
+:root{--pet:#0A1E5E;--azul:#0B35B0;--medio:#2A6AD0;--cielo:#9DBFEA;--hielo:#E6EEFA;--paper:#FBF9F4;--sun:#F0AE2E;--ink:#0E1838;--mute:#57617A;--line:rgba(14,24,56,.12)}
+html,body{margin:0;font-family:Figtree,sans-serif;color:var(--ink);font-size:10.5pt;line-height:1.5;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+h1,h2,h3{font-family:Outfit,sans-serif;margin:0;letter-spacing:-.01em}
+.page{width:210mm;height:297mm;position:relative;overflow:hidden;page-break-after:always;background:#fff}
+.page:last-child{page-break-after:auto}
+.pad{padding:16mm 17mm}
+.ph{background:#FFF3C4;border-bottom:1px dashed #D9A400;padding:0 3px;border-radius:2px}
+/* portada */
+.cover{background:var(--pet);color:#fff}
+.cover::before{content:"";position:absolute;inset:0;opacity:.06;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cg fill='%23fff'%3E%3Crect x='12' y='12' width='16' height='16'/%3E%3Crect x='12' y='12' width='16' height='16' transform='rotate(45 20 20)'/%3E%3C/g%3E%3C/svg%3E") 0 0/15mm 15mm}
+.cover .pad{position:relative;height:100%;display:flex;flex-direction:column}
+.from{display:flex;justify-content:space-between;align-items:flex-start;font-size:9.5pt;color:var(--cielo)}
+.from b{display:block;color:#fff;font-family:Outfit;font-size:13pt;letter-spacing:.02em}
+.from .ph{color:var(--ink)}
+.kick{margin-top:22mm;font:600 9pt Outfit;letter-spacing:.3em;text-transform:uppercase;color:var(--sun)}
+.cover h1{font-size:40pt;line-height:1.02;margin-top:5mm;font-weight:800}
+.cover h1 span{color:var(--cielo)}
+.cover .sub{margin-top:6mm;font-size:12pt;color:#C9D8F2;max-width:150mm}
+.shot{margin-top:11mm;border-radius:5mm;overflow:hidden;box-shadow:0 18px 40px -16px rgba(0,0,0,.7);border:1.2mm solid rgba(255,255,255,.08)}
+.shot img{display:block;width:100%}
+.meta{margin-top:auto;display:grid;grid-template-columns:repeat(4,1fr);gap:5mm;border-top:1px solid rgba(255,255,255,.18);padding-top:6mm}
+.meta small{display:block;font-size:8pt;letter-spacing:.14em;text-transform:uppercase;color:var(--cielo)}
+.meta b{font-family:Outfit;font-size:11.5pt}
+/* interior */
+.top{display:flex;justify-content:space-between;align-items:center;font-size:8.5pt;color:var(--mute);border-bottom:1px solid var(--line);padding-bottom:4mm;margin-bottom:7mm}
+.top b{color:var(--pet);font-family:Outfit}
+h2{font-size:19pt;color:var(--pet);margin-bottom:3mm}
+h2 small{display:block;font:600 8.5pt Figtree;letter-spacing:.22em;text-transform:uppercase;color:var(--medio);margin-bottom:1.5mm}
+p{margin:0 0 3mm}
+.lead{font-size:11.5pt;color:#2b3554}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:6mm;margin:5mm 0 7mm}
+.box{background:var(--hielo);border-radius:4mm;padding:5mm 6mm}
+.box h3{font-size:11.5pt;color:var(--pet);margin-bottom:2mm}
+.box ul{margin:0;padding-left:4.5mm}
+.box li{margin:.8mm 0}
+.thumbs{display:grid;grid-template-columns:1fr 1fr;gap:5mm;margin:2mm 0 0}
+.thumbs figure{margin:0}
+.thumbs img{width:100%;border-radius:3mm;display:block;border:1px solid var(--line)}
+.thumbs figcaption{font-size:8.5pt;color:var(--mute);margin-top:1.5mm}
+table{width:100%;border-collapse:collapse;margin-top:3mm}
+th{font:600 8pt Figtree;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);text-align:left;padding:0 0 2.5mm;border-bottom:1.5px solid var(--pet)}
+th:last-child,td:last-child{text-align:right;white-space:nowrap}
+td{padding:2.5mm 0;border-bottom:1px solid var(--line);vertical-align:top}
+td b{font-family:Outfit;font-size:11pt;color:var(--pet);display:block}
+td span{font-size:8.9pt;color:var(--mute);display:block;margin-top:.6mm;padding-right:8mm}
+td.n{font-family:Outfit;color:var(--medio);font-weight:600;width:9mm}
+td.p{font-family:Outfit;font-weight:600;font-size:11pt}
+.tot{margin-left:auto;width:80mm;margin-top:2mm}
+.tot div{display:flex;justify-content:space-between;padding:1.2mm 0;font-size:10.5pt}
+.tot .big{margin-top:2mm;padding:4mm 5mm;background:var(--pet);color:#fff;border-radius:3mm;font-family:Outfit;font-size:14pt;font-weight:700}
+.tot .big span:last-child{color:var(--sun)}
+.note{font-size:8.8pt;color:var(--mute);margin-top:3mm}
+.xtra{display:grid;grid-template-columns:repeat(3,1fr);gap:4mm;margin-top:3mm}.xtra div{background:var(--hielo);border-radius:3mm;padding:3.5mm 4mm}.xtra b{display:block;font-family:Outfit;color:var(--pet);font-size:10pt;line-height:1.25}.xtra span{display:block;font-size:8.6pt;color:var(--mute);margin-top:1mm}.xtra em{display:block;font-style:normal;font-family:Outfit;font-weight:700;color:var(--medio);margin-top:1.5mm}.opt td b{font-size:10.5pt}
+.maint{display:grid;grid-template-columns:1fr 52mm;gap:6mm;align-items:center;background:var(--paper);border:1px solid var(--line);border-radius:4mm;padding:6mm;margin-top:6mm}
+.maint .price{text-align:center;background:#fff;border-radius:3mm;padding:5mm;border:1px solid var(--line)}
+.maint .price b{display:block;font:800 26pt/1 Outfit;color:var(--pet)}
+.maint .price small{color:var(--mute);font-size:8.5pt}
+.maint ul{margin:2mm 0 0;padding-left:4.5mm;columns:2;column-gap:7mm}
+.maint li{margin:.6mm 0;font-size:9.6pt;break-inside:avoid}
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:3mm;margin:4mm 0 7mm}
+.steps div{border-top:2.5px solid var(--medio);padding-top:2.5mm;font-size:9pt}
+.steps b{display:block;font-family:Outfit;color:var(--pet);font-size:10pt}
+.steps em{font-style:normal;color:var(--medio);font-weight:600;font-size:8.5pt}
+.cond{columns:2;column-gap:8mm;font-size:9.2pt}
+.cond p{break-inside:avoid;margin-bottom:2.6mm}
+.cond b{color:var(--pet)}
+.sign{display:grid;grid-template-columns:1fr 1fr;gap:10mm;margin-top:9mm}
+.sign div{border-top:1px solid var(--ink);padding-top:2mm;font-size:9pt;color:var(--mute);height:30mm}
+.sign b{color:var(--ink);display:block}
+.foot{position:absolute;left:17mm;right:17mm;bottom:10mm;display:flex;justify-content:space-between;font-size:8pt;color:var(--mute)}
+</style></head><body>
+
+<!-- PORTADA -->
+<section class="page cover"><div class="pad">
+  <div class="from">
+    <div><b><span class="ph">[Tu nombre o estudio]</span></b><span class="ph">[Tu teléfono]</span> · <span class="ph">[Tu email]</span></div>
+    <div style="text-align:right">Presupuesto <b style="display:inline;font-size:11pt">NOR-2026-01</b><br>Córdoba, 17 de diciembre de 2026</div>
+  </div>
+  <p class="kick">Propuesta de nueva web</p>
+  <h1>Clínica Veterinaria<br><span>Noreña</span></h1>
+  <p class="sub">Una web a medida, pensada para el móvil, que convierte visitas en llamadas y citas, y que transmite la cercanía y la confianza que ya os reconocen vuestros clientes.</p>
+  <div class="shot"><img src="hero.jpg" alt=""></div>
+  <div class="meta">
+    <div><small>Cliente</small><b>Clínica Veterinaria Noreña</b></div>
+    <div><small>Dominio</small><b>cvnorena.es</b></div>
+    <div><small>Plazo</small><b>2 semanas</b></div>
+    <div><small>Inversión</small><b>2.000 € + IVA</b></div>
+  </div>
+</div></section>
+
+<!-- PÁGINA 2: PROPUESTA -->
+<section class="page"><div class="pad">
+  <div class="top"><b>Clínica Veterinaria Noreña · Nueva web</b><span>Presupuesto NOR-2026-01</span></div>
+  <h2><small>La propuesta</small>Vuestra clínica, tal y como es</h2>
+  <p class="lead">Ya tenéis una web, pero hoy la mayoría de vuestros clientes os buscan desde el móvil y deciden en segundos. La nueva web está diseñada a partir de vuestro logo —la estrella andaluza con la cruz— y del azul de vuestra marca, con detalles de azulejo cordobés, para que sea reconocible y diferente al resto de clínicas.</p>
+  <div class="two">
+    <div class="box"><h3>Qué consigue</h3><ul>
+      <li>Llamar o pedir cita en un toque, desde cualquier sección.</li>
+      <li>Saber al momento si estáis abiertos y qué hacer en una urgencia.</li>
+      <li>Vuestras reseñas de Google (4,9★) bien visibles.</li>
+      <li>Destacar lo que os diferencia: exóticos, laboratorio propio, radiología y peluquería.</li>
+      <li>Aparecer mejor en Google cuando buscan «veterinario en Córdoba».</li>
+    </ul></div>
+    <div class="box"><h3>Qué incluye la web</h3><ul>
+      <li>Portada con vídeo y vuestro nombre en grande.</li>
+      <li>Calendario de salud por etapas: perro, gato y exótico.</li>
+      <li>Recorrido por la clínica y especialidades.</li>
+      <li>9 servicios con foto, opiniones, horario, mapa y contacto.</li>
+      <li>Adaptada a móvil, tablet y ordenador.</li>
+    </ul></div>
+  </div>
+  <div class="thumbs">
+    <figure><img src="svc.jpg" alt=""><figcaption>Servicios con fotografía de cada especialidad.</figcaption></figure>
+    <figure><img src="rev.jpg" alt=""><figcaption>Opiniones de vuestros clientes, que pasan al hacer scroll.</figcaption></figure>
+  </div>
+  <p class="note">Las imágenes corresponden a la propuesta de diseño que os hemos enseñado. Las reseñas y algunos datos son de ejemplo y se sustituirán por los reales.</p>
+  <div class="foot"><span class="ph">[Tu nombre o estudio]</span><span>2 / 4</span></div>
+</div></section>
+
+<!-- PÁGINA 3: PRECIO -->
+<section class="page"><div class="pad">
+  <div class="top"><b>Clínica Veterinaria Noreña · Nueva web</b><span>Presupuesto NOR-2026-01</span></div>
+  <h2><small>Inversión</small>Detalle del presupuesto</h2>
+  <table>
+    <thead><tr><th></th><th>Concepto</th><th>Importe (sin IVA)</th></tr></thead>
+    <tbody>
+      <tr><td class="n">01</td><td><b>Diseño a medida</b><span>Estilo visual a partir de vuestro logo y colores, tipografías, iconos y patrón de azulejo. Diseño de todas las secciones en móvil y ordenador.</span></td><td class="p">600 €</td></tr>
+      <tr><td class="n">02</td><td><b>Desarrollo de la web</b><span>Maquetación adaptada a todos los dispositivos, animaciones, carrusel de servicios, calendario de salud, horario en directo con aviso de urgencias, mapa, botón de WhatsApp y formulario de cita.</span></td><td class="p">700 €</td></tr>
+      <tr><td class="n">03</td><td><b>Portada animada con vídeo</b><span>Vídeo del perro en el sillón por delante del nombre de la clínica, pantalla de carga con vuestra estrella y versión optimizada para móvil.</span></td><td class="p">250 €</td></tr>
+      <tr><td class="n">04</td><td><b>Imágenes</b><span>18 imágenes y vídeo creados a medida (servicios, etapas, exóticos y clínica) con vuestro uniforme y colores.</span></td><td class="p">150 €</td></tr>
+      <tr><td class="n">05</td><td><b>Textos y SEO local</b><span>Redacción de textos, títulos y descripciones para Google, datos estructurados de clínica veterinaria y revisión de vuestra ficha de Google.</span></td><td class="p">150 €</td></tr>
+      <tr><td class="n">06</td><td><b>Puesta en marcha</b><span>Publicación en cvnorena.es sin perder vuestro correo, redirecciones desde la web actual, certificado de seguridad (https) y textos legales: aviso legal, privacidad y cookies.</span></td><td class="p">150 €</td></tr>
+    </tbody>
+  </table>
+  <div class="tot">
+    <div><span>Base imponible</span><span>2.000,00 €</span></div>
+    <div><span>IVA (21 %)</span><span>420,00 €</span></div>
+    <div class="big"><span>Total</span><span>2.420,00 €</span></div>
+  </div>
+
+  <h2 style="font-size:13pt;margin-top:5mm"><small>Opcional</small>Extras</h2>
+  <div class="xtra">
+    <div><b>Vídeo en la portada del móvil</b><span>El mismo efecto, en vertical.</span><em>80 €</em></div>
+    <div><b>Versión en inglés</b><span>Traducción y selector de idioma.</span><em>250 €</em></div>
+    <div><b>Sesión de fotos en la clínica</b><span>Media jornada: instalaciones y equipo.</span><em>desde 200 €</em></div>
+  </div>
+  <div class="foot"><span class="ph">[Tu nombre o estudio]</span><span>3 / 4</span></div>
+</div></section>
+
+<!-- PÁGINA 4: MANTENIMIENTO, PLAZOS Y CONDICIONES -->
+<section class="page"><div class="pad">
+  <div class="top"><b>Clínica Veterinaria Noreña · Nueva web</b><span>Presupuesto NOR-2026-01</span></div>
+  <h2><small>Opcional</small>Mantenimiento mensual</h2>
+  <div class="maint">
+    <div><p style="margin:0">Para que no tengáis que preocuparos de nada después de publicarla:</p>
+      <ul><li>Alojamiento de la web</li><li>Copias de seguridad</li><li>Certificado https renovado</li><li>Hasta 1 hora de cambios al mes</li><li>Horarios y avisos actualizados</li><li>Reseñas de Google al día</li><li>Informe mensual de visitas</li><li>Sin permanencia</li></ul>
+    </div>
+    <div class="price"><b>45 €</b><small>al mes + IVA</small></div>
+  </div>
+
+  <h2 style="margin-top:9mm"><small>Calendario</small>Cómo trabajamos</h2>
+  <div class="steps">
+    <div><em>Día 1</em><b>Aceptación</b>Firma y pago del 50 %.</div>
+    <div><em>Días 1–3</em><b>Material</b>Datos, horarios, reseñas y accesos.</div>
+    <div><em>Días 4–10</em><b>Ajustes</b>Versión final con vuestros datos reales.</div>
+    <div><em>Días 11–12</em><b>Revisión</b>Hasta 2 rondas de cambios.</div>
+    <div><em>Día 14</em><b>Publicación</b>En cvnorena.es y pago del 50 % final.</div>
+  </div>
+
+  <h2 style="font-size:13pt"><small>Letra pequeña, sin sorpresas</small>Condiciones</h2>
+  <div class="cond">
+    <p><b>Validez.</b> Este presupuesto es válido durante 30 días desde su fecha.</p>
+    <p><b>Pago.</b> 50 % al aceptar el presupuesto y 50 % el día de la publicación, por transferencia.</p>
+    <p><b>Plazo.</b> Unas 2 semanas desde que recibimos el material. Si el material se retrasa, el plazo se ajusta.</p>
+    <p><b>Qué necesitamos de vosotros.</b> Confirmar horarios, servicios y teléfonos; permiso para mostrar vuestras reseñas; y los accesos al dominio y al alojamiento actual (o el contacto de quien os lo gestiona).</p>
+    <p><b>Vuestra web es vuestra.</b> Tras el pago final, la web, sus textos e imágenes son de la clínica. El dominio y el correo siguen a vuestro nombre.</p>
+    <p><b>Cambios.</b> Incluye 2 rondas de revisión. Las secciones o funciones nuevas fuera de este presupuesto se presupuestan aparte.</p>
+    <p><b>Correo y Google.</b> El cambio se hace sin cortar vuestro correo actual y redirigiendo las páginas antiguas para no perder posiciones.</p>
+  </div>
+
+  <div class="sign">
+    <div><b>Clínica Veterinaria Noreña</b>Nombre, firma y fecha de aceptación</div>
+    <div><b class="ph" style="display:inline">[Tu nombre o estudio]</b><br><span class="ph">[NIF]</span> · <span class="ph">[Dirección]</span></div>
+  </div>
+  <div class="foot"><span class="ph">[Tu nombre o estudio]</span><span>4 / 4</span></div>
+</div></section>
+</body></html>
