@@ -71,6 +71,11 @@ p{margin:0}
 .sc--fg{z-index:3;pointer-events:none}
 .sc--fg .olivo{left:52.604%;top:17.989%;width:22.098%;height:66.005%}
 .sc--fg .sillon{left:10.938%;top:49.603%;width:30.804%;height:43.915%}
+.sc--bg.sc--d{overflow:hidden}
+.sc--d video{position:absolute;left:0;top:0;width:1px;height:1px;opacity:0;pointer-events:none}
+.sc--d canvas{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity .6s ease}
+.frame.vid .sc--d canvas{opacity:1}
+.frame.vid .sc--fg.sc--d img{opacity:0;transition:opacity .6s ease}
 .sc--m{display:none}
 .sc--fg.sc--m .olivo{left:54.398%;top:30.295%;width:41.667%;height:51.302%}
 .sc--fg.sc--m .sillon{left:7.523%;top:54.688%;width:56.944%;height:30.816%}
@@ -930,6 +935,42 @@ addEventListener('scroll', onScroll, {passive: true}); onScroll();
 const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {rootMargin: '0px 0px -8% 0px'});
 $$('.rv').forEach(el => reduce ? el.classList.add('in') : io.observe(el));
 }
+
+/* Vídeo del hero (solo ordenador). sala.mp4 lleva arriba la imagen y abajo la silueta
+   (sillón, perro y olivo): un canvas pinta el fondo y otro recorta esa silueta, fotograma
+   a fotograma, por delante de las letras. Los dos se pintan en el mismo instante: siempre en sincronía. */
+(() => {
+  const fr = document.getElementById('heroFrame');
+  if (!fr || matchMedia('(prefers-reduced-motion: reduce)').matches || innerWidth <= 760 || navigator.connection?.saveData) return;
+  const bg = fr.querySelector('.sc--bg.sc--d'), fg = fr.querySelector('.sc--fg.sc--d');
+  const v = Object.assign(document.createElement('video'), { muted: true, loop: true, playsInline: true, autoplay: true, preload: 'auto' });
+  v.setAttribute('muted', ''); v.setAttribute('aria-hidden', 'true');
+  v.src = v.canPlayType('video/mp4; codecs="avc1.640028"') ? 'assets/sala.mp4' : 'assets/sala.webm';
+  const W = 1280, H = 720, R = [80, 120, 880, 600];            // zona con silueta: x, y, ancho, alto
+  const c = document.createElement('canvas'); c.width = W; c.height = H; c.setAttribute('aria-hidden', 'true');
+  const x = c.getContext('2d', { willReadFrequently: true });
+  const b = document.createElement('canvas'); b.width = W; b.height = H; b.setAttribute('aria-hidden', 'true');
+  const bx = b.getContext('2d');
+  const t = document.createElement('canvas'); t.width = R[2]; t.height = R[3];
+  const tx = t.getContext('2d', { willReadFrequently: true });
+  bg.append(v, b); fg.insertBefore(c, fg.firstChild);
+  const draw = () => {
+    bx.drawImage(v, 0, 0, W, H, 0, 0, W, H);                                          // fondo
+    x.drawImage(v, R[0], R[1], R[2], R[3], R[0], R[1], R[2], R[3]);                 // imagen
+    tx.drawImage(v, R[0], R[1] + H, R[2], R[3], 0, 0, R[2], R[3]);                  // silueta
+    const img = x.getImageData(R[0], R[1], R[2], R[3]), m = tx.getImageData(0, 0, R[2], R[3]).data, d = img.data;
+    for (let i = 3; i < d.length; i += 4) d[i] = m[i - 3];
+    x.putImageData(img, R[0], R[1]);
+  };
+  const loop = 'requestVideoFrameCallback' in v
+    ? () => { const f = () => { draw(); v.requestVideoFrameCallback(f); }; v.requestVideoFrameCallback(f); }
+    : () => { let last = -1; const f = () => { if (v.currentTime !== last) { last = v.currentTime; draw(); } requestAnimationFrame(f); }; requestAnimationFrame(f); };
+  v.addEventListener('playing', () => { draw(); fr.classList.add('vid'); }, { once: true });
+  v.addEventListener('seeked', draw);
+  loop();
+  v.play().catch(() => {});
+  new IntersectionObserver(([e]) => { e.isIntersecting ? v.play().catch(() => {}) : v.pause(); }).observe(fr);
+})();
 </script>
 </body>
 </html>
