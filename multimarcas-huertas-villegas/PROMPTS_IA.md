@@ -105,6 +105,28 @@ No text, no letters, no logos, no emblems or badges, no license plates, no peopl
 
 Después: `python3 herramientas/hero_desde_imagen.py ruta/de/la/imagen.png` (ver el README, "Imagen de la portada") y revisar que el coche quede entre el 44 % y el 94 % del ancho.
 
+**D2 · Escaparate multimarca luminoso (si D sale demasiado oscura)**
+
+Misma composición que D (coche principal del 50 % al 94 % del ancho, izquierda limpia y vacía) pero con una sala clara de día. La web oscurece solo la parte izquierda de la
+portada para que el texto blanco se lea, así que no hace falta que la imagen sea oscura. Para un punto intermedio, en vez de "bright, modern ... in daylight" se puede pedir
+"a softly lit charcoal-grey showroom, lifted shadows, no crushed blacks". El coche rojo hace eco del rojo del logotipo; se puede cambiar de color.
+
+```
+Cinematic automotive advertising photograph, ultra-wide 16:9. A bright, modern used-car showroom in daylight, with several different vehicles to suggest a multi-brand dealership.
+
+CARS: one main vehicle, a generic mid-size SUV in deep metallic red, three-quarter front view, nose pointing to the left toward the center, fully visible, occupying about 44% of the frame width (from about 50% to 94% of the width), vertically centered slightly below the middle. Behind it, on the right half only, a white pick-up truck and a silver estate car, softly out of focus. All vehicles have generic, unbranded designs: no recognizable grille shapes, no emblems or badges.
+
+COMPOSITION: the left 45% of the image is a clean, empty, softly out-of-focus area of light-grey wall and floor: negative space for text.
+
+SETTING: light-grey polished concrete floor with soft reflections, clean white and light-grey walls, large windows on the right side letting in soft daylight, a few slim black steel details, subtle depth.
+
+LIGHT: bright, soft, diffused natural light; balanced exposure with detail visible in the shadows (no crushed blacks); gentle highlights along the roofline, shoulders and hood edge; soft shadow under the cars.
+
+CAMERA: low angle at headlight height, 35mm lens, shallow depth of field, photorealistic, high-end commercial look, natural colors, fine film grain.
+
+No text, no letters, no logos, no emblems or badges, no license plates, no people, no watermarks.
+```
+
 ## Reglas para que funcione con el scroll
 
 - **Un solo plano continuo, sin cortes ni fundidos.** Al hacer scroll se avanza y retrocede por el vídeo.
