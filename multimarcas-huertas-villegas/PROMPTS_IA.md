@@ -2,14 +2,17 @@
 
 ## 0 · Imagen del hero (la que se ve al abrir la web)
 
-Un solo archivo, `img/escenas/hero-portada.webp` (**16:9**). Hoy es la imagen del showroom oscuro con un coupé negro mate, la misma de la propuesta anterior
-(prompt **C**, `herramientas/fuentes/hero-showroom.jpg`, 1024×576); antes fue el SUV rojo del prompt A. El texto va a la
-izquierda, así que el coche tiene que estar en la mitad derecha (entre el 44 % y el 94 % del ancho, con las ruedas por
-encima del 80 % del alto) y la izquierda tiene que quedar oscura y limpia. En móvil y tableta no hace falta otra
+Un solo archivo, `img/escenas/hero-portada.webp` (**16:9**). Hoy es el **showroom blanco y luminoso con un SUV rojo** (prompt **D2**,
+`herramientas/fuentes/hero-showroom-luminoso.jpg`, 1344×756). El texto va a la izquierda y es **oscuro**, así que el coche tiene que estar en la
+mitad derecha (a partir del 40 % del ancho y hasta el 90 %, con las ruedas por encima del 84 % del alto) y la izquierda tiene que quedar
+**clara, lisa y vacía** (un muro blanco: el script puede ampliarla un 10 % reflejando el borde). En móvil y tableta no hace falta otra
 versión: el CSS enseña solo la ventana donde está el coche. Es una imagen ilustrativa de ambiente: no debe llevar
-logotipos ni letras, y con A o B tampoco debe parecer un coche concreto.
+logotipos ni letras, y el generador a veces dibuja un coche que recuerda a un modelo real (pasó con esta imagen): conviene revisarlo.
 
-**C · Coupé negro mate (el que se usa ahora)**
+La portada de esta carpeta es **clara** (velos blancos y texto oscuro, bloque "v10" de `css/estilos.css`). Los prompts **C** y **D** piden una sala oscura y ya no
+encajan con ese CSS: para usarlos habría que volver al hero oscuro de `concesionario/css/estilos.css` (bloques v3, v4 y v9).
+
+**C · Coupé negro mate (el de la propuesta de Huertas Premium Cars, no se usa aquí)**
 
 Lleva dos imágenes de referencia: la **1** es el coche recortado de la captura de la web del cliente (solo el coche, sin logo ni
 textos, y **volteado en horizontal** para que el morro mire a la izquierda, hacia el texto) y la **2** es la portada anterior (SUV rojo),
@@ -103,13 +106,13 @@ CAMERA: low angle at headlight height, 35mm lens, shallow depth of field, photor
 No text, no letters, no logos, no emblems or badges, no license plates, no people, no watermarks.
 ```
 
-Después: `python3 herramientas/hero_desde_imagen.py ruta/de/la/imagen.png` (ver el README, "Imagen de la portada") y revisar que el coche quede entre el 44 % y el 94 % del ancho.
+Después: `python3 herramientas/hero_desde_imagen.py ruta/de/la/imagen.png` (ver el README, "Imagen de la portada") y revisar que el coche quede en la mitad derecha.
 
 **D2 · Escaparate multimarca luminoso (si D sale demasiado oscura)**
 
-Misma composición que D (coche principal del 50 % al 94 % del ancho, izquierda limpia y vacía) pero con una sala clara de día. La web oscurece solo la parte izquierda de la
-portada para que el texto blanco se lea, así que no hace falta que la imagen sea oscura. Para un punto intermedio, en vez de "bright, modern ... in daylight" se puede pedir
-"a softly lit charcoal-grey showroom, lifted shadows, no crushed blacks". El coche rojo hace eco del rojo del logotipo; se puede cambiar de color.
+**Es la que se usa ahora.** Misma composición que D (coche principal del 50 % al 94 % del ancho, izquierda limpia y vacía) pero con una sala clara de día. La web aclara con un velo
+blanco la parte izquierda de la portada y pone el texto en oscuro, así que el muro de la izquierda tiene que ser claro y liso. El coche rojo hace eco del rojo del logotipo; se puede cambiar de color.
+Con este prompt salió el coche en el 40-88 % del ancho (un poco más a la izquierda de lo pedido): por eso `hero_desde_imagen.py` tiene la opción `--ampliar-izq`.
 
 ```
 Cinematic automotive advertising photograph, ultra-wide 16:9. A bright, modern used-car showroom in daylight, with several different vehicles to suggest a multi-brand dealership.

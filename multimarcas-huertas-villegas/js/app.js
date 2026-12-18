@@ -15,6 +15,8 @@
   const solida = () => {
     cab.classList.toggle("solida", window.scrollY > 8);
     cab.classList.toggle("transparente", window.scrollY < 40 && !vistaInicio.hidden && !nav.classList.contains("abierto"));
+    // en móvil el botón flotante de WhatsApp taparía los botones de la portada: aparece al empezar a bajar
+    document.body.classList.toggle("wa-oculto", window.scrollY < window.innerHeight * 0.4 && !vistaInicio.hidden);
   };
   window.addEventListener("scroll", solida, { passive: true });
   solida();

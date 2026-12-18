@@ -399,6 +399,8 @@ input[type=range]::-moz-range-thumb { width: 18px; height: 18px; border-radius: 
 
 .wa-flotante { display: none; position: fixed; right: 18px; bottom: 18px; z-index: 150; width: 56px; height: 56px; border-radius: 50%; background: var(--wa); color: #fff; place-items: center; box-shadow: 0 10px 24px -6px rgba(0, 0, 0, .35); }
 .wa-flotante svg { width: 28px; height: 28px; fill: #fff; }
+.wa-flotante { transition: opacity .3s, transform .3s var(--ease); }
+body.wa-oculto .wa-flotante { opacity: 0; transform: scale(.7); pointer-events: none; }
 
 /* ------------------------------------------------------------- aparición suave */
 .js [data-aparece] { opacity: 0; transform: translateY(14px); transition: opacity .7s var(--ease), transform .7s var(--ease); }
@@ -491,51 +493,44 @@ input[type=range]::-moz-range-thumb { width: 18px; height: 18px; border-radius: 
 /* ================================================================ v3: portada a pantalla completa, elige, test, secciones oscuras */
 :root { --oscuro: #0d0e10; --oscuro-2: #16181b; --oscuro-linea: rgba(255, 255, 255, .12); }
 
-/* cabecera transparente sobre la foto */
+/* cabecera transparente sobre la foto (la portada es clara: conserva los colores de la cabecera blanca; el velo blanco de arriba da el contraste) */
 .cabecera { transition: background-color .35s, border-color .3s, color .35s; }
-.cabecera.transparente { background: transparent; backdrop-filter: none; -webkit-backdrop-filter: none; border-color: transparent; color: #fff; }
-.cabecera.transparente .marca__texto small { color: rgba(255, 255, 255, .7); }
-.cabecera.transparente .nav a { color: rgba(255, 255, 255, .82); }
-.cabecera.transparente .nav a:hover, .cabecera.transparente .nav a[aria-current="true"] { color: #fff; }
-.cabecera.transparente .cabecera__tel { color: #fff; }
-.cabecera.transparente .cabecera__tel .ico { color: #fff; }
-.cabecera.transparente .btn--negro { background: #fff; color: var(--texto); }
-.cabecera.transparente .menu-btn span { background: #fff; }
+.cabecera.transparente { background: transparent; backdrop-filter: none; -webkit-backdrop-filter: none; border-color: transparent; }
 
 /* hero */
 .hero {
-  position: relative; isolation: isolate; overflow: hidden; color: #fff; background: var(--oscuro);
+  position: relative; isolation: isolate; overflow: hidden; color: var(--texto); background: var(--fondo);
   margin-top: calc(-1 * var(--cab)); padding-top: var(--cab);
   min-height: max(640px, calc(100svh - var(--aviso))); display: flex; flex-direction: column; justify-content: flex-end;
 }
 .hero__fondo { position: absolute; inset: 0; z-index: -1; overflow: hidden; }
 .hero__fondo img { width: 100%; height: 100%; object-fit: cover; object-position: 72% 55%; animation: acercar 18s ease-out both; }
-/* La foto ya trae el coche a la derecha y la pared oscura a la izquierda para el texto. El degradado solo apaga el borde de esa pared
- * y los destellos que quedan detrás del titular, y oscurece arriba (el menú) y abajo (las cifras). */
+/* La foto ya trae el coche a la derecha y el muro blanco a la izquierda para el texto. Un velo blanco aclara ese muro (más contraste para el texto
+ * oscuro) y los bordes de arriba (el menú, sobre las vigas negras) y de abajo (las cifras, sobre el suelo). */
 .hero__fondo::after {
   content: ""; position: absolute; inset: 0;
   background:
-    linear-gradient(90deg, rgba(8, 9, 11, .76) 0%, rgba(8, 9, 11, .76) 22%, rgba(8, 9, 11, .4) 33%, rgba(8, 9, 11, 0) 41%),
-    linear-gradient(0deg, rgba(8, 9, 11, .88) 0%, rgba(8, 9, 11, 0) 20%),
-    linear-gradient(180deg, rgba(8, 9, 11, .9) 0%, rgba(8, 9, 11, .82) 8%, rgba(8, 9, 11, .4) 15%, rgba(8, 9, 11, 0) 27%);
+    linear-gradient(90deg, rgba(255, 255, 255, .6) 0%, rgba(255, 255, 255, .5) 22%, rgba(255, 255, 255, .2) 33%, rgba(255, 255, 255, 0) 41%),
+    linear-gradient(0deg, rgba(255, 255, 255, var(--velo-pie, .94)) 0%, rgba(255, 255, 255, .6) 8%, rgba(255, 255, 255, 0) 20%),
+    linear-gradient(180deg, rgba(255, 255, 255, .94) 0%, rgba(255, 255, 255, .85) 8%, rgba(255, 255, 255, .4) 16%, rgba(255, 255, 255, 0) 27%);
 }
 @keyframes acercar { from { transform: scale(1.08); } to { transform: scale(1); } }
 .hero__in { padding: clamp(56px, 9vh, 120px) 0 clamp(28px, 5vh, 56px); }
 .hero__texto { max-width: 640px; }
-.hero__ante { display: inline-flex; align-items: center; gap: 12px; margin: 0 0 22px; font-size: 13px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: rgba(255, 255, 255, .78); }
+.hero__ante { display: inline-flex; align-items: center; gap: 12px; margin: 0 0 22px; font-size: 13px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--texto-2); }
 .hero__titulo { margin: 0; font: 700 clamp(44px, 6.4vw, 92px)/.98 var(--f-titulo); letter-spacing: -.045em; text-wrap: balance; }
-.hero__titulo span { color: rgba(255, 255, 255, .62); }
-.hero__sub { margin: 26px 0 34px; max-width: 520px; font-size: clamp(16px, 1.25vw, 19px); line-height: 1.6; color: rgba(255, 255, 255, .78); }
+.hero__titulo span { color: var(--texto); }
+.hero__sub { margin: 26px 0 34px; max-width: 520px; font-size: clamp(16px, 1.25vw, 19px); line-height: 1.6; color: var(--texto-2); }
 .hero__botones { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 28px; }
 .btn--grande { min-height: 56px; padding: 0 30px; font-size: 16px; }
-.btn--cristal { background: rgba(255, 255, 255, .1); color: #fff; border-color: rgba(255, 255, 255, .28); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
-.btn--cristal:hover { background: rgba(255, 255, 255, .18); border-color: rgba(255, 255, 255, .5); }
+.btn--cristal { background: rgba(255, 255, 255, .62); color: var(--texto); border-color: rgba(18, 19, 21, .22); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+.btn--cristal:hover { background: #fff; border-color: var(--texto); }
 .buscador--hero { max-width: 640px; box-shadow: 0 20px 60px rgba(0, 0, 0, .35); border: 0; }
 .buscador--hero .buscador__campo { color: var(--texto-3); }
 .hero__datos { list-style: none; margin: 0 auto; padding: 22px 0 30px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid var(--oscuro-linea); position: relative; }
 .hero__datos li { display: flex; align-items: baseline; gap: 10px; padding-right: 16px; }
 .hero__datos b { font: 600 clamp(24px, 2.2vw, 32px)/1 var(--f-titulo); letter-spacing: -.03em; }
-.hero__datos span { font-size: 13.5px; color: rgba(255, 255, 255, .62); }
+.hero__datos span { font-size: 13.5px; color: var(--texto-2); }
 
 /* elige: tipos con silueta, sin fotos */
 .elige { background: var(--oscuro); color: #fff; padding: clamp(64px, 8vw, 112px) 0; }
@@ -623,7 +618,6 @@ input[type=range]::-moz-range-thumb { width: 18px; height: 18px; border-radius: 
   .test { grid-template-columns: 1fr; }
 }
 @media (max-width: 960px) {
-  .cabecera.transparente .nav.abierto a { color: var(--texto); }
   .hero__datos { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 0; }
 }
 @media (max-width: 640px) {
@@ -650,30 +644,30 @@ input[type=range]::-moz-range-thumb { width: 18px; height: 18px; border-radius: 
 
 /* ================================================================ v4: hero cinematográfico */
 :root { --f-serif: "Instrument Serif", Georgia, serif; }
-.cabecera.transparente { border-bottom: 1px solid rgba(255, 255, 255, .14); }
+.cabecera.transparente { border-bottom: 1px solid rgba(18, 19, 21, .06); }
 .cabecera.transparente .nav a { text-transform: uppercase; font-size: 12.5px; letter-spacing: .16em; font-weight: 500; }
-.cabecera.transparente .nav a[aria-current="true"]::after { background: #fff; height: 1px; }
+.cabecera.transparente .nav a[aria-current="true"]::after { background: var(--texto); height: 1px; }
 .hero { justify-content: center; }
 .hero__in { padding: clamp(40px, 8vh, 96px) 0 clamp(24px, 4vh, 40px); flex: 1; display: flex; align-items: center; }
 .hero__texto { max-width: 720px; }
-.hero__ante { display: block; font-size: 12.5px; font-weight: 500; letter-spacing: .42em; color: rgba(255, 255, 255, .75); margin-bottom: 26px; }
+.hero__ante { display: block; font-size: 12.5px; font-weight: 500; letter-spacing: .42em; color: var(--texto-2); margin-bottom: 26px; }
 .hero__titulo { font-weight: 300; letter-spacing: .02em; line-height: 1.02; text-transform: uppercase; font-size: clamp(38px, 5.2vw, 78px); }
-.hero__titulo span { color: #fff; }
+.hero__titulo span { color: var(--texto); }
 .hero__l1 { display: block; }
-.hero__l2 { display: block; font: italic 400 clamp(44px, 6vw, 92px)/1 var(--f-serif); text-transform: none; letter-spacing: -.01em; color: rgba(255, 255, 255, .92); margin-top: .12em; }
+.hero__l2 { display: block; font: italic 400 clamp(44px, 6vw, 92px)/1 var(--f-serif); text-transform: none; letter-spacing: -.01em; color: var(--rojo); margin-top: .12em; }
 .hero__sub { font-size: clamp(15.5px, 1.15vw, 18px); max-width: 500px; }
 .btn--grande { border-radius: 999px; }
-.hero__pie { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 24px; padding: 22px 0 30px; border-top: 1px solid var(--oscuro-linea); }
-.hero__bajar { display: inline-flex; align-items: center; gap: 14px; color: rgba(255, 255, 255, .75); text-decoration: none; font-size: 12px; letter-spacing: .3em; text-transform: uppercase; }
-.hero__linea { width: 56px; height: 1px; background: rgba(255, 255, 255, .35); position: relative; overflow: hidden; }
-.hero__linea::after { content: ""; position: absolute; inset: 0; background: #fff; transform: translateX(-100%); animation: linea 2.4s var(--ease) infinite; }
+.hero__pie { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 24px; padding: 22px 0 30px; border-top: 1px solid rgba(18, 19, 21, .14); }
+.hero__bajar { display: inline-flex; align-items: center; gap: 14px; color: var(--texto-2); text-decoration: none; font-size: 12px; letter-spacing: .3em; text-transform: uppercase; }
+.hero__linea { width: 56px; height: 1px; background: rgba(18, 19, 21, .25); position: relative; overflow: hidden; }
+.hero__linea::after { content: ""; position: absolute; inset: 0; background: var(--texto); transform: translateX(-100%); animation: linea 2.4s var(--ease) infinite; }
 @keyframes linea { 50% { transform: none; } 100% { transform: translateX(100%); } }
-.hero .hero__datos { display: flex; gap: clamp(20px, 3vw, 44px); padding: 0; border: 0; margin: 0; list-style: none; font-size: 13px; color: rgba(255, 255, 255, .6); letter-spacing: .04em; }
+.hero .hero__datos { display: flex; gap: clamp(20px, 3vw, 44px); padding: 0; border: 0; margin: 0; list-style: none; font-size: 13px; color: var(--texto-2); letter-spacing: .04em; }
 .hero .hero__datos li { display: block; padding: 0; }
-.hero .hero__datos b { font: 500 15px var(--f-titulo); color: #fff; margin-right: 4px; letter-spacing: 0; }
-.hero__ver { justify-self: end; display: inline-flex; align-items: center; gap: 16px; color: #fff; text-decoration: none; font-size: 12.5px; letter-spacing: .26em; text-transform: uppercase; }
-.hero__circulo { width: 54px; height: 54px; border-radius: 50%; border: 1px solid rgba(255, 255, 255, .5); display: grid; place-items: center; transition: background .3s, color .3s, transform .3s var(--ease); }
-.hero__ver:hover .hero__circulo { background: #fff; color: var(--texto); transform: translateX(4px); }
+.hero .hero__datos b { font: 500 15px var(--f-titulo); color: var(--texto); margin-right: 4px; letter-spacing: 0; }
+.hero__ver { justify-self: end; display: inline-flex; align-items: center; gap: 16px; color: var(--texto); text-decoration: none; font-size: 12.5px; letter-spacing: .26em; text-transform: uppercase; }
+.hero__circulo { width: 54px; height: 54px; border-radius: 50%; border: 1px solid rgba(18, 19, 21, .4); display: grid; place-items: center; transition: background .3s, color .3s, transform .3s var(--ease); }
+.hero__ver:hover .hero__circulo { background: var(--texto); border-color: var(--texto); color: #fff; transform: translateX(4px); }
 .buscador--elige { margin-top: 12px; border: 0; box-shadow: none; }
 .elige .titulo-2 em, .test .titulo-2 em { font: italic 400 1.12em var(--f-serif); letter-spacing: 0; }
 @media (prefers-reduced-motion: reduce) { .hero__linea::after { animation: none; transform: none; } }
@@ -768,7 +762,7 @@ input[type=range]::-moz-range-thumb { width: 18px; height: 18px; border-radius: 
   .hero { position: sticky; top: var(--aviso); }
   :where(.vista > section:not(.hero)) { position: relative; z-index: 1; background-color: var(--fondo); }
   .hero__fondo { transform: scale(calc(1 + var(--hp) * .1)); transform-origin: 70% 55%; will-change: transform; }
-  .hero::after { content: ""; position: absolute; inset: 0; z-index: 0; background: #08090b; opacity: calc(var(--hp) * .85); pointer-events: none; }
+  .hero::after { content: ""; position: absolute; inset: 0; z-index: 0; background: #fff; opacity: calc(var(--hp) * .9); pointer-events: none; }
   .hero__in { transform: translateY(calc(var(--hp) * -70px)); opacity: calc(1 - var(--hp) * 1.3); }
   .hero__pie { opacity: calc(1 - var(--hp) * 2); }
 }
@@ -796,40 +790,57 @@ input[type=range]::-moz-range-thumb { width: 18px; height: 18px; border-radius: 
   .js .revision__puntos li { opacity: 1; }
 }
 
-/* v9 · foto del hero: el escaparate oscuro con el coupé negro mate (herramientas/hero_desde_imagen.py)
- * Escritorio: la foto a pantalla completa, el texto sobre la pared oscura de la izquierda; el titular se ajusta para no pisar el coche.
- *   El coche ocupa del 44 % al 94 % del ancho de la foto y su parte baja llega al 80 % del alto: el degradado de la izquierda se apaga antes de su morro
- *   y el de abajo es corto para no oscurecer las ruedas.
- * Tableta y móvil: la foto arriba (solo la ventana donde está el coche) y se funde con el negro; el texto empieza debajo del coche. */
+/* v10 · foto del hero: el showroom blanco con el SUV rojo (herramientas/hero_desde_imagen.py), con el texto oscuro sobre el muro.
+ * Escritorio: la foto a pantalla completa. El SUV ocupa del 45 al 90 % del ancho de la foto (se amplió el muro de la izquierda) y su parte baja llega
+ *   al 84 % del alto. El texto cabe en lo que queda libre a su izquierda: --car es el punto donde empieza el coche según la proporción de la ventana
+ *   (con object-position 72 %) y --col el ancho de ese hueco; el titular se ajusta a --col.
+ * Tableta y móvil: la foto arriba (solo la ventana donde está el coche) y se funde con el blanco; el texto empieza debajo del coche. */
 @media (min-width: 961px) {
-  .hero__texto { max-width: min(720px, 46vw); }
-  .hero__titulo { font-size: clamp(38px, 4.4vw, 61px); }
-  .hero__l2 { font-size: clamp(44px, 4.9vw, 68px); }
-  .hero__sub { max-width: min(500px, 40vw); }
+  .hero { --car: .34; --izq: calc((100vw - min(1360px, 100vw - 2 * clamp(16px, 3vw, 40px))) / 2); --col: clamp(300px, calc(var(--car) * 100vw - var(--izq) - 24px), 600px); }
+  /* el texto y el pie se alinean con la cabecera (logotipo a la izquierda, teléfono y botón a la derecha) */
+  .hero .contenedor { width: min(1360px, 100% - 2 * clamp(16px, 3vw, 40px)); }
+  .hero__texto { max-width: var(--col); }
+  .hero__titulo { font-size: clamp(32px, calc(var(--col) / 10.6), 62px); }
+  .hero__l2 { font-size: clamp(38px, calc(var(--col) / 9.4), 70px); }
+  .hero__sub { max-width: min(500px, var(--col)); }
 }
+.hero__titulo .hero__l2, .hero__titulo .hero__l2 span { color: var(--rojo); }
+.hero__ante { color: #43464c; }
+@media (min-width: 961px) { .hero__ante { white-space: nowrap; } }
+@media (min-width: 961px) and (min-aspect-ratio: 3 / 2) { .hero { --car: .4; } }
+@media (min-width: 961px) and (min-aspect-ratio: 17 / 10) { .hero { --car: .43; } }
+@media (min-width: 961px) and (min-aspect-ratio: 19 / 10) { .hero { --car: .45; } }
+/* ventana muy ancha (21:9): la foto se recorta por arriba y abajo; se enseña la parte de abajo para que las ruedas no queden bajo el velo del pie */
+@media (min-width: 961px) and (min-aspect-ratio: 2 / 1) { .hero__fondo img { object-position: 72% 92%; } }
+/* ventana casi cuadrada (tableta en horizontal): no cabe el texto a la izquierda del coche a pantalla completa. La foto baja a ocupar el 68 % de abajo
+ * (el coche queda más pequeño, del 45 al 90 % del ancho), sube 64 px para que las ruedas no pisen el pie y se funde por arriba con el blanco;
+ * el texto queda encima y a su izquierda. */
 @media (min-width: 961px) and (max-aspect-ratio: 3 / 2) {
-  .hero__fondo img { object-position: 50% 55%; }
-  .hero__fondo::after {
-    background:
-      linear-gradient(90deg, rgba(8, 9, 11, .76) 0%, rgba(8, 9, 11, .76) 28%, rgba(8, 9, 11, .4) 37%, rgba(8, 9, 11, 0) 44%),
-      linear-gradient(0deg, rgba(8, 9, 11, .88) 0%, rgba(8, 9, 11, 0) 20%),
-      linear-gradient(180deg, rgba(8, 9, 11, .9) 0%, rgba(8, 9, 11, .82) 8%, rgba(8, 9, 11, .4) 15%, rgba(8, 9, 11, 0) 27%);
-  }
+  .hero { --car: .45; --velo-pie: 1; }
+  .hero__fondo { inset: auto 0 64px 0; height: 68%; -webkit-mask-image: linear-gradient(180deg, transparent, #000 24%); mask-image: linear-gradient(180deg, transparent, #000 24%); }
+  .hero__fondo img { object-position: 72% 100%; }
 }
 @media (max-width: 960px) {
   /* la máscara apaga las últimas filas de la caja: con pantallas de escala fraccionaria (Pixel, 2,625) se colaba una línea de foto de 1 px sin degradado encima */
   .hero__fondo { inset: 0 0 auto 0; aspect-ratio: 1.1 / 1; -webkit-mask-image: linear-gradient(180deg, #000 calc(100% - 8px), transparent); mask-image: linear-gradient(180deg, #000 calc(100% - 8px), transparent); }
-  .hero__fondo img { object-position: 100% 50%; }
+  .hero__fondo img { object-position: 90% 50%; }
   .hero__fondo::after {
     background:
-      linear-gradient(0deg, #0d0e10 0%, #0d0e10 2%, rgba(13, 14, 16, .9) 7%, rgba(13, 14, 16, 0) 24%),
-      linear-gradient(180deg, rgba(8, 9, 11, .9) 0%, rgba(8, 9, 11, .74) 17%, rgba(8, 9, 11, 0) 36%);
+      linear-gradient(0deg, #fff 0%, #fff 2%, rgba(255, 255, 255, .9) 7%, rgba(255, 255, 255, 0) 24%),
+      linear-gradient(180deg, rgba(255, 255, 255, .94) 0%, rgba(255, 255, 255, .8) 15%, rgba(255, 255, 255, 0) 34%);
   }
-  .hero__in { align-items: flex-end; padding-top: calc(100vw * .78 - var(--cab)); }
+  .hero__in { align-items: flex-end; padding-top: calc(100vw * .84 - var(--cab)); }
+}
+@media (max-width: 360px) {
+  .cabecera__in { gap: 10px; }
+  .marca { gap: 8px; }
+  .marca__texto { font-size: 15px; letter-spacing: .1em; }
+  .marca__texto small { font-size: 8.5px; letter-spacing: .22em; }
+  .cabecera__acciones { gap: 8px; }
 }
 @media (max-width: 640px) {
   .hero__fondo { aspect-ratio: 1.05 / 1; }
-  .hero__fondo img { object-position: 97% 50%; animation: none; }
+  .hero__fondo img { object-position: 88% 50%; animation: none; }
   .hero__titulo { font-size: min(34px, 8.2vw); }
   .hero__l2 { font-size: min(44px, 9.6vw); }
 }

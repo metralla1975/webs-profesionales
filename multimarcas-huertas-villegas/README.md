@@ -75,7 +75,7 @@ es mucho más rápido que mandar el archivo único, porque el navegador solo baj
 
 | Sección | Qué hace | Archivos |
 |---------|----------|----------|
-| Portada (`#inicio`) | Foto a pantalla completa con el texto a la izquierda (mayúsculas finas + cursiva Instrument Serif), cabecera transparente que pasa a blanca al bajar, botones "Ver los coches" y "Hacer el test", y barra inferior con "Descubre", cifras y "Ver el stock". Fondo: una sola imagen (`img/escenas/hero-portada.webp`, 2560×1440): un escaparate oscuro con un coupé negro mate y una línea de luz roja detrás. En escritorio va a pantalla completa con el texto sobre la pared oscura; en tableta y móvil queda arriba (solo la ventana del coche) y el texto empieza debajo. Ver "Imagen de la portada". | `index.html`, `img/escenas/` |
+| Portada (`#inicio`) | Foto a pantalla completa con el texto a la izquierda (mayúsculas finas + cursiva Instrument Serif), cabecera transparente que pasa a blanca al bajar, botones "Ver los coches" y "Hacer el test", y barra inferior con "Descubre", cifras y "Ver el stock". Portada **clara**: texto oscuro (el segundo renglón del titular, en cursiva y rojo del logotipo) sobre el muro blanco de un showroom con un SUV rojo. Fondo: una sola imagen (`img/escenas/hero-portada.webp`, 2560×1309). En escritorio va a pantalla completa con el texto en el hueco libre a la izquierda del coche; en ventanas casi cuadradas la foto baja y se hace más pequeña; en tableta y móvil queda arriba (solo la ventana del coche) y el texto empieza debajo. Al bajar, la portada se funde a blanco mientras sube la sección siguiente. Ver "Imagen de la portada". | `index.html`, `img/escenas/` |
 | Test (`#test`) | "¿Qué coche te encaja?": 4 preguntas (uso, plazas, cambio, prioridad). Puntúa cada coche del stock y enseña los 3 con más afinidad; desde ahí se ve el stock filtrado o se pasa al formulario de cita con la búsqueda ya escrita en el mensaje. | `js/test.js` |
 | Stock (`#coches`) | Los 26 vehículos reales en dos vistas (pestañas **Escaparate** / **Lista y filtros**). **Escaparate**: un coche grande (hoy recortado de su foto real; cuando lleguen, imagen de IA de perfil marcada como "Imagen ilustrativa"), con el modelo en gigante detrás; se elige con flechas, teclado, deslizando el dedo o con la tira de miniaturas, y con chips por tipo. Al cambiar de coche, el coche y el nombre entran y salen por lados contrarios y el fondo toma el tono del coche. Debajo: datos, precio (o "Precio a consultar"), "Ver ficha" y "Pedir cita". **Lista**: filtros en columna fija (en móvil, panel a pantalla completa): búsqueda, marca, tipo, cambio, combustible, etiqueta DGT, año, precio y km, con el número de coches de cada opción; orden; se muestran 6 y "Mostrar más". Las dos vistas comparten los filtros. | `data/coches.json`, `data/escaparate.json`, `js/stock.js`, `js/escaparate.js`, `img/coches/`, `img/escaparate/` |
 | Ficha (`#coche/<id>`) | Página propia de cada coche, enlazable y compatible con "atrás": galería en mosaico + visor a pantalla completa (teclado y deslizar), datos, resumen, equipamiento, historial, garantía, caja fija con precio/cuota, WhatsApp con el coche ya escrito, "Pedir cita" (llega al formulario con el coche elegido), compartir y coches parecidos. | `js/stock.js`, `js/app.js` |
@@ -83,10 +83,10 @@ es mucho más rápido que mandar el archivo único, porque el navegador solo baj
 | Financiación (`#financiacion`) | Barras de precio, entrada y plazo; cuota orientativa y ejemplo representativo con TIN, TAE (con la comisión de apertura), importe total adeudado y precio total a plazos. | `js/financiacion.js` |
 | Tasación (`#tasacion`) | 4 pasos: matrícula o marca/modelo → año y km → estado (+ fotos opcionales) → contacto. Validación con avisos claros y resumen final. | `js/formularios.js` |
 | Opiniones (`#opiniones`) | Tres opiniones **de ejemplo, marcadas como "Ejemplo"**. | `index.html` |
-| Contacto (`#contacto`) | Dirección, teléfono, WhatsApp, mapa (abre OpenStreetMap) y formulario de cita. Botón flotante de WhatsApp. | `index.html`, `js/formularios.js` |
+| Contacto (`#contacto`) | Dirección, teléfono, WhatsApp, mapa (abre OpenStreetMap) y formulario de cita. Botón flotante de WhatsApp (solo móvil; aparece al empezar a bajar para no tapar los botones de la portada). | `index.html`, `js/formularios.js`, `js/app.js` |
 | Legal | `aviso-legal.html`, `privacidad.html`, `cookies.html` (borradores). Casilla de privacidad obligatoria. Los formularios **no envían nada** en la demo y lo dicen en una línea pequeña. | |
 
-Identidad: alterna secciones oscuras (#0D0E10: portada, elige, financiación, franja de confianza, pie) con blancas y gris piedra (#F5F5F2), texto casi negro (#121315) y el rojo del logotipo (#E30613: el original, (230, 4, 16), algo más oscuro para llegar a 4,9:1 sobre blanco)
+Identidad: la portada es clara y alterna con secciones oscuras (#0D0E10: elige, revisión, financiación, franja de confianza, pie), blancas y gris piedra (#F5F5F2), texto casi negro (#121315) y el rojo del logotipo (#E30613: el original, (230, 4, 16), algo más oscuro para llegar a 4,9:1 sobre blanco)
 solo en botones y detalles. La insignia está en `img/marca/insignia.webp` (320 px; la usan la cabecera y el pie, y se ve bien sobre claro y sobre oscuro). La generan `favicon.png`, `apple-touch-icon.png` y el maestro
 `herramientas/fuentes/logo-multimarcas.webp` (995 px, recortado de la captura con máscara circular); `img/og.jpg` sale de `herramientas/fuentes/og.html`
 (abrirlo con la ventana a 1200×630 y hacer una captura en JPEG).
@@ -131,29 +131,41 @@ y los rasgos de cada coche están en `herramientas/kit_ia_rasgos.json`.
 
 ## Imagen de la portada
 
-La portada usa **una sola imagen**, `img/escenas/hero-portada.webp`, que sale de `herramientas/fuentes/hero-showroom.jpg` (1024×576, generada con IA: escaparate oscuro,
-coupé negro mate a la derecha, línea de luz roja detrás y pared oscura a la izquierda para el texto; el prompt está en `PROMPTS_IA.md`, "C"):
+La portada usa **una sola imagen**, `img/escenas/hero-portada.webp` (2560×1309), que sale de `herramientas/fuentes/hero-showroom-luminoso.jpg` (1344×756, generada con IA con el
+prompt D2 de `PROMPTS_IA.md`: showroom blanco y luminoso, SUV rojo a la derecha, muro blanco liso a la izquierda para el texto, una pick-up blanca y una berlina plateada al fondo):
 
 ```bash
 python3 -m venv /tmp/sr && /tmp/sr/bin/pip install numpy pillow onnx onnxruntime          # una vez
-/tmp/sr/bin/python herramientas/hero_desde_imagen.py herramientas/fuentes/hero-showroom.jpg
+/tmp/sr/bin/python herramientas/hero_desde_imagen.py herramientas/fuentes/hero-showroom-luminoso.jpg --ampliar-izq 0.10 --grano 0.8
 ```
 
-Como el hero ocupa toda la pantalla y la imagen es pequeña, `hero_desde_imagen.py` la sube ×4 con Real-ESRGAN (`herramientas/subir_resolucion.py`: sin PyTorch ni
-tarjeta gráfica, unos 7 s; los pesos, 5 MB, se bajan solos a `/tmp/huertas-sr/` y no se suben al repositorio), la mezcla con una ampliación normal para que los brillos
-no queden "dibujados", le añade un grano muy fino (en un fondo casi negro el degradado limpio se comprime en bandas) y la guarda en WebP calidad 90 (≈ 130 KB; por debajo de 85
-se ven bloques en lo oscuro). Para cambiarla basta ejecutar lo mismo con otra imagen: el coche tiene que quedar entre el 44 % y el 94 % del ancho y con las ruedas por encima del
-80 % del alto; si no, hay que retocar los degradados del bloque "v9". (Una imagen original de 2000 px o más saldría más nítida que esta, que parte de 1024 px.)
+`hero_desde_imagen.py` hace cuatro cosas:
 
-Cómo se coloca (bloque "v9" del hero en `css/estilos.css`):
+1. **Amplía el muro un 10 % por la izquierda** (`--ampliar-izq`): refleja las primeras columnas y sigue la línea del zócalo para que no se quiebre en el empalme. Así el coche queda más a la derecha
+   (del 45 al 90 % del ancho de la imagen final) y el texto tiene sitio sin tener que hacerlo más pequeño. El muro y el suelo son lisos y el empalme no se nota.
+2. La sube ×4 con Real-ESRGAN (`herramientas/subir_resolucion.py`: sin PyTorch ni tarjeta gráfica, unos 15 s; los pesos, 5 MB, se bajan solos a `/tmp/huertas-sr/` y no se suben al repositorio)
+   y la mezcla con una ampliación normal para que los brillos no queden "dibujados".
+3. Le añade un grano muy fino (en el muro y el suelo, lisos, un degradado limpio se comprime en bandas).
+4. La guarda en WebP calidad 90 (≈ 190 KB). Si cambia la proporción de la imagen, hay que actualizar `width` y `height` de la `<img>` del hero en `index.html` (la orden imprime el tamaño).
 
-- **Escritorio:** a pantalla completa. Un degradado oscurece solo la parte izquierda (se apaga antes del morro del coche, sobre el 41 % del ancho) para que el texto y las franjas de luz
-  del techo no compitan, y el titular baja de tamaño en pantallas anchas para no pisar el coche. En ventanas casi cuadradas (iPad en horizontal) la foto se desplaza y se recorta algo la parte trasera.
-- **Tableta y móvil (hasta 960 px):** la foto ocupa la parte de arriba (proporción 1,1:1 en tableta y 1,05:1 en móvil, para que el coche quede centrado con margen), enseña solo la ventana del coche
-  (`object-position`) y se funde con el negro; el texto empieza justo debajo de las ruedas. Una máscara apaga las últimas filas de la caja para que no quede ninguna línea de foto sin degradado
-  en pantallas de escala fraccionaria.
-- **Aviso:** el coche de esta imagen recuerda a un modelo concreto (por el doble riñón de la parrilla y las llantas, aunque no se ve ningún emblema) y no es del stock: es ambiente ilustrativo de la propuesta.
-  En la web definitiva conviene una foto real del escaparate de Multimarcas Huertas Villegas. Para una imagen sin rasgos de marca, el prompt A de `PROMPTS_IA.md` pide un coche genérico sin emblemas.
+Para cambiarla basta ejecutar lo mismo con otra imagen: el coche tiene que quedar a la derecha, con un muro liso a su izquierda y las ruedas por encima del 84 % del alto; si las cifras cambian,
+hay que retocar `--car`, `object-position` y los degradados del bloque "v10". (Una imagen original de 2000 px o más saldría más nítida que esta, que parte de 1344 px.)
+
+Cómo se coloca (bloque "v10" del hero en `css/estilos.css`):
+
+- **Escritorio (≥ 961 px):** foto a pantalla completa con el texto oscuro sobre el muro. Un velo blanco aclara el muro (más contraste para el texto), el borde de arriba (la cabecera transparente
+  lleva texto oscuro y debajo hay vigas negras) y el de abajo (las cifras). La columna del texto se ajusta al hueco libre a la izquierda del coche (`--col`, que depende de la proporción de la ventana:
+  `--car` es el punto donde empieza el coche) y el titular escala con ella; el texto y el pie se alinean con la cabecera.
+- **Ventana muy ancha (21:9):** la foto se recorta por arriba y por abajo; se enseña la parte de abajo para que las ruedas no queden bajo el velo del pie.
+- **Ventana casi cuadrada (proporción ≤ 3:2, iPad en horizontal):** el texto no cabe a la izquierda del coche a pantalla completa. La foto baja a ocupar el 68 % de abajo (el coche, más pequeño),
+  sube 64 px para que las ruedas no pisen el pie y se funde por arriba con el blanco.
+- **Tableta y móvil (hasta 960 px):** la foto ocupa la parte de arriba (proporción 1,1:1 en tableta y 1,05:1 en móvil), enseña solo la ventana del coche (`object-position`) y se funde con el blanco;
+  el texto empieza justo debajo de las ruedas. Una máscara apaga las últimas filas de la caja para que no quede ninguna línea de foto sin degradado en pantallas de escala fraccionaria.
+  En pantallas de 360 px o menos la marca y el teléfono se estrechan para que quepa el botón del menú.
+- **Cortina:** al bajar, el hero se queda quieto, su texto se apaga y la foto se funde a blanco mientras sube la sección siguiente (oscura).
+- **Aviso:** el coche de esta imagen recuerda a un modelo concreto (la parrilla de malla con marco cromado, los faros y la silueta, aunque el emblema y la matrícula están en blanco) y no es del stock:
+  es ambiente ilustrativo de la propuesta. En la web definitiva conviene una foto real del escaparate de Multimarcas Huertas Villegas. Para una imagen sin rasgos de marca, el prompt A de `PROMPTS_IA.md`
+  pide un coche genérico sin emblemas.
 
 ## Stock de muestra: de huertaspremiumcars.com a `data/coches.json`
 
@@ -289,7 +301,7 @@ de Poly Haven (`blender/ph/`) no se suben a git; sí los scripts y los WebP.
 |---------|--------|----------|
 | Logotipo (insignia) | Foto de perfil de su cuenta pública de TikTok (captura) | Del cliente; usado solo para esta propuesta |
 | Fotos, textos y recortes de los coches de muestra | huertaspremiumcars.com | De su titular; solo como muestra, no son de Multimarcas Huertas Villegas |
-| Imagen de la portada | Generada con IA (prompt C de `PROMPTS_IA.md`), ambiente ilustrativo | Del proyecto |
+| Imagen de la portada | Generada con IA a partir del prompt D2 de `PROMPTS_IA.md`; ambiente ilustrativo (el coche no es del stock) | Del proyecto |
 | Fotogramas 3D de la revisión | Modelados por código en `blender/`; no llevan marcas ni logotipos de coches | Del proyecto |
 | HDRI, texturas y modelos de Poly Haven (solo para el 3D) | Poly Haven | CC0 |
 | Tipografías Inter Tight (titulares), Inter (texto) e Instrument Serif cursiva (destacados) | Fontsource (Google Fonts) | SIL OFL 1.1 (`fonts/OFL-*.txt`) |
