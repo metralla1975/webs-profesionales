@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<!-- Plantilla de la imagen para compartir (img/og.jpg, 1200×630).
+     Se genera abriéndola en un navegador con la ventana a 1200×630 y haciendo una captura (JPEG, calidad ~86).
+     Usa la portada, la insignia y la tipografía del proyecto. -->
+<html lang="es">
+<meta charset="utf-8">
+<title>OG · Multimarcas Huertas Villegas</title>
+<style>
+  @font-face { font-family: "Inter Tight V"; src: url(../../fonts/inter-tight-var.woff2) format("woff2"); font-weight: 100 900; }
+  @font-face { font-family: "Inter V"; src: url(../../fonts/inter-var.woff2) format("woff2"); font-weight: 100 900; }
+  html, body { margin: 0; width: 1200px; height: 630px; overflow: hidden; background: #0d0e10; }
+  .og { position: relative; width: 1200px; height: 630px; color: #fff; font-family: "Inter V", system-ui, sans-serif; }
+  .og img.fondo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 60%; }
+  .og::before { content: ""; position: absolute; inset: 0; z-index: 1;
+    background: linear-gradient(90deg, rgba(8, 9, 11, .94) 0%, rgba(8, 9, 11, .86) 34%, rgba(8, 9, 11, .35) 52%, rgba(8, 9, 11, 0) 64%),
+                linear-gradient(0deg, rgba(8, 9, 11, .7) 0%, rgba(8, 9, 11, 0) 34%); }
+  .txt { position: absolute; z-index: 2; left: 64px; top: 56px; width: 520px; }
+  .txt img { width: 190px; height: 190px; display: block; filter: drop-shadow(0 10px 24px rgba(0, 0, 0, .55)); }
+  h1 { margin: 30px 0 0; font: 800 58px/1 "Inter Tight V", sans-serif; letter-spacing: .06em; text-transform: uppercase; }
+  h1 small { display: block; margin-top: 12px; font: 600 28px/1 "Inter Tight V", sans-serif; letter-spacing: .24em; color: rgba(255, 255, 255, .86); }
+  .linea { width: 84px; height: 5px; background: #e30613; margin: 26px 0 20px; border-radius: 3px; }
+  p { margin: 0; font: 500 24px/1.35 "Inter V", sans-serif; color: rgba(255, 255, 255, .9); }
+  .tag { position: absolute; z-index: 2; right: 28px; bottom: 22px; font: 500 15px/1 "Inter V", sans-serif; letter-spacing: .04em; color: rgba(255, 255, 255, .62); }
+</style>
+<div class="og">
+  <img class="fondo" src="../../img/escenas/hero-portada.webp" alt="">
+  <div class="txt">
+    <img src="../../img/marca/insignia.webp" alt="">
+    <h1>Multimarcas<small>Huertas Villegas</small></h1>
+    <div class="linea"></div>
+    <p>Coches de ocasión de todas las marcas,<br>revisados y con garantía.<br>Cañete de las Torres (Córdoba)</p>
+  </div>
+  <div class="tag">Propuesta de diseño · No es la web oficial</div>
+</div>
