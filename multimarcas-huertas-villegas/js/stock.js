@@ -297,7 +297,7 @@
     const h = c.historial || {};
     $("ficha-historial").innerHTML = [["Propietarios", h.propietarios], ["Mantenimiento", h.libro_revisiones], ["Kilometraje", h.kilometraje], ["Origen", h.origen], ["ITV", h.itv], ["Siniestros", h.accidentes]]
       .filter(([, v]) => v != null).map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join("");
-    $("ficha-garantia").textContent = `${c.garantia_meses} meses de garantía incluida. Vehículo revisado antes de la entrega, con envío disponible a toda España.` +
+    $("ficha-garantia").innerHTML = `${+c.garantia_meses} meses de garantía incluida. Revisión antes de la entrega<span class="pc">[confirmar]</span>.` +
       (c.etiqueta_estimada ? " *La etiqueta DGT es una estimación por combustible y año: te la confirmamos." : "");
     $("ficha-precio").textContent = precioTxt(c);
     $("ficha-precio-nota").textContent = conPrecio(c) ? "Precio al contado, IVA incluido" : "Llámanos o escríbenos y te lo decimos al momento";

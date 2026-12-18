@@ -7,7 +7,7 @@ poder enseñarla sin servidor: se abre con doble clic o se manda como archivo.
 Para que abra rápido, el archivo va ordenado así:
   1. cabecera, CSS y la página entera (la portada se pinta enseguida; la foto de la portada va dentro del propio <img>);
   2. el código (JS) y los datos pequeños: el titular se anima y los menús funcionan sin esperar a las imágenes;
-  3. las imágenes pesadas (fotos pequeñas del stock, recortes del escaparate y fotogramas 3D), cada una en el atributo
+  3. las imágenes pesadas (fotos pequeñas del stock y recortes del escaparate), cada una en el atributo
      value de su propio <data hidden id="d:ruta">: el navegador las lee, pero ni las ejecuta ni las analiza como JavaScript
      (y leer un atributo es ~40 % más rápido que leer el contenido de un <script type="text/plain">: medido con 10 MB).
      El código las pide por ruta (window.__IMG) cuando hacen falta, ya con todo el archivo leído.
@@ -49,7 +49,6 @@ coches = datos["coches"]
 rutas = []
 rutas += [f"img/escaparate/{f.name}" for f in sorted((R / "img/escaparate").glob("*.webp"))]  # escaparate (js/escaparate.js, window.__IMG)
 rutas += [f"img/coches/{c['id']}/01-s.webp" for c in coches]  # tarjetas de la lista
-rutas += [f"img/revision/{f.name}" for f in sorted((R / "img/revision").glob("*.webp"))]  # secuencias 3D (js/app.js)
 rutas += [f"img/coches/{c['id']}/{i:02d}-s.webp" for c in coches for i in range(2, c["fotos"] + 1)]  # resto de la galería de cada ficha
 assert len(rutas) == len(set(rutas)), "ruta repetida"
 for r in rutas:
@@ -77,8 +76,7 @@ js = "\n;\n".join([
 html = re.sub(r'<link rel="(preload|stylesheet)"[^>]*>\n?', "", html)
 html = re.sub(r'<script src="[^"]+" defer></script>\n?', "", html)
 for f in ("img/marca/insignia.webp", "img/favicon.png", "img/apple-touch-icon.png",
-          "img/escenas/hero-portada.webp",
-          "img/coches/kia-xceed-2024-4712/01.webp"):
+          "img/escenas/hero-portada.webp"):
     html = html.replace(f'"{f}"', f'"{datos_uri(R / f)}"')
 html = html.replace("</head>", f"<style>\n{css}\n</style>\n</head>", 1)
 js = js.replace("</script", "<\\/script")

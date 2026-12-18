@@ -42,19 +42,19 @@ cursiva para los destacados, licencia OFL) están en `fonts/`. La web no carga n
 Para enseñarla sin servidor (un solo archivo que se abre con doble clic o se manda por correo):
 
 ```bash
-python3 herramientas/empaquetar.py   # → dist/multimarcas-huertas-villegas-demo.html (≈12 MB: fotos del stock a 540 px, los 135 fotogramas de la revisión y los recortes del escaparate incrustados)
+python3 herramientas/empaquetar.py   # → dist/multimarcas-huertas-villegas-demo.html (≈ 8,6 MB: fotos del stock a 540 px y recortes del escaparate incrustados)
 ```
 
 ## Velocidad de carga
 
-Medido en la versión anterior (`concesionario/`, misma estructura y casi el mismo peso) en Chromium con la CPU frenada ×4 (≈ un móvil de gama media) y el archivo abierto desde disco, mediana de 5 aperturas:
+Medido en Chromium con la CPU frenada ×4 (≈ un móvil de gama media), mediana de 5 aperturas. «Antes» es el archivo único de la primera versión (`concesionario/`, 19,2 MB); «ahora» y «carpeta» son esta versión, ya sin los fotogramas 3D:
 
 | | Archivo único antes | Archivo único ahora | Carpeta en un servidor |
 |---|---|---|---|
-| Tamaño | 19,2 MB | 12,3 MB | 1,1 MB en la primera carga (el resto va bajo demanda) |
-| Móvil: el titular de la portada empieza a animarse | 3,1 s | 0,7 s | 0,5 s |
-| Móvil: página lista (`DOMContentLoaded`) | 3,3 s | 1,7 s | 0,5 s |
-| Escritorio: titular / página lista | 0,8 s / 0,8 s | 0,13 s / 0,4 s | 0,1 s / 0,1 s |
+| Tamaño | 19,2 MB | 8,6 MB | 1,0 MB en la primera carga (el resto va bajo demanda) |
+| Móvil: el titular de la portada empieza a animarse | 3,1 s | 0,6 s | 0,35 s |
+| Móvil: página lista (`DOMContentLoaded`) | 3,3 s | 1,2 s | 0,36 s |
+| Escritorio: titular / página lista | 0,8 s / 0,8 s | 0,09 s / 0,27 s | 0,07 s / 0,07 s |
 
 Qué se hizo:
 
@@ -62,10 +62,9 @@ Qué se hizo:
   así que en un móvil lento el titular tardaba unos 3 s en animarse. Ahora van primero la página y el código, y después las imágenes, cada una en su propio
   `<data hidden id="d:ruta" value="…">` (el navegador las lee sin analizarlas como código; leer un atributo es ~40 % más rápido que leer un `<script type="text/plain">`).
   `window.__IMG[ruta]` las devuelve cuando hacen falta. Está explicado en `herramientas/empaquetar.py`.
-- **Fotogramas 3D de la revisión: 7,3 → 2,7 MB (−62 %).** El peso estaba en la transparencia: con `alpha_quality=90` WebP guarda unos 176 niveles de alfa y ocupa casi todo el archivo;
-  con 70 deja 16 niveles y el borde se ve igual (error medio de 42,6 dB frente a los PNG originales, el peor fotograma 41 dB; con 90 eran 43,5 dB). Se regeneran desde los PNG con `blender/convertir_piezas.sh`.
+- **Sin fotogramas 3D:** la antigua sección de revisión llevaba 135 fotogramas WebP (2,7 MB; unos 3,6 MB dentro del archivo único). «Garantía y revisión» no lleva ninguna imagen pesada:
+  el archivo único pasó de 12,3 a 8,6 MB y la página de escritorio es unos 3.300 px más corta.
 - **Fotos pequeñas del stock: calidad 76 → 68 (−14 %).** `herramientas/optimizar_imagenes.py` las regenera desde las grandes (repetirlo no acumula pérdida).
-- La foto del Kia de la revisión (debajo de la portada) se carga con `loading="lazy"` y el titular de la portada empieza 150 ms antes.
 - **Recortes del escaparate (2 MB):** se dejan como están; bajar más la calidad se nota en el borde del coche.
 
 Si se publica en un servidor: activar compresión (gzip o brotli: HTML, CSS y JS bajan a una cuarta parte) y caché larga para `img/`, `fonts/`, `css/` y `js/`. Abrir la carpeta desde un servidor
@@ -79,20 +78,20 @@ es mucho más rápido que mandar el archivo único, porque el navegador solo baj
 | Test (`#test`) | "¿Qué coche te encaja?": 4 preguntas (uso, plazas, cambio, prioridad). Puntúa cada coche del stock y enseña los 3 con más afinidad; desde ahí se ve el stock filtrado o se pasa al formulario de cita con la búsqueda ya escrita en el mensaje. | `js/test.js` |
 | Stock (`#coches`) | Los 26 vehículos reales en dos vistas (pestañas **Escaparate** / **Lista y filtros**). **Escaparate**: un coche grande (hoy recortado de su foto real; cuando lleguen, imagen de IA de perfil marcada como "Imagen ilustrativa"), con el modelo en gigante detrás; se elige con flechas, teclado, deslizando el dedo o con la tira de miniaturas, y con chips por tipo. Al cambiar de coche, el coche y el nombre entran y salen por lados contrarios y el fondo toma el tono del coche. Debajo: datos, precio (o "Precio a consultar"), "Ver ficha" y "Pedir cita". **Lista**: filtros en columna fija (en móvil, panel a pantalla completa): búsqueda, marca, tipo, cambio, combustible, etiqueta DGT, año, precio y km, con el número de coches de cada opción; orden; se muestran 6 y "Mostrar más". Las dos vistas comparten los filtros. | `data/coches.json`, `data/escaparate.json`, `js/stock.js`, `js/escaparate.js`, `img/coches/`, `img/escaparate/` |
 | Ficha (`#coche/<id>`) | Página propia de cada coche, enlazable y compatible con "atrás": galería en mosaico + visor a pantalla completa (teclado y deslizar), datos, resumen, equipamiento, historial, garantía, caja fija con precio/cuota, WhatsApp con el coche ya escrito, "Pedir cita" (llega al formulario con el coche elegido), compartir y coches parecidos. | `js/stock.js`, `js/app.js` |
-| Revisión (`#revision`) | Sección fija en pantalla con 5 pasos (motor, frenos, neumáticos, batería, ITV y documentación). Cada paso muestra su pieza en 3D (renderizada con Blender, `img/revision/`) y **el scroll mueve la cámara**: orbita alrededor de la pieza y se acerca, y al llegar al final del tramo aparece el sello "Revisado". El último paso termina con una **foto real** de un coche del stock (zoom y paneo con el scroll) enlazada a su ficha. Sin movimiento o sin JS se ven los 5 pasos seguidos con la foto. | `index.html`, `js/app.js`, `blender/piezas.py` |
+| Garantía y revisión (`#garantia`) | Sección clara y corta, sin scroll fijo ni imágenes pesadas, que sustituye a la antigua «Nada sale de aquí sin pasar por el taller» (5 pantallas de scroll con piezas en 3D). Lleva: un **informe de revisión de ejemplo** (con la etiqueta «Ejemplo» y marca de agua; vehículo y datos ilustrativos, matrícula y fecha tapadas) con 5 apartados —motor y caja, frenos y suspensión, neumáticos (uno en «Cambiados», para enseñar que se anota todo), batería y electrónica, ITV y documentación—, firma y sello; cuatro bloques con lo que incluye cada coche (revisión punto por punto, kilómetros certificados, 12 meses de garantía propia, historial de mantenimiento); dos botones («Pedir el informe de un coche», por WhatsApp con el mensaje ya escrito, y «Reservar visita») y cuatro preguntas habituales (`<details>`, sin JS). Al verlo por primera vez las marcas del informe se hacen una a una, se firma y cae el sello; con «reducir movimiento» o sin JS se ve ya terminado. **Todo lo que el negocio aún no ha confirmado va marcado `[confirmar]`** (etiqueta ámbar, clase `.pc`; también en la ficha): hay que quitarlas antes de publicar (ver «Pendiente de confirmar»). | `index.html` (`#garantia`), `css/estilos.css` (bloque «v11»), `js/app.js` |
 | Financiación (`#financiacion`) | Barras de precio, entrada y plazo; cuota orientativa y ejemplo representativo con TIN, TAE (con la comisión de apertura), importe total adeudado y precio total a plazos. | `js/financiacion.js` |
 | Tasación (`#tasacion`) | 4 pasos: matrícula o marca/modelo → año y km → estado (+ fotos opcionales) → contacto. Validación con avisos claros y resumen final. | `js/formularios.js` |
 | Opiniones (`#opiniones`) | Tres opiniones **de ejemplo, marcadas como "Ejemplo"**. | `index.html` |
 | Contacto (`#contacto`) | Dirección, teléfono, WhatsApp, mapa (abre OpenStreetMap) y formulario de cita. Botón flotante de WhatsApp (solo móvil; aparece al empezar a bajar para no tapar los botones de la portada). | `index.html`, `js/formularios.js`, `js/app.js` |
 | Legal | `aviso-legal.html`, `privacidad.html`, `cookies.html` (borradores). Casilla de privacidad obligatoria. Los formularios **no envían nada** en la demo y lo dicen en una línea pequeña. | |
 
-Identidad: la portada es clara y alterna con secciones oscuras (#0D0E10: elige, revisión, financiación, franja de confianza, pie), blancas y gris piedra (#F5F5F2), texto casi negro (#121315) y el rojo del logotipo (#E30613: el original, (230, 4, 16), algo más oscuro para llegar a 4,9:1 sobre blanco)
+Identidad: la portada es clara y alterna con secciones oscuras (#0D0E10: elige, financiación, franja de confianza, pie), blancas y gris piedra (#F5F5F2), texto casi negro (#121315) y el rojo del logotipo (#E30613: el original, (230, 4, 16), algo más oscuro para llegar a 4,9:1 sobre blanco)
 solo en botones y detalles. La insignia está en `img/marca/insignia.webp` (320 px; la usan la cabecera y el pie, y se ve bien sobre claro y sobre oscuro). La generan `favicon.png`, `apple-touch-icon.png` y el maestro
 `herramientas/fuentes/logo-multimarcas.webp` (995 px, recortado de la captura con máscara circular); `img/og.jpg` sale de `herramientas/fuentes/og.html`
 (abrirlo con la ventana a 1200×630 y hacer una captura en JPEG).
 
 Movimiento con el scroll (sin librerías, en `js/app.js`): el hero se queda fijo y el resto sube como una
-cortina (solo en pantallas grandes); la revisión es una sección fija donde el scroll mueve la cámara alrededor de cada pieza en 3D; los títulos grandes entran palabra
+cortina (solo en pantallas grandes); el informe de revisión de ejemplo (`#garantia`) se completa una vez al verlo (marcas, firma y sello); los títulos grandes entran palabra
 a palabra; las tarjetas del stock entran de una en una. Sin cursor propio ni botones magnéticos. Con "reducir
 movimiento" todo aparece sin animar.
 
@@ -215,22 +214,11 @@ Prompts en `PROMPTS_IA.md`. El diseño actual no lo necesita: la portada usa una
 vídeo, puede ir de fondo en la foto de la portada (`<video muted autoplay loop playsinline>` con la foto
 como `poster`). `herramientas/video_a_fotogramas.sh` sigue disponible para sacar fotogramas WebP.
 
-## Piezas 3D de la revisión (en uso)
+## Piezas 3D de la revisión (retiradas)
 
-`blender/piezas.py` modela por código el motor, el disco y la pinza de freno, el neumático con su llanta, la batería y el libro de mantenimiento con la
-tarjeta ITV y la llave (sin marcas ni logotipos reales). Cada pieza se renderiza como una secuencia de 27 fotogramas con **movimiento de cámara**
-(órbita, travelling hacia el objeto y grúa; ver `MOV` en el script), con fondo transparente, sombra suave y contraluces rojos. La web dibuja en un
-`<canvas>` el fotograma que toca según el scroll.
+La revisión ya no usa 3D. La versión anterior (sección fija de 5 pasos con una pieza de Blender por paso, 135 fotogramas en `img/revision/` y un canvas que cambiaba de fotograma con el scroll) ocupaba unos 5.000 px de scroll para unas 100 palabras, la foto del último paso era del Kia de la otra web (se veían su cartel y la matrícula) y la promesa («nada sale de aquí sin pasar por el taller») no estaba confirmada para este negocio: se cambió por «Garantía y revisión». Los fotogramas se han quitado de esta carpeta (siguen en `concesionario/img/revision/`) y la versión anterior está en el historial de git (commit `a2c0d94`: `git show a2c0d94:multimarcas-huertas-villegas/index.html`).
 
-```bash
-BL=../bl/bin/python        # venv con `pip install bpy`
-$BL blender/piezas.py --out blender/render/piezas --w 960 --h 600 --samples 40 --frames 27     # ≈ 15–20 s por fotograma con 4 núcleos
-$BL blender/piezas.py --out /tmp/prueba --w 640 --h 400 --samples 16 --solo bateria --only 1,14,27   # prueba rápida
-bash blender/convertir_piezas.sh                       # PNG → WebP con transparencia en img/revision/<pieza>-NN.webp
-```
-
-El coche completo del último paso **no** es 3D: es una foto real del stock (`img/coches/kia-xceed-2024-4712/01.webp`), enlazada a su ficha.
-Para cambiarlo, edita el `<a class="rev__foto" id="rev-foto">` de `index.html`. Los PNG de render no se suben a git; sí el script y los WebP.
+`blender/piezas.py` (motor, freno, neumático, batería y libro de mantenimiento, sin marcas ni logotipos reales) y `blender/convertir_piezas.sh` se conservan por si se quiere recuperar; `convertir_piezas.sh` vuelve a escribir los WebP en `img/revision/`. Los PNG de render no se suben a git.
 
 ## Alternativa: renderizar el 3D con Blender
 
@@ -302,7 +290,6 @@ de Poly Haven (`blender/ph/`) no se suben a git; sí los scripts y los WebP.
 | Logotipo (insignia) | Foto de perfil de su cuenta pública de TikTok (captura) | Del cliente; usado solo para esta propuesta |
 | Fotos, textos y recortes de los coches de muestra | huertaspremiumcars.com | De su titular; solo como muestra, no son de Multimarcas Huertas Villegas |
 | Imagen de la portada | Generada con IA a partir del prompt D2 de `PROMPTS_IA.md`; ambiente ilustrativo (el coche no es del stock) | Del proyecto |
-| Fotogramas 3D de la revisión | Modelados por código en `blender/`; no llevan marcas ni logotipos de coches | Del proyecto |
 | HDRI, texturas y modelos de Poly Haven (solo para el 3D) | Poly Haven | CC0 |
 | Tipografías Inter Tight (titulares), Inter (texto) e Instrument Serif cursiva (destacados) | Fontsource (Google Fonts) | SIL OFL 1.1 (`fonts/OFL-*.txt`) |
 
@@ -316,13 +303,24 @@ de Poly Haven (`blender/ph/`) no se suben a git; sí los scripts y los WebP.
 - **Stock real, precios y fotos** (ver "Stock real"). La web está preparada para enseñar precio y cuota; hoy los de muestra dicen "Consultar".
 - **Etiqueta DGT** de cada coche (ahora estimada).
 - **12 meses de garantía, kilómetros certificados e historial de mantenimiento:** salen de su ficha en Milanuncios.
-- **Revisión antes de la entrega, tasación en 24 h, "puedes dejarlo como parte del pago" y financiación (TIN 7,99 %, comisión 3 %, 84 meses):** son propuestas o ejemplos de la demo.
+- **Tasación en 24 h, "puedes dejarlo como parte del pago" y financiación (TIN 7,99 %, comisión 3 %, 84 meses):** son propuestas o ejemplos de la demo.
+- **Revisión y garantía (todo lo marcado `[confirmar]`: búscalo en `index.html`, en `js/stock.js` y en la caja de la ficha).** La demo lo escribe como quedaría en la web final, pero solo está confirmado (por su ficha en Milanuncios) que dan «12 meses de garantía propia, kilometraje certificado e historial de mantenimiento». Preguntas para el negocio:
+  - ¿Se revisan todos los coches antes de entregarlos? ¿En taller propio o colaborador? ¿Cuántos puntos y cuáles? ¿Se da un informe por escrito y se puede enseñar antes de ir a verlo? Si hoy no se hace, el bloque puede quedarse con garantía, kilómetros e historial y sin el informe.
+  - Kilómetros certificados: ¿con qué se comprueban (informe de la DGT, historial de ITV, otro)?
+  - Garantía de 12 meses: qué cubre, dónde se repara, si se puede ampliar y si se entrega por escrito.
+  - Historial de mantenimiento: ¿libro y facturas a la vista?
+  - ¿Pueden ver el coche con su mecánico y hacer una prueba larga? ¿Mandan el informe por WhatsApp antes de ir?
+  - Si la revisión encuentra algo: ¿se arregla o se cambia antes de la entrega?
+  - Frases heredadas de la otra web que se han quitado por no estar confirmadas: «Revisados a fondo» (cinta roja), «con envío disponible a toda España» (ficha) y «coches de ocasión revisados» (título de la portada).
 - **Permiso para usar el logotipo y sus fotos** en la versión final.
 - **Textos legales** (los borradores tienen huecos `[…]`).
 
 ## Pendiente para la versión final
 
 - [ ] Stock real con fotos propias sin marca de agua ajena (exposición, taller) y, si se quiere, vídeo de fondo en la portada o una imagen de portada con su escaparate.
+- [ ] Responder las preguntas de «Revisión y garantía» y quitar todos los `[confirmar]` (si el negocio no hace informe, quitar también el informe de ejemplo).
+- [ ] (Opcional, fase 2) Sustituir el informe de ejemplo por uno real —datos de un coche del stock, firma del mecánico, una foto o un vídeo corto del taller— y preparar la plantilla en PDF para mandarla por WhatsApp.
+- [ ] (Opcional, fase 3) Un informe por coche en su ficha (`#coche/<id>`), con el estado de cada apartado y el PDF para descargar.
 - [ ] Opiniones reales y verificadas (por ejemplo, de Google), con permiso, y quitar las de ejemplo.
 - [ ] Conectar los formularios a su email o a un servicio de envío, con antispam, y quitar la línea
       "Demo: este formulario no envía ningún dato".

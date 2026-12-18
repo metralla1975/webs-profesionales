@@ -73,7 +73,7 @@ amplía ×4 si es pequeña (los generadores suelen dar 1024–1344 px), le añad
 "slow dolly-in, the car's headlights turn on, 8 seconds, seamless loop" sirve de fondo animado.
 
 
-> **Diseño actual (claro):** ya no hay escenas al scroll; la portada usa una sola imagen (el showroom oscuro). Estos vídeos son
+> **Diseño actual (claro):** ya no hay escenas al scroll; la portada usa una sola imagen (el showroom luminoso con el SUV rojo, prompt D2). Estos vídeos son
 > opcionales: el del hero puede ir de fondo, en bucle y sin sonido, en la foto de la portada. Lo de abajo
 > (fotogramas, `data-fotogramas`, `puntos.json`) es de la versión anterior y se deja como referencia.
 
@@ -178,12 +178,9 @@ Si el rótulo sale deformado (pasa a menudo con texto), usa la versión genéric
 En la web, el texto del principio va abajo a la izquierda. Si la herramienta lo permite, pide que el
 primer fotograma deje esa zona algo más oscura.
 
-## 2 · Revisado de verdad (ya resuelto con Blender, no hace falta IA)
+## 2 · Revisión (ya no usa imágenes de IA ni 3D)
 
-La sección de revisión ya no usa vídeo de IA: cada paso (motor, frenos, neumáticos, batería, documentación) es una pieza 3D renderizada con
-Blender por `blender/piezas.py`, con la cámara orbitando con el scroll, y el último paso es una foto real del stock. Ver el README
-("Piezas 3D de la revisión"). Si más adelante quieres piezas aún más realistas con IA, este es el prompt para una pieza suelta
-(fondo oscuro liso, para recortarlo; pídela en 5 ángulos del mismo objeto):
+La sección «Garantía y revisión» es un informe de ejemplo hecho con HTML y CSS: no lleva imágenes. La versión anterior (piezas 3D renderizadas con Blender y la cámara orbitando con el scroll) está en el historial de git (commit `a2c0d94`) y se explica en el README («Piezas 3D de la revisión»). Si más adelante quieres una foto o un vídeo corto del taller para esa sección, hazlo con fotos reales; si prefieres piezas con IA, este es el prompt para una pieza suelta (fondo oscuro liso, para recortarlo; pídela en 5 ángulos del mismo objeto):
 
 > Product photograph of a car battery, studio lighting on a pure black seamless background, soft red rim
 > light from behind, glossy black plastic case with red terminal cap, shallow reflections on the floor.
