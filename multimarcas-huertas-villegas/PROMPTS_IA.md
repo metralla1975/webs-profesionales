@@ -84,26 +84,26 @@ bash herramientas/video_a_fotogramas.sh giro-seat.mp4 img/coches/seat-leon-fr-20
 
 **D · Escaparate multimarca (sugerido para Multimarcas Huertas Villegas, para que la portada no sea la de la otra web)**
 
-Una sola imagen de referencia, opcional: la insignia (`herramientas/fuentes/logo-multimarcas.webp`) solo como guía de color (rojo, negro y blanco). Mismas reglas que C: coche principal en la mitad derecha,
+No necesita imagen de referencia (si se adjunta la insignia, el generador suele pintarla en la imagen). Mismas reglas que C: coche principal en la mitad derecha,
 izquierda oscura y vacía, nada de letras ni logotipos.
 
 ```
 Cinematic automotive advertising photograph, ultra-wide 16:9. A dark used-car showroom at night with several different vehicles to suggest a multi-brand dealership.
 
-CARS: one main vehicle, a generic mid-size SUV in matte graphite grey, three-quarter front view, nose pointing to the left toward the center, fully visible, occupying about 40% of the frame width (from about 54% to 94% of the width), vertically centered slightly below the middle. Behind it, on the right half only, a white pick-up truck and a dark blue estate car, softly out of focus. All vehicles have generic, unbranded designs: no recognizable grille shapes, no emblems or badges.
+CARS: one main vehicle, a generic mid-size SUV in metallic silver-grey, three-quarter front view, nose pointing to the left toward the center, fully visible, occupying about 44% of the frame width (from about 50% to 94% of the width), vertically centered slightly below the middle. Behind it, on the right half only, a white pick-up truck and a dark blue estate car, softly out of focus. All vehicles have generic, unbranded designs: no recognizable grille shapes, no emblems or badges.
 
 COMPOSITION: the left 45% of the image is dark, empty and out of focus: clean negative space for text.
 
-SETTING: polished black concrete floor with soft mirror reflections, thin white linear LED light strips on the ceiling, warm accent lights far in the background, subtle haze, and one thin out-of-focus red LED line on the back wall so the dark vehicles separate from the background.
+SETTING: polished black concrete floor with soft mirror reflections, thin white linear LED light strips on the ceiling, warm accent lights far in the background, subtle haze, and one thin out-of-focus red LED line on the back wall.
 
-LIGHT: dramatic low-key lighting; long soft highlights along the roofline and shoulders; headlights on with a cool white glow.
+LIGHT: dramatic low-key lighting; long soft highlights along the roofline, shoulders and hood edge; a cool rim light that separates the cars from the dark background; headlights on with a cool white glow.
 
 CAMERA: low angle at headlight height, 35mm lens, shallow depth of field, photorealistic, high-end commercial look, deep blacks, rich contrast, fine film grain.
 
 No text, no letters, no logos, no emblems or badges, no license plates, no people, no watermarks.
 ```
 
-Después: `python3 herramientas/hero_desde_imagen.py ruta/de/la/imagen.png` (ver el README, "Imagen de la portada") y revisar que el coche quede entre el 54 % y el 94 % del ancho.
+Después: `python3 herramientas/hero_desde_imagen.py ruta/de/la/imagen.png` (ver el README, "Imagen de la portada") y revisar que el coche quede entre el 44 % y el 94 % del ancho.
 
 ## Reglas para que funcione con el scroll
 
