@@ -72,7 +72,7 @@ def sim():
             lp=keys(t,[(0,.02),(1.1,.02),(1.7,-.93),(2.9,-.95),(3.5,.02),(4.5,-.02),(8.4,.02),(TC,.02),(TC+.6,-.15),(TL,-.16),(TL+.3,-.24),(TB,-.34)])
             if t>TC: ly+=ty*.75
             lookf=lookf+(np.array([ly,lp])-lookf)*min(1,14*dt); cg=g*(1-leap)
-            eh=.70+.32*ss(TC,TC+.6,t)+.20*leap; fo=.66-.14*ss(TC,TC+.6,t)+.24*leap; bz=.010*np.sin(4*np.pi*ph)*amp*(1-g)+.006*np.sin(t*2.2)*(1-g)+.060*cg*np.cos(2*np.pi*(ph-.42)); pt=lookf[1]+.004*np.sin(t*2.2+1)*(1-g)+.040*cg*np.sin(2*np.pi*(ph-.30)); rl=.010*np.sin(2*np.pi*ph)*(1-g)*amp+.026*cg*np.sin(2*np.pi*(ph-.1))+.10*leap*np.sin((t-TL)*4)
+            eh=.70+.34*ss(TC,TC+.6,t)+.18*leap; fo=.66-.24*ss(TC,TC+.6,t)+.34*leap+.30*abs(np.sin(lookf[0]))*ss(TC,TC+.6,t); bz=.010*np.sin(4*np.pi*ph)*amp*(1-g)+.006*np.sin(t*2.2)*(1-g)+.060*cg*np.cos(2*np.pi*(ph-.42)); pt=lookf[1]+.004*np.sin(t*2.2+1)*(1-g)+.040*cg*np.sin(2*np.pi*(ph-.30)); rl=.010*np.sin(2*np.pi*ph)*(1-g)*amp+.026*cg*np.sin(2*np.pi*(ph-.1))+.10*leap*np.sin((t-TL)*4)
             rl-=.05*np.clip(yaw-F[-1]['pov']['yaw'] if F and 'pov' in F[-1] else 0,-.1,.1)*FPS*.5
             C=P+hd*fo; foc=keys(t,[(0,34),(1.1,34),(1.75,.62),(2.95,.62),(3.6,34),(4.0,34),(4.6,3.0),(5.8,3.0),(6.5,3.0),(7.8,3.0),(8.4,30),(TC+1,30)]); lens=keys(t,[(0,27),(9.4,29),(TC,28),(TC+.7,17.5),(40,17.5)]); fst=keys(t,[(0,2.8),(1.1,2.8),(1.7,6.5),(2.95,6.5),(3.6,2.8),(TC,2.8),(TC+.6,11),(40,11)])
             fr['cam']=dict(p=(C[0]+lt[0]*.012*np.sin(2*np.pi*ph)*amp,C[1]),z=eh+bz+lz*1.15,yaw=yaw+lookf[0],pitch=pt,roll=rl,lens=lens,focus=foc,fstop=fst)

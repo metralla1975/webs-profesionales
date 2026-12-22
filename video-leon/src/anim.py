@@ -13,7 +13,7 @@ def ik2(H,T,l1,l2,pole):
     return H+d*l1*a+p*l1*np.sqrt(1-a*a),T
 P_CAT=dict(name='cat',gal=dict(HL=.0,HR=.10,FL=.42,FR=.54,duty=.21),flexP=.50,flexT=.24,bob=.045,amax=.50,lift=(.20,.26),reach=1.28,zf=.05,zh=.05)
 P_UNG=dict(name='ung',gal=dict(HL=.0,HR=.13,FL=.36,FR=.52,duty=.20),flexP=.20,flexT=.10,bob=.06,amax=.60,lift=(.30,.26),reach=1.12,zf=.12,zh=.13)
-P_POV=dict(P_CAT,lift=(.62,.26),reach=1.75,late=1,xw=.30,xg=.08)
+P_POV=dict(P_CAT,lift=(.60,.26),reach=1.5,late=3.4,xw=.30,xg=.34,calm=.85,fold=0.,ext=55,wide=.30)
 WALK=dict(HL=.0,FL=.22,HR=.5,FR=.72,duty=.66)
 class Rig:
     def __init__(s,A,P):
@@ -25,14 +25,16 @@ class Rig:
         u=(ph-ho)%1.
         if u<duty:
             q=u/duty; return a*(1-2*q),0.,(np.radians(-22+ (52 if gallop else 40)*q**1.4)),0.-np.radians(25)*ss(.75,1,q)*0
-        q=(u-duty)/(1-duty); e=q-np.sin(2*np.pi*q)/(2*np.pi)*.75; x=a*(-1+2*e); x+=a*(reach-1)*np.exp(-((q-.82)/.15)**2); z=lift*np.sin(np.pi*np.clip(q,0,1)**(1.75 if (gallop and front and s.P.get('late')) else .85))**1.2
-        fold=np.exp(-((q-.38)/.24)**2); al=np.radians(30*(1-q)-22*q+(75 if front else 45)*fold*(1 if gallop else .55)); return x,z,al,-np.radians(65)*np.exp(-((q-.40)/.27)**2)
+        q=(u-duty)/(1-duty); e=q-np.sin(2*np.pi*q)/(2*np.pi)*.75; x=a*(-1+2*e); x+=a*(reach-1)*np.exp(-((q-.82)/.15)**2); z=lift*np.sin(np.pi*np.clip(q,0,1)**(s.P['late'] if (gallop and front and s.P.get('late')) else .85))**1.2
+        fold=np.exp(-((q-.38)/.24)**2); al=np.radians(30*(1-q)-22*q+(75 if front else 45)*fold*(1 if gallop else .55)*(s.P.get('fold',1) if front and gallop else 1)); 
+        if front and gallop and s.P.get('ext'): al-=np.radians(s.P['ext'])*np.exp(-((q-.82)/.20)**2); return x,z,al,-np.radians(20)*np.exp(-((q-.40)/.27)**2)
+        return x,z,al,-np.radians(65)*np.exp(-((q-.40)/.27)**2)
     def pose(s,ph,g=0.,amp=1.,a_walk=.3,a_gal=.5,crouch=0.,hy=0.,hp=0.,neckp=None,tail=(0.,0.),t=0.,bank=0.,lift_mul=1.,leap=0.,jaw=0.,twist=0.):
         """local-space bone matrices dict name->(R,head)"""
         B,P=s.B,s.P; O={}; cat=P['name']=='cat'; fl=np.cos(2*np.pi*(ph-.92))*g*(1-leap)-1.*leap
         bob=P['bob']*np.cos(4*np.pi*(ph-.87))*g+.012*np.cos(4*np.pi*ph)*(1-g)*amp; rock=np.radians(5 if cat else 7)*np.sin(2*np.pi*(ph-.12))*g*(1-leap)+(-.06 if P.get('late') else .30)*leap
         M=B['lumbar'][0]; off=np.array([0,0,bob-crouch-(.05 if cat else .03)*g]); sway=.03*np.sin(2*np.pi*ph)*(1-g)*amp; RB=Rx(bank)@Rz(twist)
-        rt=RB@Ry(rock-P['flexT']*fl)@Rz(sway); rl=RB@Ry(rock+P['flexP']*.45*fl)@Rz(-sway); rp=RB@Ry(rock+P['flexP']*fl)@Rz(-sway*1.6)
+        rt=RB@Ry((rock-P['flexT']*fl)*(1-P.get('calm',0)*g*(1-leap)))@Rz(sway); rl=RB@Ry(rock+P['flexP']*.45*fl)@Rz(-sway); rp=RB@Ry(rock+P['flexP']*fl)@Rz(-sway*1.6)
         m=M+off; O['thorax']=(rt,m,M); O['lumbar']=(rl,m,M); X=B['lumbar'][1]; pv=m+rl@(X-M); O['pelvis']=(rp,pv,X)
         tr=lambda k,p: O[k][0]@(p-O[k][2])+O[k][1]
         nb=B['neck'][0]; hb=B['head'][0]; n0=tr('thorax',nb); npz=(neckp if neckp is not None else 0.); rn=Rx(bank*.4)@Rz(hy*.5+twist*.5)@Ry(npz+rock*.25); O['neck']=(rn,n0,nb); h0=n0+rn@(hb-nb); O['head']=(Rz(hy)@Rx(bank*.2)@Ry(hp),h0,hb)
@@ -46,7 +48,7 @@ class Rig:
                 dx,dz,al,tp=[u*(1-g)+w*g for u,w in((xw,xg),(zw,zg),(aw,ag),(tw,tg))]
                 if fr and s.P.get('late'): al=al-np.radians(30)*(1-g)*(1-leap)
                 if amp<1 and g<1: al=al*amp+np.radians(-14)*(1-amp)*(1-g)
-                Fr=q(nm[4])[0]; dx=dx+((s.P.get('xw',0)*(1-g)+s.P.get('xg',0)*g) if fr else 0); Fk=np.array([Fr[0]+dx+(-.06 if fr else .06)*g,Fr[1]*(1-.35*g),Fr[2]+dz]); 
+                Fr=q(nm[4])[0]; dx=dx+((s.P.get('xw',0)*(1-g)+s.P.get('xg',0)*g) if fr else 0); Fk=np.array([Fr[0]+dx+(-.06 if fr else .06)*g,Fr[1]*(1-(.35 if not P.get('wide') else -P['wide']*fr)*g),Fr[2]+dz]); 
                 if leap: 
                     LF=np.array([1.34,.23*sg,1.00]) if fr else np.array([-1.05,.12*sg,.30]); Fk=Fk*(1-leap)+LF*leap; al=al*(1-leap)+(np.radians(-108) if fr else np.radians(70))*leap; tp=tp*(1-leap)+(.45 if fr else -1.2)*leap
                 Lm=s.len[nm[3]+'.'+sd]; md=np.array([np.sin(al),0,np.cos(al)])

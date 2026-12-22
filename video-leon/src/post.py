@@ -55,7 +55,7 @@ def frame(i,src):
     s=cv2.resize(np.clip(c-1.3,0,6),(OW//8,OH//8),interpolation=cv2.INTER_AREA); bl=cv2.GaussianBlur(s,(0,0),5)*.5+cv2.GaussianBlur(s,(0,0),18)*.5; c=c+cv2.resize(bl,(OW,OH))*np.array([.30,.22,.13],np.float32)
     f,r,u=basis(fr['cam']); sd=np.array([SD@f,SD@r,SD@u])
     if sd[0]>.1:
-        fp=fr['cam']['lens']/18; sx,sy=sd[1]/sd[0]*fp,-sd[2]/sd[0]*fp*OW/OH; q=np.exp(-(((xx-sx)*1.0)**2+((yy-sy)*.62)**2)/.42); c=c+q[...,None]*np.array([.30,.17,.065],np.float32)
+        fp=fr['cam']['lens']/18; sx,sy=sd[1]/sd[0]*fp,-sd[2]/sd[0]*fp*OW/OH; q=np.exp(-(((xx-sx)*1.0)**2+((yy-sy)*.62)**2)/.42); sk=cv2.GaussianBlur(cv2.resize((z>1200).astype(np.float32),(OW,OH),interpolation=cv2.INTER_AREA if z.shape[0]>OH else cv2.INTER_LINEAR),(0,0),5); c=c+(q*(.28+.72*sk))[...,None]*np.array([.27,.155,.06],np.float32)
     c=c*np.array([1.045,1.,.93],np.float32)*(.90 if fr['shot']!=3 else .86); 
     vg=1-(.34 if fr['shot']!=2 else .46)*np.clip((xx**2*.8+yy**2*.6),0,1.6)**1.5; c=c*vg[...,None]; y=tone(c)**(1/2.2); l=y@np.array([.3,.59,.11],np.float32); y=l[...,None]+(y-l[...,None])*1.12; y=y+(y-.5)*.06*(1-np.abs(2*y-1))
     o=lids(t)
