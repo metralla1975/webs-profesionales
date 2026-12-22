@@ -67,5 +67,6 @@ if __name__=='__main__':
     src,out=sys.argv[1:3]; os.makedirs(out,exist_ok=True); w,n=int(sys.argv[3]),int(sys.argv[4]); L=[int(x) for x in sys.argv[5].split(',')] if len(sys.argv)>5 else range(len(F))
     for i in list(L)[w::n]:
         q=f'{out}/{i:04d}.jpg'; p=f'{src}/f{i:04d}.exr'
-        if os.path.exists(p+'.lock') or (not os.path.exists(p) and not TB+.04<F[i]['t']<T3-.001): continue
+        blk=TB+.04<F[i]['t']<T3-.001
+        if os.path.exists(q) or (not blk and (os.path.exists(p+'.lock') or not os.path.exists(p))): continue
         cv2.imwrite(q,frame(i,src),[cv2.IMWRITE_JPEG_QUALITY,97])

@@ -100,5 +100,5 @@ t=T3+.2
 while t<TE-1.2: breath(t,1.0,.13*(1-.5*ss(T3,TE,t)),260,1100); breath(t+1.05,.8,.08*(1-.5*ss(T3,TE,t)),500,1900,False); t+=1.75+.12*(t-T3)
 # room + master
 wet=np.stack([fftconvolve(OUT[:,c],ir)[:N] for c in(1,0)],1); m=hp(OUT.T,28).T+wet*.05; m*=(ss(0,.8,T)*(1-ss(TE-1.3,TE-.05,T)))[:,None]
-pk=np.abs(m).max(1); e=np.maximum.reduce([np.roll(pk,-k*240) for k in range(6)]); e=lfilter([1-.9995],[1,-.9995],e)*1.5; m=m/np.maximum(1,e/.42)[:,None]**.6; m=np.tanh(m*1.5)*.93; wavfile.write('audio.wav',SR,(m*32000).astype(np.int16))
+pk=np.abs(m).max(1); e=np.maximum.reduce([np.roll(pk,-k*240) for k in range(6)]); e=lfilter([1-.9995],[1,-.9995],e)*1.5; m=m/np.maximum(1,e/.42)[:,None]**.6; m*=np.interp(T,[0,TC,TC+.8,TC+2.5,TL-1,TL,TE],[1,1,1,.66,.95,1.,1.])[:,None]; m=np.tanh(m*1.5)*.93; wavfile.write('audio.wav',SR,(m*32000).astype(np.int16))
 for a,b in((0,4),(4,8),(8,10),(10,14),(14,21),(21.5,22.2),(22.3,23.3),(24,31)): x=m[int(a*SR):int(b*SR)]; print((a,b),'rms dB',round(20*np.log10(np.sqrt((x**2).mean())+1e-9),1),'pk',np.abs(x).max().round(2))
